@@ -1,0 +1,64 @@
+# ChargeLedger – Blockchain-Based EV Charging Billing and Tamper-Evident Payment Settlement
+
+IS355 (UIT, VNU-HCM) final project, Group 11, class IS355.R11.CTTT.2.
+Experimental billing and settlement of EV charging sessions replayed from real data, with a Vyper smart contract
+and a mock ERC-20 token (CLT, no monetary value).
+
+## Layout
+| Folder | Content |
+|---|---|
+| `data_prep/` | stratified sample builder, TOU reference-bill script, sensitivity script, and their outputs (manifest, allocation, expected bills) |
+| `pilot/` | Vyper contracts (`ChargeLedger.vy`, `CLTToken.vy`), Anvil pilot script `pilot_anvil.py`, `results/pilot_results.json` |
+| `ape_project/` | Ape project (config, contracts, 14 functional tests) |
+| `docs/` | figures (workflow, state machine, Gantt) |
+
+## Dataset (not included)
+Zhang et al., *Scientific Data* 12:643 (2025), Figshare doi:10.6084/m9.figshare.28182251.v3, CC BY 4.0.
+Download `Charging_Data.csv` and check its SHA-256 equals
+`6f3643db401327ec4f4a074109987706e421896869acac26a8ee1a5c6e3b45ee` before use. UserID is never copied into any output here.
+
+## Quick start
+```
+pip install -r requirements.txt            # Anvil (Foundry) must be on PATH for the Ape tests
+cd data_prep && python3 -I sample_stratified.py --source <path>/Charging_Data.csv --outdir out --n 1000 --sepolia 100 --seed 355
+cd ../ape_project && ape test --network ethereum:local:foundry
+cd ../pilot && python3 -I pilot_anvil.py --anvil <path-to-anvil> --support ../data_prep
+```
+
+---
+## Replay sample and TOU reference bill (details)
+
+Generated for IS355 Week 4. Source: `Charging_Data.csv`
+(SHA-256 `6f3643db401327ec4f4a074109987706e421896869acac26a8ee1a5c6e3b45ee`, 441,077 rows).
+
+## Files
+| File | What it is |
+|---|---|
+| `sample_manifest.csv` | 1,100 sessions: `replay100` (Week 3 functional set) + `strat` (1,000 stratified). No UserID. |
+| `allocation.csv` | Eligible pool size, stratified sample size and Sepolia subset size per (district, month). |
+| `manifest.json` | Source hash, eligibility rule, seed, counts, library versions. |
+| `expected_bills.csv` | Independent integer reference bill for every manifest row (TOU tariff). |
+| `sample_stratified.py` | Builds the manifest (seed 355). |
+| `tou_reference.py` | TOU bill rule + self-test + re-derivation of every manifest row from the source CSV. |
+
+## How the sample is built
+* Eligible = `is_abnormal == 0 AND energy_wh > 0 AND actual_payment_fen >= 0` -> 350,085 rows.
+* `replay100` = first 100 eligible rows sorted by (Start Time, source row) – same as the Week 3 report.
+* `strat` = 1,000 rows drawn from the eligible rows **minus replay100**, stratified by district x month of
+  Start Time (72 strata), proportional allocation with at least 1 per stratum, seed 355.
+* `sepolia_subset = 1` marks 100 of the 1,000 (proportional re-allocation, seed 356) for the Sepolia latency runs.
+* `source_row` is the 1-based data row (header not counted).
+
+## TOU bill rule (what the contract must reproduce)
+* Tier from the **Start Time** (minute of day) using `Time-of-use_Price.csv`; rates in 1e-4 CNY/kWh: 3784, 9014, 12064.
+* `energy_charge_fen = (energy_wh * rate + 50_000) // 100_000`  (round half up)
+* `amount_fen = max(0, energy_charge_fen + 20 - discount_fen)`; 1 CLT smallest unit = 1 experimental fen.
+* `crosses_rate_change = 1` marks sessions that run through a tariff change but are billed at the start-time rate.
+
+## Re-run
+```
+python3 -I sample_stratified.py --source Charging_Data.csv --outdir out --n 1000 --sepolia 100 --seed 355
+python3 -I tou_reference.py --source Charging_Data.csv --tou Time-of-use_Price.csv \
+        --manifest out/sample_manifest.csv --out out/expected_bills.csv
+```
+Requires Python 3.10+, pandas, numpy. Do not edit `Charging_Data.csv`: its hash is part of the record commitment.

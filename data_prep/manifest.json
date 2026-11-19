@@ -1,0 +1,22 @@
+{
+  "source_file": "Charging_Data.csv",
+  "source_bytes": 85617211,
+  "source_sha256": "6f3643db401327ec4f4a074109987706e421896869acac26a8ee1a5c6e3b45ee",
+  "source_rows": 441077,
+  "source_encoding": "gb18030",
+  "row_numbering": "1-based data row, header not counted",
+  "eligibility_rule": "is_abnormal == 0 AND energy_wh > 0 AND actual_payment_fen >= 0",
+  "eligible_rows": 350085,
+  "replay100": "first 100 eligible sorted by (Start Time, source_row)",
+  "strat_definition": "district x calendar month of Start Time, drawn from eligible rows minus replay100",
+  "allocation": "proportional, largest remainder, minimum 1 per non-empty stratum",
+  "seed": 355,
+  "sepolia_seed": 356,
+  "n_strat": 1000,
+  "n_sepolia_subset": 100,
+  "n_strata": 72,
+  "userid_in_output": false,
+  "python": "3.13.18",
+  "pandas": "3.0.5",
+  "numpy": "2.5.3"
+}

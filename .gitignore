@@ -1,0 +1,21 @@
+# raw dataset is NOT redistributed (download from Figshare, check SHA-256)
+Dataset/
+Charging_Data.csv
+Weather_Data.csv
+# build / cache
+__pycache__/
+*.pyc
+.build/
+.cache/
+.pytest_cache/
+.hypothesis/
+node_modules/
+# secrets and local keys - never commit
+.env
+*.env
+*.keystore
+*.key
+keyfile*
+accounts/
+# office temp files
+~$*

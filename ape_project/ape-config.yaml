@@ -1,0 +1,11 @@
+name: chargeledger
+plugins:
+  - name: vyper
+  - name: foundry
+vyper:
+  version: 0.4.3
+foundry:
+  fork: {}
+test:
+  provider:
+    chain_id: 31337
