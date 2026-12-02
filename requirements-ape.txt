@@ -1,0 +1,7 @@
+# Ape test environment (eth-ape needs numpy<2; web3 7.x is pulled in by Ape)
+vyper==0.4.3
+eth-ape==0.8.54
+ape-vyper==0.8.13
+ape-foundry==0.8.13
+hypothesis==6.170.15
+pytest==8.4.2

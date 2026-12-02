@@ -1,11 +1,2 @@
-# versions used for the 19/11/2026 pilot
-vyper==0.4.3
-eth-ape==0.8.54
-ape-vyper==0.8.13
-ape-foundry==0.8.13
-web3==8.0.0
-eth-abi==6.0.0
-hypothesis==6.170.15
-pandas==3.0.5
-numpy==2.5.3
-pytest==8.4.2
+# Split into two environments because eth-ape requires numpy<2:
+# see requirements-ape.txt and requirements-pilot.txt

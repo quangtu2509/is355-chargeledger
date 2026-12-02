@@ -1,0 +1,7 @@
+# Pilot and data-prep environment (pilot_anvil.py, sample_stratified.py, tou_reference.py)
+vyper==0.4.3
+web3==8.0.0
+eth-abi==6.0.0
+hypothesis==6.170.15
+pandas==3.0.5
+numpy==2.5.3
