@@ -1,0 +1,5 @@
+variant,sessions,replay100,strat,quote_mismatch,quote_payload_mismatch,event_mismatch,debit_mismatch,credit_mismatch,sessions_with_any_mismatch,upper95_one_sided_mismatch_pct,months,months_with_mismatch,districts,districts_with_mismatch,tiers,total_reference_clt,total_settled_clt
+B,1100,100,1000,0,0,0,0,0,0,0.2719687905524883,25,0,3,0,3,15360.95,15360.95
+F,1100,100,1000,0,0,0,0,0,0,0.2719687905524883,25,0,3,0,3,15360.95,15360.95
+B2,1100,100,1000,0,0,0,0,0,0,0.2719687905524883,25,0,3,0,3,15360.95,15360.95
+F2,1100,100,1000,0,0,0,0,0,0,0.2719687905524883,25,0,3,0,3,15360.95,15360.95

@@ -1,0 +1,17 @@
+\begin{table}
+\caption{T1-02 (data-quality check C1): 1,000-session stratified sample vs the 350,085 eligible sessions; seed 355 is the sample used in every run, the 31 columns give the spread over seeds 355-385; replay100 (first 100 sessions) for context only}
+\label{tab:Tab_T1-02_C1}
+\begin{tabular}{lrrrrrrlrr}
+\toprule
+metric & seed355 & seeds & mean\_31 & sd\_31 & min\_31 & max\_31 & bound & seeds\_outside\_bound & replay100 \\
+\midrule
+ks\_d\_energy & 0.02848 & 31 & 0.02498 & 0.007621 & 0.01473 & 0.0463 & <= 0.043 & 2 & 0.1072 \\
+tier\_share\_diff\_pts\_offpeak & -0.9947 & 31 & -0.2851 & 1.152 & -2.495 & 2.105 & -- & -- & 24.41 \\
+tier\_share\_diff\_pts\_normal & 2.553 & 31 & 0.1728 & 1.449 & -2.547 & 2.753 & -- & -- & -13.25 \\
+tier\_share\_diff\_pts\_sharp & -1.559 & 31 & 0.1122 & 1.249 & -1.859 & 2.441 & -- & -- & -11.16 \\
+tier\_share\_maxabs\_pts & 2.553 & 31 & 1.582 & 0.6705 & 0.1947 & 2.753 & <= 3 & 0 & 24.41 \\
+strata\_covered & 72 & 31 & 72 & 0 & 72 & 72 & >= 72 & 0 & 5 \\
+posts\_covered & 92 & 31 & 91.55 & 0.6239 & 90 & 92 & -- & -- & 42 \\
+\bottomrule
+\end{tabular}
+\end{table}

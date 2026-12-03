@@ -1,0 +1,277 @@
+scenario_id,function,test_file,test,status,seconds
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_flags[B],passed,0.467
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_flags[H],passed,0.243
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_flags[G],passed,0.231
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_flags[F],passed,0.251
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_flags[B2],passed,0.249
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_flags[F2],passed,0.233
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_session_decodes[B],passed,0.323
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_session_decodes[H],passed,0.284
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_session_decodes[G],passed,0.294
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_session_decodes[F],passed,0.321
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_session_decodes[B2],passed,0.37
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_session_decodes[F2],passed,0.303
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_valid_and_duplicate[B],passed,0.363
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_valid_and_duplicate[H],passed,0.336
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_valid_and_duplicate[G],passed,0.897
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_valid_and_duplicate[F],passed,0.978
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_valid_and_duplicate[B2],passed,0.958
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_valid_and_duplicate[F2],passed,0.879
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_tamper_matrix[B-energy],passed,0.308
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_tamper_matrix[B-start],passed,0.287
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_tamper_matrix[B-post_id],passed,0.299
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_tamper_matrix[B-hist_gross],passed,0.289
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_tamper_matrix[B-hist_paid],passed,0.305
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_tamper_matrix[B-schema_tag],passed,0.292
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_tamper_matrix[H-energy],passed,0.859
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_tamper_matrix[H-start],passed,0.837
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_tamper_matrix[H-post_id],passed,0.909
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_tamper_matrix[H-hist_gross],passed,0.863
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_tamper_matrix[H-hist_paid],passed,0.811
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_tamper_matrix[H-schema_tag],passed,0.845
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_tamper_matrix[G-energy],passed,0.265
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_tamper_matrix[G-start],passed,0.294
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_tamper_matrix[G-post_id],passed,0.275
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_tamper_matrix[G-hist_gross],passed,0.333
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_tamper_matrix[G-hist_paid],passed,0.445
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_tamper_matrix[G-schema_tag],passed,0.318
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_tamper_matrix[F-energy],passed,2.529
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_tamper_matrix[F-start],passed,1.321
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_tamper_matrix[F-post_id],passed,0.906
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_tamper_matrix[F-hist_gross],passed,0.842
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_tamper_matrix[F-hist_paid],passed,1.734
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_tamper_matrix[F-schema_tag],passed,2.168
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_tamper_matrix[B2-energy],passed,0.831
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_tamper_matrix[B2-start],passed,0.783
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_tamper_matrix[B2-post_id],passed,0.395
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_tamper_matrix[B2-hist_gross],passed,0.274
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_tamper_matrix[B2-hist_paid],passed,0.298
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_tamper_matrix[B2-schema_tag],passed,0.306
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_tamper_matrix[F2-energy],passed,0.861
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_tamper_matrix[F2-start],passed,0.813
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_tamper_matrix[F2-post_id],passed,0.922
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_tamper_matrix[F2-hist_gross],passed,0.856
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_tamper_matrix[F2-hist_paid],passed,0.857
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_tamper_matrix[F2-schema_tag],passed,1.78
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_bill_equals_unpacked[1-0-0],passed,0.542
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_bill_equals_unpacked[1000000-1439-0],passed,0.494
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_bill_equals_unpacked[37650-1140-0],passed,0.516
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_bill_equals_unpacked[37650-1259-0],passed,0.545
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_bill_equals_unpacked[5000-479-3],passed,0.513
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_bill_equals_unpacked[5000-480-1000000],passed,0.511
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_bill_equals_unpacked[999999-1260-281474976710655],passed,0.88
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_new_range_checks,passed,2.769
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),test_packed,test_packed_access_rules,passed,3.714
+T3-01,register_session,test_t3_functional,test_register_valid_emits_event,passed,0.271
+T3-01,register_session,test_t3_functional,test_register_not_operator_reverts,passed,0.521
+T3-02,register_session,test_t3_functional,test_register_duplicate_reverts,passed,0.611
+T3-05,quote / quote_payload,test_t3_functional,test_quote_matches_reference[3780-100-3784],passed,0.27
+T3-05,quote / quote_payload,test_t3_functional,test_quote_matches_reference[3780-1300-9014],passed,0.7
+T3-05,quote / quote_payload,test_t3_functional,test_quote_matches_reference[3780-1200-12064],passed,0.362
+T3-05,quote / quote_payload,test_t3_functional,test_quote_matches_reference[6250-0-3784],passed,0.269
+T3-06,pay_session,test_t3_functional,test_pay_valid_moves_tokens_and_emits,passed,0.324
+T3-08,pay_session,test_t3_functional,test_pay_twice_reverts_and_balance_unchanged,passed,0.655
+T3-08,pay_session,test_t3_functional,test_pay_tampered_energy_reverts,passed,0.628
+T3-06,pay_session,test_t3_functional,test_pay_wrong_payer_reverts,passed,0.541
+T3-07,pay_session,test_t3_functional,test_pay_wrong_quote_reverts,passed,1.661
+T3-10,set_tariff,test_t3_functional,test_set_tariff_only_owner,passed,0.557
+T3-03,register_session,test_t3_functional,test_boundary_inputs_revert,passed,0.789
+T3-02,register_session,test_t3_t4_plan,test_T3_02_register_edge_values_accepted,passed,0.267
+T3-03,register_session,test_t3_t4_plan,test_T3_03_discount_above_bill_gives_zero,passed,0.24
+T3-03,register_session,test_t3_t4_plan,test_T3_03_energy_over_max_reverts,passed,0.518
+T3-04,register_session,test_t3_t4_plan,test_T3_04_payer_is_recipient_reverts,passed,0.499
+T3-04,register_session,test_t3_t4_plan,test_T3_04_zero_address_reverts[payer],passed,0.564
+T3-04,register_session,test_t3_t4_plan,test_T3_04_zero_address_reverts[recipient],passed,0.706
+T3-05,quote / quote_payload,test_t3_t4_plan,test_T3_05_quote_unknown_ref_reverts,passed,0.466
+T3-05,quote / quote_payload,test_t3_t4_plan,test_T3_05_quote_other_energy_reverts,passed,1.127
+T3-07,pay_session,test_t3_t4_plan,test_T3_07_zero_amount_settles_without_token_call,passed,0.385
+T3-08,pay_session,test_t3_t4_plan,test_T3_08_sessions_are_independent,passed,0.586
+T3-09,set_operator,test_t3_t4_plan,test_T3_09_set_operator_add_and_remove,passed,0.688
+T3-09,set_operator,test_t3_t4_plan,test_T3_09_set_operator_not_owner_reverts,passed,0.663
+T3-10,set_tariff,test_t3_t4_plan,test_T3_10_registered_sessions_keep_their_tariff,passed,0.554
+T3-10,set_tariff,test_t3_t4_plan,test_T3_10_bad_rate_reverts[bad0],passed,0.649
+T3-10,set_tariff,test_t3_t4_plan,test_T3_10_bad_rate_reverts[bad1],passed,0.56
+T3-11,"CLT mint, transfer",test_t3_t4_plan,test_T3_11_token_mint_and_transfer,passed,4.632
+T3-12,"CLT approve, transferFrom",test_t3_t4_plan,test_T3_12_token_approve_and_transfer_from,passed,1.035
+T4-01,duplicate settlement,test_t3_t4_plan,test_T4_01_duplicate_from_payer_and_second_account,passed,15.336
+T4-02,tampered payload,test_t3_t4_plan,test_T4_02_changed_source_row_is_unknown_session[B],passed,0.607
+T4-02,tampered payload,test_t3_t4_plan,test_T4_02_changed_source_row_is_unknown_session[H],passed,0.727
+T4-02,tampered payload,test_t3_t4_plan,test_T4_02_changed_source_row_is_unknown_session[G],passed,0.607
+T4-02,tampered payload,test_t3_t4_plan,test_T4_02_changed_source_row_is_unknown_session[F],passed,0.609
+T4-02,tampered payload,test_t3_t4_plan,test_T4_02_changed_source_row_is_unknown_session[B2],passed,0.544
+T4-02,tampered payload,test_t3_t4_plan,test_T4_02_changed_source_row_is_unknown_session[F2],passed,0.541
+T4-03,unauthorised callers,test_t3_t4_plan,test_T4_03_operator_cannot_pay,passed,0.857
+T4-03,unauthorised callers,test_t3_t4_plan,test_T4_03_200_random_callers,passed,4.549
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[1-0],passed,1.715
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[1-479],passed,0.488
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[1-480],passed,0.442
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[1-659],passed,0.334
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[1-660],passed,0.737
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[1-779],passed,0.461
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[1-780],passed,0.363
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[1-1139],passed,0.306
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[1-1140],passed,0.266
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[1-1259],passed,0.282
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[1-1260],passed,0.435
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[1-1319],passed,0.317
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[1-1320],passed,0.289
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[1-1439],passed,0.309
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[3780-0],passed,0.303
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[3780-479],passed,0.296
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[3780-480],passed,0.368
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[3780-659],passed,1.005
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[3780-660],passed,0.788
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[3780-779],passed,5.633
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[3780-780],passed,0.517
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[3780-1139],passed,0.422
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[3780-1140],passed,0.451
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[3780-1259],passed,0.504
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[3780-1260],passed,0.54
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[3780-1319],passed,0.403
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[3780-1320],passed,0.308
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[3780-1439],passed,0.301
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[6250-0],passed,0.287
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[6250-479],passed,0.396
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[6250-480],passed,1.994
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[6250-659],passed,0.864
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[6250-660],passed,0.426
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[6250-779],passed,0.315
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[6250-780],passed,0.296
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[6250-1139],passed,1.057
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[6250-1140],passed,0.526
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[6250-1259],passed,4.969
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[6250-1260],passed,1.185
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[6250-1319],passed,1.163
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[6250-1320],passed,2.163
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[6250-1439],passed,2.024
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[1000000-0],passed,2.309
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[1000000-479],passed,3.434
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[1000000-480],passed,2.315
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[1000000-659],passed,1.265
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[1000000-660],passed,0.358
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[1000000-779],passed,0.303
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[1000000-780],passed,0.291
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[1000000-1139],passed,0.327
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[1000000-1140],passed,0.284
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[1000000-1259],passed,0.309
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[1000000-1260],passed,0.436
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[1000000-1319],passed,0.301
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[1000000-1320],passed,0.298
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_boundary_bill_equals_reference[1000000-1439],passed,0.32
+T4-04,boundary inputs,test_t3_t4_plan,test_T4_04_hypothesis_bill_equals_reference,passed,14.798
+T4-05,reentrancy through the token,test_t3_t4_plan,test_T4_05_reentrancy_through_token_is_blocked[F],passed,0.328
+T4-05,reentrancy through the token,test_t3_t4_plan,test_T4_05_reentrancy_through_token_is_blocked[B],passed,0.373
+T4-06,operator commits false data (outside the design),test_t3_t4_plan,test_T4_06_operator_false_data_is_accepted,passed,0.298
+T3-V,"variant flags and storage (B, H, G, F, B2, F2)",test_variants,test_flags[B],passed,0.217
+T3-V,"variant flags and storage (B, H, G, F, B2, F2)",test_variants,test_flags[H],passed,0.218
+T3-V,"variant flags and storage (B, H, G, F, B2, F2)",test_variants,test_flags[G],passed,0.208
+T3-V,"variant flags and storage (B, H, G, F, B2, F2)",test_variants,test_flags[F],passed,0.226
+T3-V,"variant flags and storage (B, H, G, F, B2, F2)",test_variants,test_flags[B2],passed,0.24
+T3-V,"variant flags and storage (B, H, G, F, B2, F2)",test_variants,test_flags[F2],passed,0.222
+T3-V,"variant flags and storage (B, H, G, F, B2, F2)",test_variants,test_storage_follows_flags[B],passed,0.272
+T3-V,"variant flags and storage (B, H, G, F, B2, F2)",test_variants,test_storage_follows_flags[H],passed,0.25
+T3-V,"variant flags and storage (B, H, G, F, B2, F2)",test_variants,test_storage_follows_flags[G],passed,0.27
+T3-V,"variant flags and storage (B, H, G, F, B2, F2)",test_variants,test_storage_follows_flags[F],passed,0.236
+T3-V,"variant flags and storage (B, H, G, F, B2, F2)",test_variants,test_storage_follows_flags[B2],passed,0.256
+T3-V,"variant flags and storage (B, H, G, F, B2, F2)",test_variants,test_storage_follows_flags[F2],passed,0.25
+T3-06,pay_session,test_variants,test_valid_register_and_pay[B],passed,0.271
+T3-06,pay_session,test_variants,test_valid_register_and_pay[H],passed,0.273
+T3-06,pay_session,test_variants,test_valid_register_and_pay[G],passed,0.318
+T3-06,pay_session,test_variants,test_valid_register_and_pay[F],passed,0.351
+T3-06,pay_session,test_variants,test_valid_register_and_pay[B2],passed,0.354
+T3-06,pay_session,test_variants,test_valid_register_and_pay[F2],passed,0.327
+T4-01,duplicate settlement,test_variants,test_duplicate_settlement[B],passed,0.38
+T4-01,duplicate settlement,test_variants,test_duplicate_settlement[H],passed,0.374
+T4-01,duplicate settlement,test_variants,test_duplicate_settlement[G],passed,0.649
+T4-01,duplicate settlement,test_variants,test_duplicate_settlement[F],passed,0.642
+T4-01,duplicate settlement,test_variants,test_duplicate_settlement[B2],passed,0.625
+T4-01,duplicate settlement,test_variants,test_duplicate_settlement[F2],passed,0.581
+T4-02,tampered payload,test_variants,test_tamper_matrix[B-energy],passed,0.307
+T4-02,tampered payload,test_variants,test_tamper_matrix[B-start],passed,0.338
+T4-02,tampered payload,test_variants,test_tamper_matrix[B-post_id],passed,0.462
+T4-02,tampered payload,test_variants,test_tamper_matrix[B-hist_gross],passed,0.347
+T4-02,tampered payload,test_variants,test_tamper_matrix[B-hist_paid],passed,1.204
+T4-02,tampered payload,test_variants,test_tamper_matrix[B-schema_tag],passed,1.058
+T4-02,tampered payload,test_variants,test_tamper_matrix[H-energy],passed,0.747
+T4-02,tampered payload,test_variants,test_tamper_matrix[H-start],passed,0.493
+T4-02,tampered payload,test_variants,test_tamper_matrix[H-post_id],passed,0.557
+T4-02,tampered payload,test_variants,test_tamper_matrix[H-hist_gross],passed,0.968
+T4-02,tampered payload,test_variants,test_tamper_matrix[H-hist_paid],passed,0.663
+T4-02,tampered payload,test_variants,test_tamper_matrix[H-schema_tag],passed,0.6
+T4-02,tampered payload,test_variants,test_tamper_matrix[G-energy],passed,0.33
+T4-02,tampered payload,test_variants,test_tamper_matrix[G-start],passed,0.315
+T4-02,tampered payload,test_variants,test_tamper_matrix[G-post_id],passed,0.288
+T4-02,tampered payload,test_variants,test_tamper_matrix[G-hist_gross],passed,0.32
+T4-02,tampered payload,test_variants,test_tamper_matrix[G-hist_paid],passed,0.317
+T4-02,tampered payload,test_variants,test_tamper_matrix[G-schema_tag],passed,0.327
+T4-02,tampered payload,test_variants,test_tamper_matrix[F-energy],passed,0.607
+T4-02,tampered payload,test_variants,test_tamper_matrix[F-start],passed,0.57
+T4-02,tampered payload,test_variants,test_tamper_matrix[F-post_id],passed,0.613
+T4-02,tampered payload,test_variants,test_tamper_matrix[F-hist_gross],passed,0.611
+T4-02,tampered payload,test_variants,test_tamper_matrix[F-hist_paid],passed,0.62
+T4-02,tampered payload,test_variants,test_tamper_matrix[F-schema_tag],passed,0.562
+T4-02,tampered payload,test_variants,test_tamper_matrix[B2-energy],passed,0.544
+T4-02,tampered payload,test_variants,test_tamper_matrix[B2-start],passed,0.57
+T4-02,tampered payload,test_variants,test_tamper_matrix[B2-post_id],passed,0.263
+T4-02,tampered payload,test_variants,test_tamper_matrix[B2-hist_gross],passed,0.274
+T4-02,tampered payload,test_variants,test_tamper_matrix[B2-hist_paid],passed,0.286
+T4-02,tampered payload,test_variants,test_tamper_matrix[B2-schema_tag],passed,0.279
+T4-02,tampered payload,test_variants,test_tamper_matrix[F2-energy],passed,0.564
+T4-02,tampered payload,test_variants,test_tamper_matrix[F2-start],passed,0.5
+T4-02,tampered payload,test_variants,test_tamper_matrix[F2-post_id],passed,0.52
+T4-02,tampered payload,test_variants,test_tamper_matrix[F2-hist_gross],passed,0.515
+T4-02,tampered payload,test_variants,test_tamper_matrix[F2-hist_paid],passed,0.607
+T4-02,tampered payload,test_variants,test_tamper_matrix[F2-schema_tag],passed,0.64
+T3-05,quote / quote_payload,test_variants,test_f2_quote_is_calculator,passed,2.848
+T3-05,quote / quote_payload,test_variants,test_quote_payload_matches_pay[B],passed,0.246
+T3-05,quote / quote_payload,test_variants,test_quote_payload_matches_pay[H],passed,0.301
+T3-05,quote / quote_payload,test_variants,test_quote_payload_matches_pay[G],passed,0.238
+T3-05,quote / quote_payload,test_variants,test_quote_payload_matches_pay[F],passed,0.224
+T3-05,quote / quote_payload,test_variants,test_quote_payload_matches_pay[B2],passed,0.233
+T3-05,quote / quote_payload,test_variants,test_quote_payload_matches_pay[F2],passed,0.278
+T4-02,tampered payload,test_variants,test_quote_payload_tamper[B-energy],passed,0.225
+T4-02,tampered payload,test_variants,test_quote_payload_tamper[B-start],passed,0.247
+T4-02,tampered payload,test_variants,test_quote_payload_tamper[B-post_id],passed,0.222
+T4-02,tampered payload,test_variants,test_quote_payload_tamper[B-hist_gross],passed,0.24
+T4-02,tampered payload,test_variants,test_quote_payload_tamper[B-hist_paid],passed,0.266
+T4-02,tampered payload,test_variants,test_quote_payload_tamper[B-schema_tag],passed,0.254
+T4-02,tampered payload,test_variants,test_quote_payload_tamper[H-energy],passed,0.485
+T4-02,tampered payload,test_variants,test_quote_payload_tamper[H-start],passed,0.549
+T4-02,tampered payload,test_variants,test_quote_payload_tamper[H-post_id],passed,0.522
+T4-02,tampered payload,test_variants,test_quote_payload_tamper[H-hist_gross],passed,0.618
+T4-02,tampered payload,test_variants,test_quote_payload_tamper[H-hist_paid],passed,0.534
+T4-02,tampered payload,test_variants,test_quote_payload_tamper[H-schema_tag],passed,0.459
+T4-02,tampered payload,test_variants,test_quote_payload_tamper[G-energy],passed,0.233
+T4-02,tampered payload,test_variants,test_quote_payload_tamper[G-start],passed,0.236
+T4-02,tampered payload,test_variants,test_quote_payload_tamper[G-post_id],passed,0.261
+T4-02,tampered payload,test_variants,test_quote_payload_tamper[G-hist_gross],passed,0.235
+T4-02,tampered payload,test_variants,test_quote_payload_tamper[G-hist_paid],passed,0.288
+T4-02,tampered payload,test_variants,test_quote_payload_tamper[G-schema_tag],passed,0.249
+T4-02,tampered payload,test_variants,test_quote_payload_tamper[F-energy],passed,0.482
+T4-02,tampered payload,test_variants,test_quote_payload_tamper[F-start],passed,0.464
+T4-02,tampered payload,test_variants,test_quote_payload_tamper[F-post_id],passed,0.481
+T4-02,tampered payload,test_variants,test_quote_payload_tamper[F-hist_gross],passed,0.475
+T4-02,tampered payload,test_variants,test_quote_payload_tamper[F-hist_paid],passed,0.475
+T4-02,tampered payload,test_variants,test_quote_payload_tamper[F-schema_tag],passed,0.473
+T4-02,tampered payload,test_variants,test_quote_payload_tamper[B2-energy],passed,0.506
+T4-02,tampered payload,test_variants,test_quote_payload_tamper[B2-start],passed,0.501
+T4-02,tampered payload,test_variants,test_quote_payload_tamper[B2-post_id],passed,0.471
+T4-02,tampered payload,test_variants,test_quote_payload_tamper[B2-hist_gross],passed,0.25
+T4-02,tampered payload,test_variants,test_quote_payload_tamper[B2-hist_paid],passed,0.288
+T4-02,tampered payload,test_variants,test_quote_payload_tamper[B2-schema_tag],passed,0.245
+T4-02,tampered payload,test_variants,test_quote_payload_tamper[F2-energy],passed,0.469
+T4-02,tampered payload,test_variants,test_quote_payload_tamper[F2-start],passed,0.469
+T4-02,tampered payload,test_variants,test_quote_payload_tamper[F2-post_id],passed,0.518
+T4-02,tampered payload,test_variants,test_quote_payload_tamper[F2-hist_gross],passed,0.501
+T4-02,tampered payload,test_variants,test_quote_payload_tamper[F2-hist_paid],passed,0.486
+T4-02,tampered payload,test_variants,test_quote_payload_tamper[F2-schema_tag],passed,0.457
+T4-01,duplicate settlement,test_variants,test_quote_payload_after_settlement[B],passed,0.269
+T4-01,duplicate settlement,test_variants,test_quote_payload_after_settlement[H],passed,0.308
+T4-01,duplicate settlement,test_variants,test_quote_payload_after_settlement[G],passed,0.511
+T4-01,duplicate settlement,test_variants,test_quote_payload_after_settlement[F],passed,0.52
+T4-01,duplicate settlement,test_variants,test_quote_payload_after_settlement[B2],passed,0.508
+T4-01,duplicate settlement,test_variants,test_quote_payload_after_settlement[F2],passed,1.135
+T3-05,quote / quote_payload,test_variants,test_quote_payload_unknown_session,passed,0.716
+T4-07,,run_t4_07.py,T4-07a unchanged Charging_Data.csv,passed,0.0
+T4-07,,run_t4_07.py,T4-07b one digit changed in data row 1000 (byte 190 of the row),passed,0.0
+T4-07,,run_t4_07.py,T4-07c data row 1000 deleted,passed,0.0

@@ -22,7 +22,8 @@ def write(df, stem, caption):
     TAB.mkdir(parents=True, exist_ok=True)
     df.to_csv(TAB / f"{stem}.csv", index=False)
     with open(TAB / f"{stem}.tex", "w", encoding="utf-8") as f:
-        f.write(df.to_latex(index=False, float_format="%.4g", caption=caption, label=f"tab:{stem}", na_rep="--"))
+        f.write(df.to_latex(index=False, float_format="%.4g", caption=caption, label=f"tab:{stem}", na_rep="--",
+                            escape=True))
     print(f"wrote {stem}.csv/.tex ({len(df)} rows)")
 
 

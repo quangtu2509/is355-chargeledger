@@ -1,0 +1,8 @@
+quantity,value,ci95_low,ci95_high,registered_criterion,n
+"total gross difference, start rule vs pro-rata (%)",1.705370075513879,0.03156368699232808,3.3823967438080724,within +-3%,1000
+total energy-charge difference (%),1.7302453806517848,0.032023232347460955,3.4297006804436307,--,1000
+share of sessions crossing a tariff change,0.24,0.216,0.266025,0.20-0.30,1000
+crossing sessions: median per-session gross difference (%),3.3359140832966525,,,--,240
+crossing sessions: p10 / p90 per-session difference (%),,-48.52758304027683,80.8444909732721,--,240
+crossing sessions billed higher by the start rule (%),52.916666666666664,,,--,240
+non-crossing sessions with |difference| > 1 fen,0.0,,,0,760

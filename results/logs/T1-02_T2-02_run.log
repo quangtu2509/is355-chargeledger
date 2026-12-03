@@ -1,0 +1,5 @@
+C1 seed 355: D=0.0285 (bound 0.043); max tier diff 2.55 pts; strata 72/72; posts 92/92
+C1 31 seeds: D min 0.0147 median 0.0227 max 0.0463; seeds over bound 2
+T2-02: total gross diff +1.71% (bootstrap 95% CI [+0.03; +3.38]); crossing share 0.240; non-crossing sessions with |diff|>1 fen: 0
+T2-02: per-session differences equal the Week 4 pilot file: True
+{"rows": {"T1-02_draws.csv": 256, "T2-02_sessions.csv": 1000, "T2-02_bootstrap.csv": 1000}, "wall_seconds": 11.4}

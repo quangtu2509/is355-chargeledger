@@ -1,0 +1,29 @@
+{
+ "scenario": "T1-01",
+ "run_date": "2026-12-03",
+ "git_commit": "uncommitted (base 683c66e; source sha256 in logs/T1-01_meta.json)",
+ "command": "run_t1_01.py --port 8575 --anvil /home/toked/.foundry/bin/anvil --support ../data_prep --out ../results --commit uncommitted (base 683c66e; source sha256 in logs/T1-01_meta.json)",
+ "python": "3.12.3",
+ "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "vyper": "0.4.3",
+ "web3": "8.0.0",
+ "source_sha256": {
+  "ChargeLedger.vy": "4710a14a897753df6608e7b83460d5a512fabbcd379569e8f7338cbd21989271",
+  "CLTToken.vy": "0a4c401b5bddf1dbcf220cea4656296f2412fcb3a4d00f2fccb1d2eaa22e61e7",
+  "run_h3_h4.py": "f11be09f418845c3246f9013d4a25b6bb05b37503cc34769995ce6bb697b507f",
+  "run_t1_01.py": "75360f31acff85d32b41d66aac06bb4c5e08b6fbc6f009e497f7191399e3ca90",
+  "expected_bills.csv": "d769511e669c6d0e2c833d0838bc9c940792c7876b5ab8a71cf36814dac45d90",
+  "sample_manifest.csv": "8110906cb49e8febebe68bd2e3d16cf7ec6bcedaecdf9a1ef24ec342fb61226b"
+ },
+ "anvil": "anvil/v1.5.1",
+ "seconds": {
+  "B": 72.5,
+  "F": 106.9,
+  "B2": 161.9,
+  "F2": 235.1
+ },
+ "wall_seconds": 581.2,
+ "rows": {
+  "T1-01_bills.csv": 4400
+ }
+}

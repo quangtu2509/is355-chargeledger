@@ -4,10 +4,31 @@ PY ?= python3 -I
 ANVIL ?= $(shell which anvil)
 COMMIT ?= $(shell git rev-parse --short HEAD)
 
+DATASET ?= ../Dataset
+
 results:
 	$(PY) scripts/aggregate_h3_h4.py
 	$(PY) scripts/aggregate_packing.py
+	$(PY) scripts/aggregate_correctness.py
 	$(PY) scripts/make_figures_h3_h4.py
+	$(PY) scripts/make_figures_correctness.py
+
+# T1-01 (H1) on Anvil, pilot venv (about 8 min); overwrites results/raw/T1-01_bills.csv
+runs-t1-01:
+	cd experiments && $(PY) run_t1_01.py --port 8575 --anvil "$(ANVIL)" --support ../data_prep --out ../results --commit "$(COMMIT)" > ../results/logs/T1-01_run.log
+
+# T1-02 (data check C1) and T2-02 (H6), Python only, pilot venv (about 15 s); needs Charging_Data.csv and
+# Time-of-use_Price.csv in $(DATASET) (not in the repository; the SHA-256 is checked against data_prep/manifest.json)
+runs-data-checks:
+	cd experiments && $(PY) run_data_checks.py --source "$(abspath $(DATASET))/Charging_Data.csv" --tou "$(abspath $(DATASET))/Time-of-use_Price.csv" --support ../data_prep --out ../results --commit "$(COMMIT)" > ../results/logs/T1-02_T2-02_run.log
+
+# T4-07 (detect only): altered copies of Charging_Data.csv must stop run_data_checks.py at the hash gate (pilot venv)
+runs-t4-07:
+	cd experiments && $(PY) run_t4_07.py --source "$(abspath $(DATASET))/Charging_Data.csv" --tou "$(abspath $(DATASET))/Time-of-use_Price.csv" --support ../data_prep --out ../results --commit "$(COMMIT)" > ../results/logs/T4-07_run.log
+
+# T3/T4 functional and security tests, ape venv; JUnit XML is the raw file
+runs-tests:
+	cd ape_project && ape test --network ethereum:local:foundry --junitxml=../results/raw/T3_T4_tests.xml -o junit_suite_name=T3_T4 > ../results/logs/ape_test_t3_t4.log
 
 # Re-run the registered scenarios (about 10 min in parallel; overwrites results/raw for these scenarios)
 runs:
@@ -21,4 +42,4 @@ runs:
 runs-packing:
 	cd experiments && $(PY) run_packing.py --port 8574 --anvil "$(ANVIL)" --support ../data_prep --out ../results --commit "$(COMMIT)" > ../results/logs/T2-01P_run.log
 
-.PHONY: results runs runs-packing
+.PHONY: results runs runs-packing runs-t1-01 runs-data-checks runs-t4-07 runs-tests

@@ -1,0 +1,61 @@
+{
+ "scenarios": [
+  "T1-02",
+  "T2-02"
+ ],
+ "run_date": "2026-12-03",
+ "git_commit": "uncommitted (base 683c66e; source sha256 in logs/T1-02_T2-02_meta.json)",
+ "command": "run_data_checks.py --source /mnt/d/LAB IN SCHOOL/BLOCKCHAIN/Final Project/Dataset/Charging_Data.csv --tou /mnt/d/LAB IN SCHOOL/BLOCKCHAIN/Final Project/Dataset/Time-of-use_Price.csv --support ../data_prep --out ../results --commit uncommitted (base 683c66e; source sha256 in logs/T1-02_T2-02_meta.json)",
+ "python": "3.12.3",
+ "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "pandas": "3.0.5",
+ "numpy": "2.5.3",
+ "source_sha256_checked": "6f3643db401327ec4f4a074109987706e421896869acac26a8ee1a5c6e3b45ee",
+ "c1_seeds": [
+  355,
+  356,
+  357,
+  358,
+  359,
+  360,
+  361,
+  362,
+  363,
+  364,
+  365,
+  366,
+  367,
+  368,
+  369,
+  370,
+  371,
+  372,
+  373,
+  374,
+  375,
+  376,
+  377,
+  378,
+  379,
+  380,
+  381,
+  382,
+  383,
+  384,
+  385
+ ],
+ "bootstrap_seed": 2202,
+ "bootstrap_replicates": 1000,
+ "code_sha256": {
+  "run_data_checks.py": "2e956690b17ae9ef5ac007babc142d614d8708eb2dcf2cbee315bbb814bbe6b1",
+  "sample_stratified.py": "db4d5ca0a84041f0a6133a90da56be547454272c4c9e0db522f68e20391a935a",
+  "tou_reference.py": "42693e83ed96d5d2c04eefe3f26e6ac2725dcf4ed6767f69d59d664b8b43d1cf",
+  "tou_sensitivity.py": "04f09ccd4e465c3f081b27b2e872280f88e18eed6c5778e3364ec5a2cd687042"
+ },
+ "rows": {
+  "T1-02_draws.csv": 256,
+  "T2-02_sessions.csv": 1000,
+  "T2-02_bootstrap.csv": 1000
+ },
+ "wall_seconds": 11.4
+}

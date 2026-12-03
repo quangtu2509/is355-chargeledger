@@ -1,0 +1,5 @@
+T1-01 B  sessions matching the reference bill on all five checks: 1100/1100
+T1-01 F  sessions matching the reference bill on all five checks: 1100/1100
+T1-01 B2 sessions matching the reference bill on all five checks: 1100/1100
+T1-01 F2 sessions matching the reference bill on all five checks: 1100/1100
+{"scenario": "T1-01", "rows": {"T1-01_bills.csv": 4400}, "wall_seconds": 581.2}

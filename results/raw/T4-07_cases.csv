@@ -1,0 +1,4 @@
+test_id,function,case,expected,observed,passed,scenario_id,git_commit,run_date,machine
+T4-07a,source hash gate,unchanged Charging_Data.csv,SHA-256 equals manifest.json,sha256 6f3643db401327ec...,1,T4-07,uncommitted (base 683c66e),2026-12-03,LAPTOP-HU7VHRTK
+T4-07b,source hash gate (run_data_checks.py),one digit changed in data row 1000 (byte 190 of the row),abort before any output; no raw file written,exit 1; AssertionError: source file hash differs from data_prep/manifest.json: abort; raw files written: 0,1,T4-07,uncommitted (base 683c66e),2026-12-03,LAPTOP-HU7VHRTK
+T4-07c,source hash gate (run_data_checks.py),data row 1000 deleted,abort before any output; no raw file written,exit 1; AssertionError: source file hash differs from data_prep/manifest.json: abort; raw files written: 0,1,T4-07,uncommitted (base 683c66e),2026-12-03,LAPTOP-HU7VHRTK

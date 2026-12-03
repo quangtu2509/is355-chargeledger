@@ -1,0 +1,23 @@
+scenario_id,function,test_cases,passed,failed,skipped
+T3-01,register_session,2,2,0,0
+T3-02,register_session,2,2,0,0
+T3-03,register_session,3,3,0,0
+T3-04,register_session,3,3,0,0
+T3-05,quote / quote_payload,14,14,0,0
+T3-06,pay_session,8,8,0,0
+T3-07,pay_session,2,2,0,0
+T3-08,pay_session,3,3,0,0
+T3-09,set_operator,2,2,0,0
+T3-10,set_tariff,4,4,0,0
+T3-11,"CLT mint, transfer",1,1,0,0
+T3-12,"CLT approve, transferFrom",1,1,0,0
+T3-V,"variant flags and storage (B, H, G, F, B2, F2)",12,12,0,0
+T4-01,duplicate settlement,13,13,0,0
+T4-02,tampered payload,78,78,0,0
+T4-03,unauthorised callers,2,2,0,0
+T4-04,boundary inputs,57,57,0,0
+T4-05,reentrancy through the token,2,2,0,0
+T4-06,operator commits false data (outside the design),1,1,0,0
+T4-07,off-chain source file altered (hash gate),3,3,0,0
+T2-01P,packed layout ChargeLedgerPacked.vy (regression of T3/T4 cases),63,63,0,0
+total,,276,276,0,0

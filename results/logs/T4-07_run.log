@@ -1,0 +1,4 @@
+test_id                                                     case                                                                                                   observed  passed
+ T4-07a                              unchanged Charging_Data.csv                                                                                 sha256 6f3643db401327ec...       1
+ T4-07b one digit changed in data row 1000 (byte 190 of the row) exit 1; AssertionError: source file hash differs from data_prep/manifest.json: abort; raw files written: 0       1
+ T4-07c                                    data row 1000 deleted exit 1; AssertionError: source file hash differs from data_prep/manifest.json: abort; raw files written: 0       1

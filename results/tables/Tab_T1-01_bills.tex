@@ -1,0 +1,14 @@
+\begin{table}
+\caption{T1-01 (H1): contract bill vs independent TOU reference on all manifest sessions; one deterministic run per variant; a session matches when quote, quote\_payload, event amount, payer debit and recipient credit all equal the reference; upper bound = exact one-sided 95\% bound of the mismatch rate}
+\label{tab:Tab_T1-01_bills}
+\begin{tabular}{lrrrrrrrrrrrrrrrrr}
+\toprule
+variant & sessions & replay100 & strat & quote\_mismatch & quote\_payload\_mismatch & event\_mismatch & debit\_mismatch & credit\_mismatch & sessions\_with\_any\_mismatch & upper95\_one\_sided\_mismatch\_pct & months & months\_with\_mismatch & districts & districts\_with\_mismatch & tiers & total\_reference\_clt & total\_settled\_clt \\
+\midrule
+B & 1100 & 100 & 1000 & 0 & 0 & 0 & 0 & 0 & 0 & 0.272 & 25 & 0 & 3 & 0 & 3 & 1.536e+04 & 1.536e+04 \\
+F & 1100 & 100 & 1000 & 0 & 0 & 0 & 0 & 0 & 0 & 0.272 & 25 & 0 & 3 & 0 & 3 & 1.536e+04 & 1.536e+04 \\
+B2 & 1100 & 100 & 1000 & 0 & 0 & 0 & 0 & 0 & 0 & 0.272 & 25 & 0 & 3 & 0 & 3 & 1.536e+04 & 1.536e+04 \\
+F2 & 1100 & 100 & 1000 & 0 & 0 & 0 & 0 & 0 & 0 & 0.272 & 25 & 0 & 3 & 0 & 3 & 1.536e+04 & 1.536e+04 \\
+\bottomrule
+\end{tabular}
+\end{table}

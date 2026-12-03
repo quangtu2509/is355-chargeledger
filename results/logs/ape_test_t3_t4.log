@@ -1,0 +1,23 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.2, pluggy-1.7.0
+rootdir: /mnt/d/LAB IN SCHOOL/BLOCKCHAIN/Final Project/is355-chargeledger/ape_project
+plugins: eth-ape-0.8.54, hypothesis-6.170.15
+collected 273 items
+
+tests/test_packed.py ................................................... [ 18%]
+............                                                             [ 23%]
+tests/test_t3_functional.py ..............                               [ 28%]
+tests/test_t3_t4_plan.py ............................................... [ 45%]
+.......................................                                  [ 59%]
+tests/test_variants.py ................................................. [ 77%]
+.............................................................            [100%]
+
+=============================== warnings summary ===============================
+tests/test_packed.py::test_packed_flags[B]
+  /home/toked/venvs/ape/lib/python3.12/site-packages/pydantic_settings/sources/utils.py:51: IncompleteFieldDefinitionWarning: Field 'import_remapping' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+    warnings.warn(  # noqa: B028  (called from many sources at differing depths, so no stacklevel is correct)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /mnt/d/LAB IN SCHOOL/BLOCKCHAIN/Final Project/is355-chargeledger/results/raw/T3_T4_tests.xml -
+================== 273 passed, 1 warning in 209.01s (0:03:29) ==================
+exit 0
