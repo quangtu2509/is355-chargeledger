@@ -5,8 +5,9 @@
 > Mọi số liệu dưới đây đều truy được: hình/bảng → file thô `results/raw/` → lệnh → commit (cột R# trong
 > [RESULTS_MANIFEST.csv](../results/RESULTS_MANIFEST.csv)).
 >
-> **Trạng thái (03/12/2026):** đã chạy xong, **chưa commit**. Cột `git_commit` đang ghi
-> `uncommitted (base e540f8d)`. SHA-256 của mã nguồn đã chạy nằm ở mục 7 và trong `results/logs/*_meta.json`.
+> **Trạng thái (03/12/2026):** đã chạy xong và commit ở **9f8fd3c** (manifest trỏ tới commit này). Dữ liệu thô
+> được tạo trước khi commit nên cột `git_commit` trong `results/raw/` ghi `uncommitted (base e540f8d)`; SHA-256 của
+> contract và script trong `results/logs/*_meta.json` trùng với file trong 9f8fd3c (mục 7).
 
 ## Mục lục
 1. [Góp ý và cách giải quyết](#1-góp-ý-và-cách-giải-quyết)
@@ -279,8 +280,8 @@ source ~/venvs/results/bin/activate && make results
 | Pilot | `pilot/results_laptop_v3/` (v2 bị thay thế: chuỗi lý do revert lỗi định dạng) |
 
 ## 10. Việc còn lại
-1. **Commit** (PowerShell) → điền hash commit vào `RESULTS_MANIFEST.csv`. Đề Week 5 yêu cầu tag **`v1.0-report`**
-   trên commit nộp bài, kèm GitHub release.
+1. Đã commit (9f8fd3c) và push. Khi nộp report: gắn tag **`v1.0-report`** trên commit nộp bài, kèm GitHub release
+   (yêu cầu Week 5).
 2. Viết report LNCS trên Overleaf từ mẫu `IS355_Week5_Report_LNCS_Template.zip`; dùng `docs/REPORT_H3_H4.md`, các hình
    `.pdf` và bảng `.tex` ở trên.
 3. Các góp ý Week 4 còn mở: 3 (struct packing), 4 (hạ cấp H2/I1), 6 (trình bày).
