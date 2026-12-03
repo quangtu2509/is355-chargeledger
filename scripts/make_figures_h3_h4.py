@@ -136,8 +136,38 @@ def fig_t5_01():
     save(fig, "Fig_T5-01_gas_vs_state", FIG)
 
 
+def fig_t2_01p():
+    """Gas per session, unpacked vs packed layout, with the estimate written before the packed run."""
+    g = pd.read_csv(TAB / "Tab_T2-01P_gas.csv").set_index("variant").loc[VAR]
+    fig, ax = setup("double", height_ratio=0.34)
+    y = np.arange(len(VAR))[::-1]
+    h = 0.38
+    for yi, v in zip(y, VAR):
+        c = STYLE[v]["color"]
+        ax.barh(yi + h / 2, g.loc[v, "session_unpacked"] / 1000, h, color=c, alpha=0.35, hatch=HATCH[v],
+                edgecolor="white", linewidth=0.3)
+        ax.barh(yi - h / 2, g.loc[v, "session_packed"] / 1000, h, color=c, hatch=HATCH[v], edgecolor="white",
+                linewidth=0.3)
+        ax.plot(g.loc[v, "estimate_session_packed"] / 1000, yi - h / 2, marker="|", color="black", markersize=9,
+                markeredgewidth=1.2)
+        ax.text(g.loc[v, "session_unpacked"] / 1000 + 2, yi + h / 2, f"{g.loc[v, 'session_unpacked']:,.0f}",
+                va="center", fontsize=6, color=GREY)
+        ax.text(g.loc[v, "session_packed"] / 1000 + 2, yi - h / 2,
+                f"{g.loc[v, 'session_packed']:,.0f}  (-{g.loc[v, 'saving_pct']:.1f}%)", va="center", fontsize=6.5)
+    ax.set_yticks(y, VAR)
+    ax.set_xlim(0, 320)
+    ax.grid(axis="y", visible=False)
+    ax.set_xlabel("Gas per session (thousands): unpacked (light, upper) vs packed (solid, lower); "
+                  "| = estimate made before the run")
+    ax.text(0.995, 1.02, f"paired over {int(g['pairs'].min())} sessions per variant", transform=ax.transAxes,
+            ha="right", va="bottom", fontsize=6, color=GREY)
+    save(fig, "Fig_T2-01P_packing", FIG)
+
+
 if __name__ == "__main__":
     fig_t1_03()
     fig_t2_01_matrix()
     fig_t2_01_gas()
     fig_t5_01()
+    if (TAB / "Tab_T2-01P_gas.csv").exists():
+        fig_t2_01p()

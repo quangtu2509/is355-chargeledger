@@ -1,0 +1,97 @@
+scenario_id,variant,layout,case,predicted_blocked,observed_blocked,outcome,git_commit,run_date
+T2-01P,B,packed,A1_duplicate_settlement,0,0,ACCEPTED,49279f5,2026-12-03
+T2-01P,B,packed,A2_tampered_energy,0,0,ACCEPTED,49279f5,2026-12-03
+T2-01P,B,packed,A2b_tampered_start,0,0,ACCEPTED,49279f5,2026-12-03
+T2-01P,B,packed,A10_tampered_post_id,0,0,ACCEPTED,49279f5,2026-12-03
+T2-01P,B,packed,A11_tampered_hist_gross,0,0,ACCEPTED,49279f5,2026-12-03
+T2-01P,B,packed,A12_tampered_hist_paid,0,0,ACCEPTED,49279f5,2026-12-03
+T2-01P,B,packed,A13_tampered_schema_tag,0,0,ACCEPTED,49279f5,2026-12-03
+T2-01P,B,packed,A3_wrong_payer,1,1,reverted: not payer,49279f5,2026-12-03
+T2-01P,B,packed,A4_unknown_session,1,1,reverted: unknown session,49279f5,2026-12-03
+T2-01P,B,packed,A5_duplicate_registration,1,1,reverted: session exists,49279f5,2026-12-03
+T2-01P,B,packed,A6_unauthorised_register,1,1,reverted: not operator,49279f5,2026-12-03
+T2-01P,B,packed,A7_wrong_quote,1,1,reverted: quote mismatch,49279f5,2026-12-03
+T2-01P,B,packed,A8_energy_zero,1,1,reverted: bad energy,49279f5,2026-12-03
+T2-01P,B,packed,A8_energy_over_max,1,1,reverted: bad energy,49279f5,2026-12-03
+T2-01P,B,packed,A8_start_1440,1,1,reverted: bad start,49279f5,2026-12-03
+T2-01P,B,packed,A9_no_allowance,1,1,reverted: insufficient allowance,49279f5,2026-12-03
+T2-01P,H,packed,A1_duplicate_settlement,0,0,ACCEPTED,49279f5,2026-12-03
+T2-01P,H,packed,A2_tampered_energy,1,1,reverted: hash mismatch,49279f5,2026-12-03
+T2-01P,H,packed,A2b_tampered_start,1,1,reverted: hash mismatch,49279f5,2026-12-03
+T2-01P,H,packed,A10_tampered_post_id,1,1,reverted: hash mismatch,49279f5,2026-12-03
+T2-01P,H,packed,A11_tampered_hist_gross,1,1,reverted: hash mismatch,49279f5,2026-12-03
+T2-01P,H,packed,A12_tampered_hist_paid,1,1,reverted: hash mismatch,49279f5,2026-12-03
+T2-01P,H,packed,A13_tampered_schema_tag,1,1,reverted: hash mismatch,49279f5,2026-12-03
+T2-01P,H,packed,A3_wrong_payer,1,1,reverted: not payer,49279f5,2026-12-03
+T2-01P,H,packed,A4_unknown_session,1,1,reverted: unknown session,49279f5,2026-12-03
+T2-01P,H,packed,A5_duplicate_registration,1,1,reverted: session exists,49279f5,2026-12-03
+T2-01P,H,packed,A6_unauthorised_register,1,1,reverted: not operator,49279f5,2026-12-03
+T2-01P,H,packed,A7_wrong_quote,1,1,reverted: quote mismatch,49279f5,2026-12-03
+T2-01P,H,packed,A8_energy_zero,1,1,reverted: bad energy,49279f5,2026-12-03
+T2-01P,H,packed,A8_energy_over_max,1,1,reverted: bad energy,49279f5,2026-12-03
+T2-01P,H,packed,A8_start_1440,1,1,reverted: bad start,49279f5,2026-12-03
+T2-01P,H,packed,A9_no_allowance,1,1,reverted: insufficient allowance,49279f5,2026-12-03
+T2-01P,G,packed,A1_duplicate_settlement,1,1,reverted: already settled,49279f5,2026-12-03
+T2-01P,G,packed,A2_tampered_energy,0,0,ACCEPTED,49279f5,2026-12-03
+T2-01P,G,packed,A2b_tampered_start,0,0,ACCEPTED,49279f5,2026-12-03
+T2-01P,G,packed,A10_tampered_post_id,0,0,ACCEPTED,49279f5,2026-12-03
+T2-01P,G,packed,A11_tampered_hist_gross,0,0,ACCEPTED,49279f5,2026-12-03
+T2-01P,G,packed,A12_tampered_hist_paid,0,0,ACCEPTED,49279f5,2026-12-03
+T2-01P,G,packed,A13_tampered_schema_tag,0,0,ACCEPTED,49279f5,2026-12-03
+T2-01P,G,packed,A3_wrong_payer,1,1,reverted: not payer,49279f5,2026-12-03
+T2-01P,G,packed,A4_unknown_session,1,1,reverted: unknown session,49279f5,2026-12-03
+T2-01P,G,packed,A5_duplicate_registration,1,1,reverted: session exists,49279f5,2026-12-03
+T2-01P,G,packed,A6_unauthorised_register,1,1,reverted: not operator,49279f5,2026-12-03
+T2-01P,G,packed,A7_wrong_quote,1,1,reverted: quote mismatch,49279f5,2026-12-03
+T2-01P,G,packed,A8_energy_zero,1,1,reverted: bad energy,49279f5,2026-12-03
+T2-01P,G,packed,A8_energy_over_max,1,1,reverted: bad energy,49279f5,2026-12-03
+T2-01P,G,packed,A8_start_1440,1,1,reverted: bad start,49279f5,2026-12-03
+T2-01P,G,packed,A9_no_allowance,1,1,reverted: insufficient allowance,49279f5,2026-12-03
+T2-01P,F,packed,A1_duplicate_settlement,1,1,reverted: already settled,49279f5,2026-12-03
+T2-01P,F,packed,A2_tampered_energy,1,1,reverted: hash mismatch,49279f5,2026-12-03
+T2-01P,F,packed,A2b_tampered_start,1,1,reverted: hash mismatch,49279f5,2026-12-03
+T2-01P,F,packed,A10_tampered_post_id,1,1,reverted: hash mismatch,49279f5,2026-12-03
+T2-01P,F,packed,A11_tampered_hist_gross,1,1,reverted: hash mismatch,49279f5,2026-12-03
+T2-01P,F,packed,A12_tampered_hist_paid,1,1,reverted: hash mismatch,49279f5,2026-12-03
+T2-01P,F,packed,A13_tampered_schema_tag,1,1,reverted: hash mismatch,49279f5,2026-12-03
+T2-01P,F,packed,A3_wrong_payer,1,1,reverted: not payer,49279f5,2026-12-03
+T2-01P,F,packed,A4_unknown_session,1,1,reverted: unknown session,49279f5,2026-12-03
+T2-01P,F,packed,A5_duplicate_registration,1,1,reverted: session exists,49279f5,2026-12-03
+T2-01P,F,packed,A6_unauthorised_register,1,1,reverted: not operator,49279f5,2026-12-03
+T2-01P,F,packed,A7_wrong_quote,1,1,reverted: quote mismatch,49279f5,2026-12-03
+T2-01P,F,packed,A8_energy_zero,1,1,reverted: bad energy,49279f5,2026-12-03
+T2-01P,F,packed,A8_energy_over_max,1,1,reverted: bad energy,49279f5,2026-12-03
+T2-01P,F,packed,A8_start_1440,1,1,reverted: bad start,49279f5,2026-12-03
+T2-01P,F,packed,A9_no_allowance,1,1,reverted: insufficient allowance,49279f5,2026-12-03
+T2-01P,B2,packed,A1_duplicate_settlement,1,1,reverted: already settled,49279f5,2026-12-03
+T2-01P,B2,packed,A2_tampered_energy,1,1,reverted: energy mismatch,49279f5,2026-12-03
+T2-01P,B2,packed,A2b_tampered_start,1,1,reverted: start mismatch,49279f5,2026-12-03
+T2-01P,B2,packed,A10_tampered_post_id,0,0,ACCEPTED,49279f5,2026-12-03
+T2-01P,B2,packed,A11_tampered_hist_gross,0,0,ACCEPTED,49279f5,2026-12-03
+T2-01P,B2,packed,A12_tampered_hist_paid,0,0,ACCEPTED,49279f5,2026-12-03
+T2-01P,B2,packed,A13_tampered_schema_tag,0,0,ACCEPTED,49279f5,2026-12-03
+T2-01P,B2,packed,A3_wrong_payer,1,1,reverted: not payer,49279f5,2026-12-03
+T2-01P,B2,packed,A4_unknown_session,1,1,reverted: unknown session,49279f5,2026-12-03
+T2-01P,B2,packed,A5_duplicate_registration,1,1,reverted: session exists,49279f5,2026-12-03
+T2-01P,B2,packed,A6_unauthorised_register,1,1,reverted: not operator,49279f5,2026-12-03
+T2-01P,B2,packed,A7_wrong_quote,1,1,reverted: quote mismatch,49279f5,2026-12-03
+T2-01P,B2,packed,A8_energy_zero,1,1,reverted: bad energy,49279f5,2026-12-03
+T2-01P,B2,packed,A8_energy_over_max,1,1,reverted: bad energy,49279f5,2026-12-03
+T2-01P,B2,packed,A8_start_1440,1,1,reverted: bad start,49279f5,2026-12-03
+T2-01P,B2,packed,A9_no_allowance,1,1,reverted: insufficient allowance,49279f5,2026-12-03
+T2-01P,F2,packed,A1_duplicate_settlement,1,1,reverted: already settled,49279f5,2026-12-03
+T2-01P,F2,packed,A2_tampered_energy,1,1,reverted: hash mismatch,49279f5,2026-12-03
+T2-01P,F2,packed,A2b_tampered_start,1,1,reverted: hash mismatch,49279f5,2026-12-03
+T2-01P,F2,packed,A10_tampered_post_id,1,1,reverted: hash mismatch,49279f5,2026-12-03
+T2-01P,F2,packed,A11_tampered_hist_gross,1,1,reverted: hash mismatch,49279f5,2026-12-03
+T2-01P,F2,packed,A12_tampered_hist_paid,1,1,reverted: hash mismatch,49279f5,2026-12-03
+T2-01P,F2,packed,A13_tampered_schema_tag,1,1,reverted: hash mismatch,49279f5,2026-12-03
+T2-01P,F2,packed,A3_wrong_payer,1,1,reverted: not payer,49279f5,2026-12-03
+T2-01P,F2,packed,A4_unknown_session,1,1,reverted: unknown session,49279f5,2026-12-03
+T2-01P,F2,packed,A5_duplicate_registration,1,1,reverted: session exists,49279f5,2026-12-03
+T2-01P,F2,packed,A6_unauthorised_register,1,1,reverted: not operator,49279f5,2026-12-03
+T2-01P,F2,packed,A7_wrong_quote,1,1,reverted: quote mismatch,49279f5,2026-12-03
+T2-01P,F2,packed,A8_energy_zero,1,1,reverted: bad energy,49279f5,2026-12-03
+T2-01P,F2,packed,A8_energy_over_max,1,1,reverted: bad energy,49279f5,2026-12-03
+T2-01P,F2,packed,A8_start_1440,1,1,reverted: bad start,49279f5,2026-12-03
+T2-01P,F2,packed,A9_no_allowance,1,1,reverted: insufficient allowance,49279f5,2026-12-03

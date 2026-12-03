@@ -1,4 +1,4 @@
-# Minh chứng H3/H4 sau góp ý Week 4 (mục 1–2): lưu tạm, chưa phải report
+# Minh chứng H3/H4 sau góp ý Week 4 (mục 1–4): lưu tạm, chưa phải report
 
 > File tạm, gom mọi minh chứng (hình, bảng, dòng dữ liệu thô, log, hash) cho phần H3/H4.
 > Report LNCS sẽ viết sau. Text tiếng Anh soạn sẵn cho report: [REPORT_H3_H4.md](REPORT_H3_H4.md).
@@ -8,13 +8,17 @@
 > **Trạng thái (03/12/2026):** đã chạy xong và commit ở **9f8fd3c** (manifest trỏ tới commit này). Dữ liệu thô
 > được tạo trước khi commit nên cột `git_commit` trong `results/raw/` ghi `uncommitted (base e540f8d)`; SHA-256 của
 > contract và script trong `results/logs/*_meta.json` trùng với file trong 9f8fd3c (mục 7).
+> Góp ý 3 (pack struct): ước tính commit trước ở **1b896f1**, code commit **49279f5** trước khi đo, nên dữ liệu T2-01P
+> ghi đúng `git_commit = 49279f5` (mục 4b).
 
 ## Mục lục
 1. [Góp ý và cách giải quyết](#1-góp-ý-và-cách-giải-quyết)
 2. [Biến thể contract](#2-biến-thể-contract)
 3. [H3: hash thêm được gì (T1-03, T2-01)](#3-h3-hash-thêm-được-gì)
 4. [H4: hash tốn bao nhiêu (T2-01, T5-01)](#4-h4-hash-tốn-bao-nhiêu)
-5. [Kiểm thử (Ape, 124 test)](#5-kiểm-thử)
+4b. [Góp ý 3: pack struct (T2-01P)](#4b-góp-ý-3-pack-struct-t2-01p)
+4c. [Góp ý 4: H2/I1](#4c-góp-ý-4-h2i1)
+5. [Kiểm thử (Ape, 187 test)](#5-kiểm-thử)
 6. [Pilot chạy lại (v3)](#6-pilot-chạy-lại-v3)
 7. [Môi trường, thời gian chạy, hash mã nguồn](#7-môi-trường-thời-gian-chạy-hash)
 8. [Lệnh tái lập](#8-lệnh-tái-lập)
@@ -25,12 +29,14 @@
 
 ## 1. Góp ý và cách giải quyết
 
-| # | Góp ý Week 4 (mức Cao) | Đã làm | Minh chứng chính |
+| # | Góp ý Week 4 (mức) | Đã làm | Minh chứng chính |
 |---|---|---|---|
 | 1 | Baseline B quá yếu nên H3 hiển nhiên đúng. Cần baseline "lập trình viên bình thường": lưu energy, start, cờ settled, không hash; đo hash thêm được gì và tốn bao nhiêu | Thêm **B2** = (không hash, cờ settled, lưu energy/start). T1-03 đo 7 loại tấn công × 200 lần trên B, B2, F, F2 | Hình 1, Hình 2, Bảng 3.1 |
 | 2 | F lưu energy/start thừa (đã nằm trong recordHash, khoảng 44k gas). Cho quote nhận payload; đo biến thể chỉ-hash trong T2-01 và T5-01 | Thêm **F2** = (hash, cờ settled, không lưu plain). Thêm view `quote_payload(p)`. Đo F2 trong T2-01 (1.000 phiên) và T5-01 (3 kích thước state) | Hình 3, Hình 4, Bảng 4.1–4.3 |
+| 3 (TB) | Session 9 trường = 9 slot; pack struct phải tự ghép bit; ước tính trước mức tiết kiệm | Ước tính commit trước (1b896f1), rồi `ChargeLedgerPacked.vy` + 63 test, đo T2-01P trên 1.000 phiên × 6 biến thể | Hình 5, Bảng 4b.1–4b.2 |
+| 4 (TB) | H2 đúng theo cách chọn mẫu, không liên quan blockchain; không coi I1 ngang I2 | I1 bỏ khỏi danh sách cải tiến (thành bước chuẩn bị dữ liệu); H2 thành kiểm tra chất lượng dữ liệu C1 | Mục 4c, `docs/REPORT_H2_I1.md` |
 
-Các thay đổi so với kế hoạch Week 4 ghi trong [results/DEVIATIONS.md](../results/DEVIATIONS.md), dòng 2–7.
+Các thay đổi so với kế hoạch Week 4 ghi trong [results/DEVIATIONS.md](../results/DEVIATIONS.md), dòng 2–9.
 
 ## 2. Biến thể contract
 
@@ -199,12 +205,82 @@ Vùng xám là ngưỡng đăng ký ±0,5%.*
   bố cục Week 4 (F) tăng 9,8%."
 * Đánh đổi của F2: contract không kiểm được tham số `energy_wh`/`start_minute` lúc register có khớp hash hay không
   (F sẽ revert lúc pay). Đây cùng giả định tin tưởng với T4-06.
+* **Lưu ý từ góp ý 3 (mục 4b):** "F2 rẻ hơn B2" chỉ đúng khi chưa pack. Khi pack, F2/B2 = 1,185. Con số không phụ thuộc
+  bố cục là chi phí tuyệt đối của hash: **F − B2 = +24.746 gas/phiên ở cả hai bố cục**.
+
+---
+
+## 4b. Góp ý 3: pack struct (T2-01P)
+
+Chi tiết: [docs/PACKING.md](PACKING.md). Contract: [ChargeLedgerPacked.vy](../pilot/contracts/ChargeLedgerPacked.vy)
+(2 bản giống hệt, SHA-256 `2a0368d6…fcd8568c`). Bố cục:
+
+```
+word1 = payer | rate << 160 | energy_wh << 177 | start_minute << 197 | settled << 208   (209/256 bit)
+word2 = recipient | service_fee << 160 | discount << 208                                (256/256 bit)
+record_hash                                                                             (slot riêng, khi HASH_CHECK)
+```
+
+Trình tự (truy được qua git):
+1. `1b896f1`: commit **ước tính** (Phần A của PACKING.md), lúc đó chưa có contract pack.
+2. `49279f5`: commit contract + 63 test (cả bộ 187 đạt) + script đo.
+3. Đo T2-01P bằng đúng quy trình T2-01 (cùng 1.000 phiên, cùng thứ tự, cùng 16 ca), `git_commit = 49279f5`, 9 phút 12 giây.
+
+### Hình 5: gas mỗi phiên, chưa pack vs đã pack (R16, R19)
+
+![Fig T2-01P](../results/figures/Fig_T2-01P_packing.png)
+
+*Nguồn: `results/tables/Tab_T2-01P_gas.csv` ← `results/raw/T2-01P_gas.csv` (12.000 dòng) ghép với `T2-01_gas.csv`
+theo (biến thể, sample_id). Vạch đen = ước tính đã commit trước khi chạy.*
+
+**Bảng 4b.1** (990 phiên ghép cặp mỗi biến thể; gas tất định nên mức tiết kiệm giống hệt ở cả 990 phiên)
+
+| Biến thể | Chưa pack | Đã pack | Tiết kiệm | Ước tính | Lệch ước tính |
+|---|---:|---:|---:|---:|---:|
+| B | 182.469 | 129.687 | −52.782 (−28,9%) | 130.069 | −0,29% |
+| G | 204.750 | 132.708 | −72.042 (−35,2%) | 133.250 | −0,41% |
+| H | 256.002 | 154.562 | −101.440 (−39,6%) | 155.402 | −0,54% |
+| B2 | 253.537 | 132.837 | −120.700 (−47,6%) | 133.837 | −0,75% |
+| F2 | 229.496 | 157.454 | −72.042 (−31,4%) | 157.996 | −0,34% |
+| F | 278.283 | 157.583 | −120.700 (−43,4%) | 158.583 | −0,63% |
+
+* Hóa đơn: 1000/1000 đúng ở mọi biến thể. Ma trận lạm dụng: 96/96 đúng dự đoán, **cùng kết quả và cùng lý do revert**
+  với bản chưa pack ở cả 96 ô (`Tab_T2-01P_matrix.csv`, R18).
+* Chi phí của pack: deploy +99.638 gas; runtime 5.207 → 5.666 byte; thêm 2 kiểm tra giới hạn (phí, giảm giá < 2^48 fen).
+
+**Bảng 4b.2: so sánh biến thể ở hai bố cục** (`Tab_T2-01P_ratio.csv`, R17)
+
+| So sánh | Chưa pack | Đã pack |
+|---|---:|---:|
+| F / B (tỷ lệ H4 đã đăng ký) | 1,525 | **1,215** |
+| B2 / B | 1,389 | 1,024 |
+| F2 / B2 | **0,905** (−24.041) | **1,185** (+24.617) |
+| F / B2 | 1,098 (+24.746) | 1,186 (+24.746) |
+| F / F2 | 1,213 (+48.787) | 1,001 (+129) |
+
+**Kết luận góp ý 3:**
+* Ước tính đúng: mọi biến thể lệch −0,29% … −0,75% mỗi phiên.
+* Pack tiết kiệm 29–48% gas mỗi phiên, không đổi hóa đơn hay tính an toàn.
+* Khi pack, lưu energy/start gần như miễn phí (F − F2 = +129 gas) nên "lưu thừa" của góp ý 2 biến mất.
+* Hash cần nguyên 1 slot 256-bit nên chi phí của nó **không đổi theo bố cục**: +24.746 gas/phiên. Khi pack, hash thành
+  chi phí +18,6% so với B2. H4 (F/B trong [1,45; 1,60]) chỉ đúng cho bố cục chưa pack.
+* Chưa đo: T5-01 trên bản pack, Sepolia. Đây là kịch bản khám phá, không đăng ký trước (DEVIATIONS dòng 8).
+
+## 4c. Góp ý 4: H2/I1
+
+Text tiếng Anh thay thế cho 9 chỗ trong report Week 4: [docs/REPORT_H2_I1.md](REPORT_H2_I1.md). Tóm tắt:
+* ChargeLedger chỉ còn **một** cải tiến là I2 (I2a hash, I2b cờ settled). I1 chuyển thành bước chuẩn bị dữ liệu.
+* H2 thành **C1 (kiểm tra chất lượng dữ liệu)**: điều kiện tiên quyết cho T2-01/T5-01, không phải giả thuyết; nếu trượt
+  thì rút lại mẫu, không bác bỏ kết luận nào về contract. Giữ nguyên số H1, H3–H6 để mọi tham chiếu cũ vẫn đúng.
+* DEVIATIONS dòng 9.
+* Còn thiếu: T1-02 (C1) chưa có file kết quả trong `results/`; số "pilot D = 0,028" trong Week 4 chưa truy được.
 
 ---
 
 ## 5. Kiểm thử
 
-Log: [results/logs/ape_test.log](../results/logs/ape_test.log). Kết quả: **`124 passed, 1 warning in 50.61s`**
+Log: [results/logs/ape_test.log](../results/logs/ape_test.log) (124 passed, lúc chạy T1-03/T2-01/T5-01) và
+[results/logs/ape_test_packed.log](../results/logs/ape_test_packed.log): **`187 passed, 1 warning in 164.63s`**
 (warning là của pydantic_settings, không liên quan contract).
 
 * 14 test Week 4 (`ape_project/tests/test_t3_functional.py`) vẫn đạt sau khi thêm cờ thứ ba.
@@ -212,6 +288,10 @@ Log: [results/logs/ape_test.log](../results/logs/ape_test.log). Kết quả: **`
   cờ của từng biến thể; slot nào được ghi; thanh toán hợp lệ; thanh toán lặp; ma trận sửa trường 6 trường × 6 biến thể
   (kèm lý do revert dự đoán); `quote` của F2 chỉ là máy tính; `quote_payload` khớp `pay_session`; `quote_payload`
   với payload bị sửa (6 × 6); sau khi đã thanh toán; phiên không tồn tại.
+* 63 test cho bản pack trong [ape_project/tests/test_packed.py](../ape_project/tests/test_packed.py): cờ; giải mã đúng
+  từng trường; thanh toán hợp lệ và lặp; ma trận sửa trường 6 × 6 (cùng dự đoán với bản gốc); hóa đơn trùng bản gốc ở
+  7 bộ giá trị biên (energy 1 và 1.000.000 Wh, phút 0/479/480/1139/1259/1260/1439, giảm giá tới 2^48−1); giới hạn mới;
+  quyền truy cập.
 
 ## 6. Pilot chạy lại (v3)
 
@@ -231,8 +311,9 @@ Máy: i5-12500H (16 luồng), WSL2 Ubuntu 24.04 (kernel 6.6.87.2), 7,6 GiB RAM c
 | T1-03 | 12:15 | 0 | `results/logs/T1-03_run.log`, `T1-03_time.txt`, `T1-03_meta.json` |
 | T2-01 | 16:03 | 0 | `results/logs/T2-01_run.log`, `T2-01_time.txt`, `T2-01_meta.json` |
 | T5-01 | 8:20 | 0 | `results/logs/T5-01_run.log`, `T5-01_time.txt`, `T5-01_meta.json` |
+| T2-01P | 9:12 | 0 | `results/logs/T2-01P_run.log`, `T2-01P_time.txt`, `T2-01P_meta.json` |
 
-Ba kịch bản chạy song song, mỗi kịch bản một Anvil riêng (cổng 8571–8573).
+Ba kịch bản đầu chạy song song, mỗi kịch bản một Anvil riêng (cổng 8571–8573); T2-01P chạy riêng (cổng 8574).
 
 **SHA-256 (03/12/2026):**
 
@@ -242,12 +323,17 @@ Ba kịch bản chạy song song, mỗi kịch bản một Anvil riêng (cổng 
 0a4c401b5bddf1dbcf220cea4656296f2412fcb3a4d00f2fccb1d2eaa22e61e7  ape_project/contracts/CLTToken.vy
 f11be09f418845c3246f9013d4a25b6bb05b37503cc34769995ce6bb697b507f  experiments/run_h3_h4.py
 ec39b89a1f230b2871abc54b555cf8d9f739dfff57d1b58cbdcd56b6d51ac6d3  scripts/aggregate_h3_h4.py
-c846a2f33f351552f0f0b54a5f329fba45e294ea8f45a6f6e70fac74c0fa5daf  scripts/make_figures_h3_h4.py
+697f788d5d0e658334292307bdd5f63012a362a628f2b9320e1cac9a376363fa  scripts/make_figures_h3_h4.py  (thêm Hình 5)
+2a0368d6ce6cc2d117a4c9a4f10d19a24e4177c7d5b201a3a8d31fb4fcd8568c  pilot/contracts/ChargeLedgerPacked.vy (= bản ape_project)
+135cf79ae9e9cf004d9188bd5cedbe9ccec19a9ec35d4a0588549bdc797414b3  experiments/run_packing.py
+1569a179f69564de60e720e701f71333fa8a264638ffb690ebe29c8e4aeab1fd  scripts/aggregate_packing.py
 c77a7c699033b098337500b5eec20ca711046f81b5af784b3b1c330cc1389ead  scripts/paper_style.py
 5cc3e18f3cf409223fffa25dad691cd3e3e5835b34482a9119d6c20986d3a866  results/raw/T1-03_attempts.csv
 863f63274ab1ffcc91afee8c8898631fe5c06bdda66bb7980d83952cab7afe31  results/raw/T2-01_gas.csv
 6b2deec1d4b6ab0bf8c20a565f6fe7b1f99b415f4f2fb84694da34cf4b9c55b6  results/raw/T2-01_matrix.csv
 42a416781229d99c28617dc7413db08d8b7cf6324853e07d5d1c98c974df63cf  results/raw/T5-01_gas.csv
+06554816b78090c4434fe42d339d7340279214fa2b52dfd25fd74ad79c7d6133  results/raw/T2-01P_gas.csv
+2e63192f00bc3a58e36871b7456926daefa2277af84dc556ea22b7b911b216bc  results/raw/T2-01P_matrix.csv
 ```
 
 Hash contract và `run_h3_h4.py` ở trên trùng với hash ghi trong `results/logs/*_meta.json` lúc chạy, nghĩa là mã
@@ -262,6 +348,9 @@ source ~/venvs/ape/bin/activate && cd ape_project && ape test --network ethereum
 # Chạy lại 3 kịch bản (venv pilot, khoảng 16 phút song song; ghi đè results/raw)
 source ~/venvs/pilot/bin/activate && make runs
 
+# Đo bản pack (venv pilot, khoảng 9 phút)
+source ~/venvs/pilot/bin/activate && make runs-packing
+
 # Bảng + hình từ raw (venv results)
 source ~/venvs/results/bin/activate && make results
 ```
@@ -270,13 +359,13 @@ source ~/venvs/results/bin/activate && make results
 
 | Loại | File |
 |---|---|
-| Hình (PDF cho report, PNG 300 dpi cho slide) | `results/figures/Fig_T1-03_acceptance_by_class`, `Fig_T2-01_abuse_matrix`, `Fig_T2-01_gas_per_session`, `Fig_T5-01_gas_vs_state` |
-| Bảng (CSV + LaTeX booktabs) | `results/tables/Tab_T1-03_acceptance`, `Tab_T1-03_accepted_matrix`, `Tab_T2-01_matrix`, `Tab_T2-01_gas`, `Tab_T2-01_paired_ratio`, `Tab_T5-01_gas`, `Tab_T5-01_state_spread` |
-| Dữ liệu thô | `results/raw/T1-03_attempts.csv` (5.600), `T2-01_gas.csv` (12.000), `T2-01_matrix.csv` (96), `T5-01_gas.csv` (720) |
+| Hình (PDF cho report, PNG 300 dpi cho slide) | `results/figures/Fig_T1-03_acceptance_by_class`, `Fig_T2-01_abuse_matrix`, `Fig_T2-01_gas_per_session`, `Fig_T5-01_gas_vs_state`, `Fig_T2-01P_packing` |
+| Bảng (CSV + LaTeX booktabs) | `results/tables/Tab_T1-03_acceptance`, `Tab_T1-03_accepted_matrix`, `Tab_T2-01_matrix`, `Tab_T2-01_gas`, `Tab_T2-01_paired_ratio`, `Tab_T5-01_gas`, `Tab_T5-01_state_spread`, `Tab_T2-01P_gas`, `Tab_T2-01P_ratio`, `Tab_T2-01P_matrix` |
+| Dữ liệu thô | `results/raw/T1-03_attempts.csv` (5.600), `T2-01_gas.csv` (12.000), `T2-01_matrix.csv` (96), `T5-01_gas.csv` (720), `T2-01P_gas.csv` (12.000), `T2-01P_matrix.csv` (96) |
 | Log | `results/logs/` (env, pip freeze ×3, ape_test, *_run, *_time, *_meta) |
-| Truy vết | `results/RESULTS_MANIFEST.csv` (R1–R15), `results/DEVIATIONS.md` (dòng 1–7) |
-| Mã | contract (2 bản), `ape_project/tests/test_variants.py`, `experiments/run_h3_h4.py`, `scripts/aggregate_h3_h4.py`, `scripts/make_figures_h3_h4.py`, `scripts/paper_style.py` (từ Results Kit), `Makefile` |
-| Text report soạn sẵn | `docs/REPORT_H3_H4.md` (tiếng Anh), `docs/CONTRACT_UPDATE.md` (mô tả thay đổi, số pilot) |
+| Truy vết | `results/RESULTS_MANIFEST.csv` (R1–R20), `results/DEVIATIONS.md` (dòng 1–9) |
+| Mã | contract (2 bản), `ChargeLedgerPacked.vy` (2 bản), `ape_project/tests/test_variants.py`, `test_packed.py`, `experiments/run_packing.py`, `scripts/aggregate_packing.py`, `experiments/run_h3_h4.py`, `scripts/aggregate_h3_h4.py`, `scripts/make_figures_h3_h4.py`, `scripts/paper_style.py` (từ Results Kit), `Makefile` |
+| Text report soạn sẵn | `docs/REPORT_H3_H4.md`, `docs/REPORT_H2_I1.md`, `docs/PACKING.md` (tiếng Anh), `docs/CONTRACT_UPDATE.md` (mô tả thay đổi, số pilot) |
 | Pilot | `pilot/results_laptop_v3/` (v2 bị thay thế: chuỗi lý do revert lỗi định dạng) |
 
 ## 10. Việc còn lại
@@ -284,4 +373,5 @@ source ~/venvs/results/bin/activate && make results
    (yêu cầu Week 5).
 2. Viết report LNCS trên Overleaf từ mẫu `IS355_Week5_Report_LNCS_Template.zip`; dùng `docs/REPORT_H3_H4.md`, các hình
    `.pdf` và bảng `.tex` ở trên.
-3. Các góp ý Week 4 còn mở: 3 (struct packing), 4 (hạ cấp H2/I1), 6 (trình bày).
+3. Góp ý Week 4 còn mở: 6 (trình bày, sửa khi viết report). Góp ý 5: có thể nhờ Thiệu chạy lại trên máy thứ hai.
+4. Chạy T1-02 (C1) vào `results/raw/` trước khi report trích số của C1.

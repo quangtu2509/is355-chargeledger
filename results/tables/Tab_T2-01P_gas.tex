@@ -1,0 +1,16 @@
+\begin{table}
+\caption{Packed vs unpacked session layout: gas per session (register + pay, known recipient), paired by session}
+\label{tab:Tab_T2-01P_gas}
+\begin{tabular}{lrrrrrrrrrrrrrrrrrrr}
+\toprule
+variant & pairs & bills_ok & sessions & register_packed & register_unpacked & pay_packed & pay_unpacked & session_packed & session_unpacked & saving_gas & saving_min & saving_max & saving_pct & estimate_session_packed & diff_vs_estimate_pct & register_diff_vs_estimate_pct & pay_diff_vs_estimate_pct & deploy_gas & runtime_bytes \\
+\midrule
+B & 990 & 1000 & 1000 & 7.754e+04 & 1.241e+05 & 5.214e+04 & 5.835e+04 & 1.297e+05 & 1.825e+05 & 5.278e+04 & 52782 & 52782 & 28.93 & 1.301e+05 & -0.2937 & -0.2213 & -0.4011 & 1392989 & 5666 \\
+G & 990 & 1000 & 1000 & 7.754e+04 & 1.241e+05 & 5.516e+04 & 8.063e+04 & 1.327e+05 & 2.047e+05 & 7.204e+04 & 72042 & 72042 & 35.19 & 1.332e+05 & -0.4068 & -0.2213 & -0.6663 & 1393001 & 5666 \\
+H & 990 & 1000 & 1000 & 9.978e+04 & 1.907e+05 & 5.478e+04 & 6.532e+04 & 1.546e+05 & 2.56e+05 & 1.014e+05 & 101440 & 101440 & 39.62 & 1.554e+05 & -0.5405 & -0.3037 & -0.9689 & 1393013 & 5666 \\
+B2 & 990 & 1000 & 1000 & 7.759e+04 & 1.685e+05 & 5.525e+04 & 8.505e+04 & 1.328e+05 & 2.535e+05 & 1.207e+05 & 120700 & 120700 & 47.61 & 1.338e+05 & -0.7472 & -0.3903 & -1.244 & 1393013 & 5666 \\
+F2 & 990 & 1000 & 1000 & 9.974e+04 & 1.463e+05 & 5.772e+04 & 8.319e+04 & 1.575e+05 & 2.295e+05 & 7.204e+04 & 72042 & 72042 & 31.39 & 1.58e+05 & -0.343 & -0.1722 & -0.637 & 1393013 & 5666 \\
+F & 990 & 1000 & 1000 & 9.978e+04 & 1.907e+05 & 5.78e+04 & 8.76e+04 & 1.576e+05 & 2.783e+05 & 1.207e+05 & 120700 & 120700 & 43.37 & 1.586e+05 & -0.6306 & -0.3037 & -1.19 & 1393025 & 5666 \\
+\bottomrule
+\end{tabular}
+\end{table}

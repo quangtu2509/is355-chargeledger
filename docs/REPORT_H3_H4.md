@@ -1,4 +1,4 @@
-# Report text for H3 and H4 after Week 4 feedback items 1-2 (draft for the Week 5 LNCS report)
+# Report text for H3 and H4 after Week 4 feedback items 1-3 (draft for the Week 5 LNCS report)
 
 Every number below comes from `results/tables/` (built by `python3 -I scripts/aggregate_h3_h4.py` from
 `results/raw/`); the result ID (R#) points to `results/RESULTS_MANIFEST.csv`. Runs: 03/12/2026, Anvil 1.5.1,
@@ -12,6 +12,7 @@ Vyper 0.4.3, laptop i5-12500H / WSL2 Ubuntu 24.04. Changes to the plan: `results
 |---|---|---|---|
 | 1 | [High] Baseline B is too weak, so H3 is trivially true; add the baseline a normal developer would write (energy, start, settled flag, no hash) and measure what the hash adds and costs | New strong baseline B2 = (no hash, one-time flag, plain energy and start) from the same source via a third switch STORE_PLAIN. T1-03 now runs 7 attack classes x 200 attempts on B, B2, F, F2; T2-01 runs a 16-case matrix on six variants | R1-R4; `results/raw/T1-03_attempts.csv`, `T2-01_matrix.csv`; `ape_project/tests/test_variants.py` |
 | 2 | [High] F stores energy and start twice (they are inside recordHash, ~44k gas); let quote take the payload; measure a hash-only variant in T2-01 and T5-01; H4 depends on storage | New variant F2 = (hash, one-time flag, no plain fields). New view `quote_payload(p)` runs every record check of `pay_session`, so F2 can verify a record before payment. F2 measured in T2-01 (1,000 sessions) and T5-01 (3 state sizes). H4 is reported against B and B2 | R5-R10; `results/raw/T2-01_gas.csv`, `T5-01_gas.csv` |
+| 3 | [Medium] Session takes 9 slots; packing must be done by hand; estimate the saving first | Estimate from the gas schedule written and committed first (`docs/PACKING.md`); `ChargeLedgerPacked.vy` (same interface, 63 tests) measured with the T2-01 procedure (T2-01P, exploratory): 28.9-47.6% less gas per session, within 0.75% of the estimate, bills and abuse matrix unchanged. The hash costs +24,746 gas per session in both layouts | R16-R20; `results/raw/T2-01P_gas.csv`; `results/DEVIATIONS.md` row 8 |
 
 ---
 
@@ -131,8 +132,35 @@ estimate; the mean changes by at most 0.059% between 0, 100 and 1,000 stored ses
   layout F2 costs +25.8% over B (outside [1.45, 1.60]) and **-9.5% relative to the strong baseline B2**.
   Restated H4 for the final report: "Relative to a baseline that stores energy, start and a settled flag (B2),
   the hash-only design F2 changes gas per session by -9.5% (-24,041 gas), and the Week 4 layout F by +9.8%
-  (+24,746 gas)." No practical-significance threshold was registered for the B2 comparison; we read the
-  F2 result as "the hash is not a cost over a careful baseline: it replaces two stored fields by one".
+  (+24,746 gas)." No practical-significance threshold was registered for the B2 comparison.
+* **The sign of F2 vs B2 depends on the layout (feedback item 3, T2-01P, below).** With the session packed by
+  hand, energy and start fit in spare bits, so B2 no longer pays for two slots and F2/B2 = 1.185 (+24,617).
+  The layout-independent result is the absolute cost of I2a: **F - B2 = +24,746 gas per session in both
+  layouts** (one 256-bit slot, its read and one SHA-256 over the payload). Report this number, not a ratio.
+
+---
+
+## H4 and the storage layout: packed session (feedback item 3, T2-01P, exploratory)
+
+Vyper gives every struct member its own slot, so `Session` used 9 slots. `ChargeLedgerPacked.vy` packs payer,
+rate, energy, start and the settled bit into one word and recipient, fee and discount into a second (hash in
+a third slot when HASH_CHECK is on); same interface and switches. The saving was estimated from the gas
+schedule and committed **before** the run (`docs/PACKING.md`, commit 1b896f1); the T2-01 procedure was then
+run unchanged on the packed contract (1,000 sessions x 6 variants; R16-R19).
+
+| Variant | Unpacked | Packed | Saving | Packed vs estimate |
+|---|---:|---:|---:|---:|
+| B | 182,469 | 129,687 | -28.9% | -0.29% |
+| G | 204,750 | 132,708 | -35.2% | -0.41% |
+| H | 256,002 | 154,562 | -39.6% | -0.54% |
+| B2 | 253,537 | 132,837 | -47.6% | -0.75% |
+| F2 | 229,496 | 157,454 | -31.4% | -0.34% |
+| F | 278,283 | 157,583 | -43.4% | -0.63% |
+
+Bills (1,000/1,000 per variant) and the abuse matrix (96/96, same revert reasons) are unchanged. Packed, F/B =
+1.215 (outside the registered [1.45, 1.60]) and F2/B2 = 1.185. Costs of packing: two range checks (service
+fee and discount below 2^48 fen), +99,638 gas at deployment, runtime 5,666 bytes. Not measured on the packed
+layout: T5-01 (state size) and Sepolia.
 
 ---
 
@@ -159,4 +187,4 @@ estimate; the mean changes by at most 0.059% between 0, 100 and 1,000 stored ses
 |---|---|---|---|---|---|
 | H3 | B accepts >= 190/200 per class; F 0/200 | B 200/200 in 7 classes [98.2, 100]%; F 0/200 in 7 classes [0, 1.8]% (n = 200 each) | F accepts 0; B rejects <= 5% | Supported | Trivial against B (feedback 1); see H3b |
 | H3b (added 03/12, exploratory) | - | B2 0/200 duplicate/energy/start, 200/200 post id, hist. gross, hist. paid, schema tag; F2 0/200 in all 7 | - | Supported | Hash adds integrity of non-billed fields only |
-| H4 | F/B 1.45-1.60; state spread <= 0.5%; medians within +-10% | F/B 1.525 (990 paired sessions, range 1.5249-1.5255); spread 0.059%; +0.48% to +1.31% vs estimate | ratio inside [1.45, 1.60] | Supported | Holds for layout F only; F2/B 1.258, F2/B2 0.905 |
+| H4 | F/B 1.45-1.60; state spread <= 0.5%; medians within +-10% | F/B 1.525 (990 paired sessions, range 1.5249-1.5255); spread 0.059%; +0.48% to +1.31% vs estimate | ratio inside [1.45, 1.60] | Supported | Holds for the unpacked layout F only (F2/B 1.258; packed F/B 1.215); the hash costs +24,746 gas per session in every layout |

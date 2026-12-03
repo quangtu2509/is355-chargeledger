@@ -89,6 +89,61 @@ estimated saving):
    the strong baseline: F2/B2 is about **1.18** (+24,000), while unpacked F2/B2 = 0.905. The conclusion of
    item 2 ("the hash is not a cost over a careful baseline") holds only for the unpacked layout.
 
-## B. Measurement
+## B. Measurement (T2-01P, 03/12/2026)
 
-*(Filled in after the run: see below.)*
+**Setup.** `experiments/run_packing.py` runs the T2-01 procedure of `run_h3_h4.py` unchanged on
+`ChargeLedgerPacked.vy`: same 1,000 stratified sessions in the same order, same payers and stations, same
+16-case abuse matrix, each variant with its own token. Code commit **49279f5** (written in every raw row);
+Anvil 1.5.1, Vyper 0.4.3, same laptop as T2-01; wall time 9 min 12 s. Raw: `results/raw/T2-01P_gas.csv`
+(12,000 calls), `T2-01P_matrix.csv` (96 cells). Tables: `results/tables/Tab_T2-01P_*.csv`
+(`python3 -I scripts/aggregate_packing.py`). Figure: `results/figures/Fig_T2-01P_packing.pdf`.
+Tests: `ape_project/tests/test_packed.py`, 63 tests; whole suite 187 passed (`results/logs/ape_test_packed.log`).
+
+**Correctness and security are unchanged.** 1,000/1,000 bills equal the reference in every variant; the
+abuse matrix gives the same outcome and the same revert reason as the unpacked contract in 96/96 cells.
+
+**Gas per session** (register + pay to a recipient that already holds tokens; 990 sessions paired with the
+same session of T2-01; gas is deterministic, so the saving is identical in all 990 sessions):
+
+| Variant | Unpacked (T2-01) | Packed | Saving | Estimate (Part A) | Packed vs estimate |
+|---|---:|---:|---:|---:|---:|
+| B | 182,469 | 129,687 | -52,782 (-28.9%) | 130,069 | -0.29% |
+| G | 204,750 | 132,708 | -72,042 (-35.2%) | 133,250 | -0.41% |
+| H | 256,002 | 154,562 | -101,440 (-39.6%) | 155,402 | -0.54% |
+| B2 | 253,537 | 132,837 | -120,700 (-47.6%) | 133,837 | -0.75% |
+| F2 | 229,496 | 157,454 | -72,042 (-31.4%) | 157,996 | -0.34% |
+| F | 278,283 | 157,583 | -120,700 (-43.4%) | 158,583 | -0.63% |
+
+Register (packed): 77,544 (B, G), 77,586 (B2), 99,737 (F2), 99,779 (H, F); within 0.17-0.39% of the estimate.
+Pay (packed, known recipient): 52,142 (B) to 57,803 (F); within 0.40-1.24% of the estimate. The estimate is
+slightly high everywhere because it ignores that the packed contract also skips a few warm reads.
+Cost of packing: deployment +99,638 gas (1,392,989-1,393,025), runtime 5,207 -> 5,666 bytes, and two new
+range checks (service fee and discount < 2^48 fen).
+
+**Variant comparisons in the two layouts** (paired per session, `Tab_T2-01P_ratio.csv`):
+
+| Comparison | Unpacked | Packed |
+|---|---:|---:|
+| F / B (registered H4 ratio) | 1.525 | **1.215** |
+| B2 / B | 1.389 | 1.024 |
+| F2 / B2 | **0.905** (-24,041) | **1.185** (+24,617) |
+| F / B2 | 1.098 (+24,746) | 1.186 (+24,746) |
+| F / F2 | 1.213 (+48,787) | 1.001 (+129) |
+
+**What this shows.**
+
+1. The estimate made before the run held: every variant is within -0.29% to -0.75% of it per session.
+2. Packing saves 29-48% of gas per session without changing any bill or any outcome of the abuse matrix.
+3. Packed, the plain energy and start cost almost nothing (F - F2 = +129 gas; B2 - B = +3,150), because they
+   fit in spare bits of word1. The redundancy of feedback item 2 is a property of the unpacked layout.
+4. **The cost of the hash does not depend on the layout:** F - B2 = +24,746 gas in both layouts (one 256-bit
+   slot at registration, its read and the SHA-256 at payment). What changes is the denominator: packed, the
+   hash adds 18.6% over the strong baseline; unpacked, F2 was 9.5% cheaper than B2 only because B2 paid for
+   two full slots that packing removes.
+5. For H4: the registered ratio F/B = 1.525 is outside [1.45, 1.60] once the session is packed (1.215). H4 is a
+   statement about one storage layout. The layout-independent result is the absolute cost of I2a: about
+   +24,700 gas per session (one slot + one SHA-256).
+
+**Limits.** One exploratory run (not registered in Week 4; `results/DEVIATIONS.md` row 8); no T5-01 on the
+packed layout (gas per call is deterministic and storage is per-session, so no state-size effect is expected,
+but it was not measured); a Sepolia deployment was not tested.

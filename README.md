@@ -9,11 +9,11 @@ and a mock ERC-20 token (CLT, no monetary value).
 |---|---|
 | `data_prep/` | stratified sample builder, TOU reference-bill script, sensitivity script, and their outputs (manifest, allocation, expected bills) |
 | `pilot/` | Vyper contracts (`ChargeLedger.vy`, `CLTToken.vy`), Anvil pilot script `pilot_anvil.py`, `results*/` (one folder per run; `results/` = Week 4 sandbox, `results_laptop/` = Week 4 contract on laptop, `results_laptop_v2/` = six variants) |
-| `ape_project/` | Ape project (config, contracts, 124 tests: 14 functional + 110 for the six variants and `quote_payload`) |
-| `experiments/` | `run_h3_h4.py`: registered runs of T1-03, T2-01, T5-01 on six contract variants (raw CSV, one row per call or attempt) |
-| `scripts/` | `aggregate_h3_h4.py`: raw CSV -> paper tables; `make_figures_h3_h4.py` + `paper_style.py` (Week 5 kit): figures (`make results`) |
+| `ape_project/` | Ape project (config, contracts incl. `ChargeLedgerPacked.vy`, 187 tests: 14 functional + 110 for the six variants and `quote_payload` + 63 for the packed layout) |
+| `experiments/` | `run_h3_h4.py`: registered runs of T1-03, T2-01, T5-01 on six contract variants; `run_packing.py`: exploratory T2-01P on the packed layout (raw CSV, one row per call or attempt) |
+| `scripts/` | `aggregate_h3_h4.py`, `aggregate_packing.py`: raw CSV -> paper tables; `make_figures_h3_h4.py` + `paper_style.py` (Week 5 kit): figures (`make results`) |
 | `results/` | Week 5 results package: `raw/`, `tables/`, `figures/`, `logs/`, `RESULTS_MANIFEST.csv`, `DEVIATIONS.md`. Evidence summary with figures: `docs/EVIDENCE_H3_H4.md` |
-| `docs/` | figures (workflow, state machine, Gantt); `CONTRACT_UPDATE.md` (variants B2/F2, Week 4 feedback items 1-2) |
+| `docs/` | figures (workflow, state machine, Gantt); `CONTRACT_UPDATE.md` (variants B2/F2, feedback 1-2); `PACKING.md` (feedback 3: estimate, then measurement); `REPORT_H3_H4.md`, `REPORT_H2_I1.md` (report text, feedback 1-4); `EVIDENCE_H3_H4.md` (evidence with figures) |
 
 ## Dataset (not included)
 Zhang et al., *Scientific Data* 12:643 (2025), Figshare doi:10.6084/m9.figshare.28182251.v3, CC BY 4.0.
@@ -32,6 +32,7 @@ Three virtual environments (eth-ape needs numpy<2): `requirements-ape.txt` (Ape 
 PATH), `requirements-pilot.txt` (pilot and `experiments/`), `requirements-results.txt` (tables, from the Week 5 kit).
 ```
 make runs       # pilot venv: T1-03, T2-01, T5-01 into results/raw (about 16 min, three Anvil nodes in parallel)
+make runs-packing   # pilot venv: T2-01P on ChargeLedgerPacked.vy (about 9 min)
 make results    # results venv: results/raw -> results/tables + results/figures
 ```
 

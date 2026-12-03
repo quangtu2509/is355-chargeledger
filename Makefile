@@ -6,6 +6,7 @@ COMMIT ?= $(shell git rev-parse --short HEAD)
 
 results:
 	$(PY) scripts/aggregate_h3_h4.py
+	$(PY) scripts/aggregate_packing.py
 	$(PY) scripts/make_figures_h3_h4.py
 
 # Re-run the registered scenarios (about 10 min in parallel; overwrites results/raw for these scenarios)
@@ -16,4 +17,8 @@ runs:
 	  $(PY) run_h3_h4.py --scenario T5-01 --port 8573 --anvil "$(ANVIL)" --support ../data_prep --out ../results --commit "$(COMMIT)" > ../results/logs/T5-01_run.log & \
 	  wait )
 
-.PHONY: results runs
+# Exploratory packed layout (feedback item 3; about 16 min)
+runs-packing:
+	cd experiments && $(PY) run_packing.py --port 8574 --anvil "$(ANVIL)" --support ../data_prep --out ../results --commit "$(COMMIT)" > ../results/logs/T2-01P_run.log
+
+.PHONY: results runs runs-packing

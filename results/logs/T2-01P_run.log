@@ -1,0 +1,7 @@
+T2-01 B  sessions settled at the reference bill 1000/1000
+T2-01 H  sessions settled at the reference bill 1000/1000
+T2-01 G  sessions settled at the reference bill 1000/1000
+T2-01 F  sessions settled at the reference bill 1000/1000
+T2-01 B2 sessions settled at the reference bill 1000/1000
+T2-01 F2 sessions settled at the reference bill 1000/1000
+{"scenario": "T2-01P", "rows": {"T2-01P_gas.csv": 12000, "T2-01P_matrix.csv": 96}, "wall_seconds": 547.6}
