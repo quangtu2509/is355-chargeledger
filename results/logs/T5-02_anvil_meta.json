@@ -1,0 +1,23 @@
+{
+ "runs": [
+  {
+   "step": "all",
+   "window": null,
+   "started_utc": "2026-12-03T08:47:06.045+00:00",
+   "command": "run_sepolia.py all --network anvil --anvil /home/toked/.foundry/bin/anvil --anvil-block-time 0 --support ../data_prep --out /mnt/d/LAB IN SCHOOL/BLOCKCHAIN/Final Project/is355-chargeledger/results --commit uncommitted (base 7a3a9c4; source sha256 in logs/T5-02_anvil_meta.json)",
+   "python": "3.12.3",
+   "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+   "account": "0x1dc19B5af11b8F0275236Cc93dB8E02685bBdA31",
+   "chain_id": 31337,
+   "rpc": "local anvil",
+   "source_sha256": {
+    "ChargeLedger.vy": "4710a14a897753df6608e7b83460d5a512fabbcd379569e8f7338cbd21989271",
+    "CLTToken.vy": "0a4c401b5bddf1dbcf220cea4656296f2412fcb3a4d00f2fccb1d2eaa22e61e7",
+    "run_h3_h4.py": "f11be09f418845c3246f9013d4a25b6bb05b37503cc34769995ce6bb697b507f",
+    "run_sepolia.py": "836d5a4cda31b999834225b5adefa8c7c2b8224041fd6e190bb57628a01d2e6e"
+   },
+   "finished_utc": "2026-12-03T08:47:21.046+00:00",
+   "transactions_written": 205
+  }
+ ]
+}

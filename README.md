@@ -10,7 +10,7 @@ and a mock ERC-20 token (CLT, no monetary value).
 | `data_prep/` | stratified sample builder, TOU reference-bill script, sensitivity script, and their outputs (manifest, allocation, expected bills) |
 | `pilot/` | Vyper contracts (`ChargeLedger.vy`, `CLTToken.vy`), Anvil pilot script `pilot_anvil.py`, `results*/` (one folder per run; `results/` = Week 4 sandbox, `results_laptop/` = Week 4 contract on laptop, `results_laptop_v2/` = six variants) |
 | `ape_project/` | Ape project (config, contracts incl. `ChargeLedgerPacked.vy`, 273 tests: 14 functional + 110 for the six variants and `quote_payload` + 63 for the packed layout + 86 ID-named T3/T4 cases in `test_t3_t4_plan.py`; `ReentrantToken.vy` is a test-only malicious token for T4-05) |
-| `experiments/` | `run_h3_h4.py`: registered runs of T1-03, T2-01, T5-01 on six contract variants; `run_packing.py`: exploratory T2-01P on the packed layout; `run_t1_01.py`: T1-01 bill correctness (H1); `run_data_checks.py`: T1-02 data check C1 and T2-02 tariff sensitivity (H6), Python only; `run_t4_07.py`: T4-07 source hash gate; `run_t7_01.py`: T7-01 three tariff vectors; `run_t6_01.py`: T6-01 end to end (CSV -> chain -> events), 3 fresh runs (raw CSV, one row per call, attempt or observation) |
+| `experiments/` | `run_h3_h4.py`: registered runs of T1-03, T2-01, T5-01 on six contract variants; `run_packing.py`: exploratory T2-01P on the packed layout; `run_t1_01.py`: T1-01 bill correctness (H1); `run_data_checks.py`: T1-02 data check C1 and T2-02 tariff sensitivity (H6), Python only; `run_t4_07.py`: T4-07 source hash gate; `run_t7_01.py`: T7-01 three tariff vectors; `run_t6_01.py`: T6-01 end to end (CSV -> chain -> events), 3 fresh runs; `run_sepolia.py`: T5-02/T6-02 on Sepolia (and its Anvil rehearsal) (raw CSV, one row per call, attempt or observation) |
 | `scripts/` | `aggregate_h3_h4.py`, `aggregate_packing.py`, `aggregate_correctness.py` (T1-01, T1-02, T2-02, T3/T4 JUnit): raw -> paper tables; `make_figures_h3_h4.py`, `make_figures_correctness.py` + `paper_style.py` (Week 5 kit): figures (`make results`) |
 | `results/` | Week 5 results package: `raw/`, `tables/`, `figures/`, `logs/`, `RESULTS_MANIFEST.csv`, `DEVIATIONS.md`. Evidence summary with figures: `docs/EVIDENCE_H3_H4.md` |
 | `docs/` | figures (workflow, state machine, Gantt); `CONTRACT_UPDATE.md` (variants B2/F2, feedback 1-2); `PACKING.md` (feedback 3: estimate, then measurement); `REPORT_H3_H4.md`, `REPORT_H2_I1.md` (report text, feedback 1-4); `EVIDENCE_H3_H4.md` (evidence with figures) |
@@ -41,6 +41,24 @@ make runs-t6-01 DATASET=<same folder>   # pilot venv: T6-01, 3 fresh end-to-end 
 make runs-tests     # ape venv: all Ape tests -> results/raw/T3_T4_tests.xml (JUnit, about 4 min)
 make results    # results venv: results/raw -> results/tables + results/figures
 ```
+
+### Deploy and run on Sepolia (T5-02, T6-02; no key is ever written to the repository)
+`experiments/run_sepolia.py` deploys variant F and sends the 100 sessions with `sepolia_subset = 1` in two windows
+(50 each, another day or time of day), waiting for 1 confirmation per transaction (120 s timeout, at most two
+re-sends with the same nonce and +12.5% fees). One throw-away account is owner, operator and payer.
+```
+ape accounts generate chargeledger          # ape venv: encrypted keystore ~/.ape/accounts/chargeledger.json
+# fund the printed address with SepoliaETH from a faucet (about 30M gas in all: 0.03-0.15 ETH at 1-5 gwei)
+export SEPOLIA_RPC_URL=https://eth-sepolia.g.alchemy.com/v2/<your key>   # shell only, never committed
+export CL_PASSPHRASE=<keystore passphrase>                               # shell only, never committed
+make sepolia-anvil-ref         # same calls on Anvil: reference gas (already in results/raw/T5-02_anvil_gas.csv)
+make sepolia-deploy            # token + ledger F + operator + mint + approve; addresses in results/logs/
+make sepolia-window W=A        # 50 sessions (about 25-40 min)
+make sepolia-window W=B        # another day or time of day
+make sepolia-readback          # T6-02: events after 2 confirmations vs the reference bills
+make results
+```
+Deploying on Anvil instead: `make sepolia-anvil-ref` (or `python3 -I experiments/run_sepolia.py all --network anvil ...`).
 
 ---
 ## Replay sample and TOU reference bill (details)

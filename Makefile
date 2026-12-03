@@ -10,6 +10,7 @@ results:
 	$(PY) scripts/aggregate_h3_h4.py
 	$(PY) scripts/aggregate_packing.py
 	$(PY) scripts/aggregate_correctness.py
+	$(PY) scripts/aggregate_sepolia.py
 	$(PY) scripts/make_figures_h3_h4.py
 	$(PY) scripts/make_figures_correctness.py
 
@@ -34,6 +35,19 @@ runs-t7-01:
 runs-t6-01:
 	cd experiments && $(PY) run_t6_01.py --port 8580 --anvil "$(ANVIL)" --source "$(abspath $(DATASET))/Charging_Data.csv" --tou "$(abspath $(DATASET))/Time-of-use_Price.csv" --support ../data_prep --out ../results --commit "$(COMMIT)" > ../results/logs/T6-01_run.log
 
+# T5-02 / T6-02 (H5) on Sepolia, pilot venv. Needs SEPOLIA_RPC_URL and CL_PASSPHRASE in the environment and the
+# keystore ~/.ape/accounts/chargeledger.json (ape accounts generate chargeledger); nothing secret is written.
+# Order: sepolia-anvil-ref (once) -> sepolia-deploy -> sepolia-window W=A -> (another day/time) W=B -> sepolia-readback
+SEP = cd experiments && $(PY) run_sepolia.py --support ../data_prep --out ../results --commit "$(COMMIT)"
+sepolia-anvil-ref:
+	$(SEP) all --network anvil --anvil "$(ANVIL)" > ../results/logs/T5-02_anvil_run.log
+sepolia-deploy:
+	$(SEP) deploy --network sepolia --rpc-name alchemy 2>&1 | tee -a ../results/logs/T5-02_sepolia_run.log
+sepolia-window:
+	$(SEP) window --window $(W) --network sepolia --rpc-name alchemy 2>&1 | tee -a ../results/logs/T5-02_sepolia_run.log
+sepolia-readback:
+	$(SEP) readback --network sepolia --rpc-name alchemy 2>&1 | tee -a ../results/logs/T5-02_sepolia_run.log
+
 # T3/T4 functional and security tests, ape venv; JUnit XML is the raw file
 runs-tests:
 	cd ape_project && ape test --network ethereum:local:foundry --junitxml=../results/raw/T3_T4_tests.xml -o junit_suite_name=T3_T4 > ../results/logs/ape_test_t3_t4.log
@@ -50,4 +64,4 @@ runs:
 runs-packing:
 	cd experiments && $(PY) run_packing.py --port 8574 --anvil "$(ANVIL)" --support ../data_prep --out ../results --commit "$(COMMIT)" > ../results/logs/T2-01P_run.log
 
-.PHONY: results runs runs-packing runs-t1-01 runs-data-checks runs-t4-07 runs-t7-01 runs-t6-01 runs-tests
+.PHONY: results runs runs-packing runs-t1-01 runs-data-checks runs-t4-07 runs-t7-01 runs-t6-01 runs-tests sepolia-anvil-ref sepolia-deploy sepolia-window sepolia-readback
