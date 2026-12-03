@@ -52,10 +52,11 @@ def env(project, acc):
 @pytest.fixture()
 def deploy_variant(project, acc):
     """Deploy one ChargeLedger variant with a funded, approved payer."""
-    def _deploy(name):
+    def _deploy(name, packed=False):
         owner, op, payer, station = acc[0], acc[1], acc[2], acc[3]
         token = owner.deploy(project.CLTToken)
-        led = owner.deploy(project.ChargeLedger, token, RATES, FEE, *VARIANTS[name])
+        led = owner.deploy(project.ChargeLedgerPacked if packed else project.ChargeLedger, token, RATES, FEE,
+                           *VARIANTS[name])
         led.set_operator(op, True, sender=owner)
         token.mint(payer, 10_000_000, sender=owner)
         token.approve(led, 2**255, sender=payer)
