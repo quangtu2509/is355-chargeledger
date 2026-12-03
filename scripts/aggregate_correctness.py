@@ -7,6 +7,8 @@
   T1-02 (C1)  data-quality check: KS distance, tier shares, coverage for seed 355 and the spread over 31 seeds
   T2-02 (H6)  start-time vs pro-rata billing: total difference with stratified-bootstrap 95% CI, crossing share
   T3 / T4     JUnit XML of the Ape suite + T4-07 off-chain cases -> passed / total per registered scenario ID
+  T6-01 (H1)  end to end on Anvil, 3 fresh runs: time per stage (mean, SD, t-based 95% CI, n = 3), row matches
+  T7-01 (H1)  quotes under 3 tariff vectors x (1,000 strat sessions + 56 boundary + 200 random cases)
 """
 import re
 import sys
@@ -188,5 +190,53 @@ def t3_t4():
     assert (cases.scenario_id != "unmapped").all(), cases[cases.scenario_id == "unmapped"].test.tolist()
 
 
+# ------------------------------------------------------------------ T6-01
+def t6_01():
+    r = pd.read_csv(RAW / "T6-01_runs.csv")
+    s = pd.read_csv(RAW / "T6-01_sessions.csv")
+    order = list(dict.fromkeys(r.stage))
+    rows = []
+    for st in order:
+        x = r[r.stage == st].seconds.to_numpy(dtype=float)
+        n, m, sd = len(x), x.mean(), x.std(ddof=1)
+        h = stats.t.ppf(0.975, n - 1) * sd / np.sqrt(n)
+        rows.append(dict(stage=st, runs=n, runs_ok=int(r[r.stage == st].ok.sum()), mean_s=m, sd_s=sd,
+                         ci95_low_s=m - h, ci95_high_s=m + h))
+    tot = r.groupby("run").seconds.sum().to_numpy()
+    h = stats.t.ppf(0.975, len(tot) - 1) * tot.std(ddof=1) / np.sqrt(len(tot))
+    rows.append(dict(stage="total", runs=len(tot), runs_ok=int((r.groupby("run").ok.min() == 1).sum()),
+                     mean_s=tot.mean(), sd_s=tot.std(ddof=1), ci95_low_s=tot.mean() - h, ci95_high_s=tot.mean() + h))
+    write(pd.DataFrame(rows), "Tab_T6-01_stages",
+          "T6-01 (H1): end-to-end run on a fresh Anvil node, raw CSV to event read-back, 1,100 sessions, variant F; "
+          "seconds per stage on the laptop (mean, SD, t-based 95\\% CI over n = 3 runs; Anvil time, not blockchain "
+          "latency); runs\\_ok = runs whose stage check passed")
+    per = []
+    for run, g in s.groupby("run"):
+        per.append(dict(run=run, sessions=len(g), rows_match=int(g.match.sum()), events=int(g.events.sum()),
+                        strat_total_clt=g[g.set == "strat"].event_amount_fen.sum() / 100,
+                        replay100_total_clt=g[g.set == "replay100"].event_amount_fen.sum() / 100))
+    write(pd.DataFrame(per), "Tab_T6-01_runs",
+          "T6-01: per run, settled events read back and compared with the reference bills "
+          "(expected totals 14,148.59 and 1,212.36 CLT)")
+
+
+# ------------------------------------------------------------------ T7-01
+def t7_01():
+    d = pd.read_csv(RAW / "T7-01_quotes.csv")
+    rows = []
+    for (v, ct), g in d.groupby(["vector", "case_type"], sort=False):
+        mism = int((g.match == 0).sum())
+        rows.append(dict(vector=v, case_type=ct, cases=len(g), mismatches=mism,
+                         upper95_one_sided_pct=100 * cp_upper(mism, len(g)),
+                         strata=g[g.district.notna()].groupby(["district", "month"]).ngroups if ct == "stratum" else np.nan,
+                         months=g.month.nunique() if ct == "stratum" else np.nan,
+                         districts=g.district.nunique() if ct == "stratum" else np.nan,
+                         min_per_stratum=g.groupby(["district", "month"]).size().min() if ct == "stratum" else np.nan))
+    write(pd.DataFrame(rows), "Tab_T7-01_quotes",
+          "T7-01 (H1): contract quote and quote\\_payload vs the Python reference under three tariff vectors "
+          "(A real, B flat 9,014, C 2,000/8,000/15,000); variant F; one deterministic run; upper bound = exact "
+          "one-sided 95\\% bound of the mismatch rate")
+
+
 if __name__ == "__main__":
-    t1_01(); t1_02(); t2_02(); t3_t4()
+    t1_01(); t1_02(); t2_02(); t3_t4(); t6_01(); t7_01()

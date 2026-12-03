@@ -1,0 +1,4 @@
+T7-01 vector A [3784, 9014, 12064]: 1256/1256 cases match the reference
+T7-01 vector B [9014, 9014, 9014]: 1256/1256 cases match the reference
+T7-01 vector C [2000, 8000, 15000]: 1256/1256 cases match the reference
+{"rows": 3768, "wall_seconds": 184.1}

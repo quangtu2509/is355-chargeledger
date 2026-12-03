@@ -1,0 +1,19 @@
+\begin{table}
+\caption{T7-01 (H1): contract quote and quote\_payload vs the Python reference under three tariff vectors (A real, B flat 9,014, C 2,000/8,000/15,000); variant F; one deterministic run; upper bound = exact one-sided 95\% bound of the mismatch rate}
+\label{tab:Tab_T7-01_quotes}
+\begin{tabular}{llrrrrrrr}
+\toprule
+vector & case\_type & cases & mismatches & upper95\_one\_sided\_pct & strata & months & districts & min\_per\_stratum \\
+\midrule
+A & stratum & 1000 & 0 & 0.2991 & 72 & 24 & 3 & 1 \\
+A & boundary & 56 & 0 & 5.209 & -- & -- & -- & -- \\
+A & random & 200 & 0 & 1.487 & -- & -- & -- & -- \\
+B & stratum & 1000 & 0 & 0.2991 & 72 & 24 & 3 & 1 \\
+B & boundary & 56 & 0 & 5.209 & -- & -- & -- & -- \\
+B & random & 200 & 0 & 1.487 & -- & -- & -- & -- \\
+C & stratum & 1000 & 0 & 0.2991 & 72 & 24 & 3 & 1 \\
+C & boundary & 56 & 0 & 5.209 & -- & -- & -- & -- \\
+C & random & 200 & 0 & 1.487 & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

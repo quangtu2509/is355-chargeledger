@@ -26,6 +26,14 @@ runs-data-checks:
 runs-t4-07:
 	cd experiments && $(PY) run_t4_07.py --source "$(abspath $(DATASET))/Charging_Data.csv" --tou "$(abspath $(DATASET))/Time-of-use_Price.csv" --support ../data_prep --out ../results --commit "$(COMMIT)" > ../results/logs/T4-07_run.log
 
+# T7-01 (H1) on Anvil, pilot venv (about 3 min): 3 tariff vectors x (1,000 strat + 56 boundary + 200 random cases)
+runs-t7-01:
+	cd experiments && $(PY) run_t7_01.py --port 8576 --anvil "$(ANVIL)" --support ../data_prep --tou "$(abspath $(DATASET))/Time-of-use_Price.csv" --out ../results --commit "$(COMMIT)" > ../results/logs/T7-01_run.log
+
+# T6-01 (H1) end to end on Anvil, 3 fresh runs (about 5 min), pilot venv; needs the dataset for Step 1
+runs-t6-01:
+	cd experiments && $(PY) run_t6_01.py --port 8580 --anvil "$(ANVIL)" --source "$(abspath $(DATASET))/Charging_Data.csv" --tou "$(abspath $(DATASET))/Time-of-use_Price.csv" --support ../data_prep --out ../results --commit "$(COMMIT)" > ../results/logs/T6-01_run.log
+
 # T3/T4 functional and security tests, ape venv; JUnit XML is the raw file
 runs-tests:
 	cd ape_project && ape test --network ethereum:local:foundry --junitxml=../results/raw/T3_T4_tests.xml -o junit_suite_name=T3_T4 > ../results/logs/ape_test_t3_t4.log
@@ -42,4 +50,4 @@ runs:
 runs-packing:
 	cd experiments && $(PY) run_packing.py --port 8574 --anvil "$(ANVIL)" --support ../data_prep --out ../results --commit "$(COMMIT)" > ../results/logs/T2-01P_run.log
 
-.PHONY: results runs runs-packing runs-t1-01 runs-data-checks runs-t4-07 runs-tests
+.PHONY: results runs runs-packing runs-t1-01 runs-data-checks runs-t4-07 runs-t7-01 runs-t6-01 runs-tests

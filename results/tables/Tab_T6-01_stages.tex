@@ -1,0 +1,17 @@
+\begin{table}
+\caption{T6-01 (H1): end-to-end run on a fresh Anvil node, raw CSV to event read-back, 1,100 sessions, variant F; seconds per stage on the laptop (mean, SD, t-based 95\% CI over n = 3 runs; Anvil time, not blockchain latency); runs\_ok = runs whose stage check passed}
+\label{tab:Tab_T6-01_stages}
+\begin{tabular}{lrrrrrr}
+\toprule
+stage & runs & runs\_ok & mean\_s & sd\_s & ci95\_low\_s & ci95\_high\_s \\
+\midrule
+step1\_sample & 3 & 3 & 18.78 & 6.519 & 2.586 & 34.97 \\
+step1\_bills & 3 & 3 & 8.216 & 0.4907 & 6.997 & 9.435 \\
+deploy & 3 & 3 & 0.2217 & 0.008963 & 0.1994 & 0.2439 \\
+register & 3 & 3 & 22.21 & 0.5378 & 20.88 & 23.55 \\
+pay & 3 & 3 & 39.88 & 18.49 & -6.068 & 85.82 \\
+read\_compare & 3 & 3 & 0.5907 & 0.04065 & 0.4897 & 0.6916 \\
+total & 3 & 3 & 89.9 & 17.28 & 46.96 & 132.8 \\
+\bottomrule
+\end{tabular}
+\end{table}

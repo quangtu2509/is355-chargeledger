@@ -69,7 +69,7 @@ def save(fig, name, out_dir=FIG_DIR):
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     pdf, png = out_dir / f"{name}.pdf", out_dir / f"{name}.png"
-    fig.savefig(pdf)
+    fig.savefig(pdf, metadata={"CreationDate": None})   # no timestamp: a re-run gives the same bytes
     fig.savefig(png, dpi=300)
     plt.close(fig)
     print(f"saved {pdf.relative_to(out_dir.parents[1])} and .png")

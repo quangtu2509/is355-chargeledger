@@ -1,0 +1,7 @@
+T6-01 run 1: step1_sample 26.1s ok=1; step1_bills 8.4s ok=1; deploy 0.2s ok=1; register 22.5s ok=1; pay 28.1s ok=1; read_compare 0.6s ok=1
+  1100/1100 rows match; events 1100; strat 14148.59 CLT, replay100 1212.36 CLT
+T6-01 run 2: step1_sample 13.6s ok=1; step1_bills 8.6s ok=1; deploy 0.2s ok=1; register 21.6s ok=1; pay 30.3s ok=1; read_compare 0.6s ok=1
+  1100/1100 rows match; events 1100; strat 14148.59 CLT, replay100 1212.36 CLT
+T6-01 run 3: step1_sample 16.7s ok=1; step1_bills 7.7s ok=1; deploy 0.2s ok=1; register 22.5s ok=1; pay 61.2s ok=1; read_compare 0.6s ok=1
+  1100/1100 rows match; events 1100; strat 14148.59 CLT, replay100 1212.36 CLT
+{"wall_seconds": 273.5}

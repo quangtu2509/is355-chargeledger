@@ -1,0 +1,23 @@
+	Command being timed: "python3 -I run_t6_01.py --anvil /home/toked/.foundry/bin/anvil --source /mnt/d/LAB IN SCHOOL/BLOCKCHAIN/Final Project/Dataset/Charging_Data.csv --tou /mnt/d/LAB IN SCHOOL/BLOCKCHAIN/Final Project/Dataset/Time-of-use_Price.csv --support ../data_prep --tmp /tmp --port 8580 --out ../results --commit uncommitted (base 7b5d04f; source sha256 in logs/T6-01_meta.json)"
+	User time (seconds): 315.53
+	System time (seconds): 86.25
+	Percent of CPU this job got: 145%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:35.29
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 806288
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 203
+	Minor (reclaiming a frame) page faults: 1746389
+	Voluntary context switches: 194642
+	Involuntary context switches: 2101
+	Swaps: 0
+	File system inputs: 17280
+	File system outputs: 9685424
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

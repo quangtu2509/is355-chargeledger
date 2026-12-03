@@ -1,0 +1,40 @@
+{
+ "scenario": "T7-01",
+ "run_date": "2026-12-03",
+ "git_commit": "uncommitted (base 7b5d04f; source sha256 in logs/T7-01_meta.json)",
+ "command": "run_t7_01.py --port 8576 --anvil /home/toked/.foundry/bin/anvil --support ../data_prep --tou /mnt/d/LAB IN SCHOOL/BLOCKCHAIN/Final Project/Dataset/Time-of-use_Price.csv --out ../results --commit uncommitted (base 7b5d04f; source sha256 in logs/T7-01_meta.json)",
+ "python": "3.12.3",
+ "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "vyper": "0.4.3",
+ "vectors": {
+  "A": [
+   3784,
+   9014,
+   12064
+  ],
+  "B": [
+   9014,
+   9014,
+   9014
+  ],
+  "C": [
+   2000,
+   8000,
+   15000
+  ]
+ },
+ "source_sha256": {
+  "ChargeLedger.vy": "4710a14a897753df6608e7b83460d5a512fabbcd379569e8f7338cbd21989271",
+  "CLTToken.vy": "0a4c401b5bddf1dbcf220cea4656296f2412fcb3a4d00f2fccb1d2eaa22e61e7",
+  "run_h3_h4.py": "f11be09f418845c3246f9013d4a25b6bb05b37503cc34769995ce6bb697b507f",
+  "run_t7_01.py": "f28f0c568865b14c121e8eb7857cb0964cad884657185039b7c2fa9838be2b95",
+  "tou_reference.py": "42693e83ed96d5d2c04eefe3f26e6ac2725dcf4ed6767f69d59d664b8b43d1cf",
+  "Time-of-use_Price.csv": "b5bf962bfcce0935e4b0794970f757299488f5c5b33ee09a4d3140c0d0366a24",
+  "sample_manifest.csv": "8110906cb49e8febebe68bd2e3d16cf7ec6bcedaecdf9a1ef24ec342fb61226b"
+ },
+ "anvil": "anvil/v1.5.1",
+ "wall_seconds": 184.1,
+ "rows": {
+  "T7-01_quotes.csv": 3768
+ }
+}

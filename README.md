@@ -10,7 +10,7 @@ and a mock ERC-20 token (CLT, no monetary value).
 | `data_prep/` | stratified sample builder, TOU reference-bill script, sensitivity script, and their outputs (manifest, allocation, expected bills) |
 | `pilot/` | Vyper contracts (`ChargeLedger.vy`, `CLTToken.vy`), Anvil pilot script `pilot_anvil.py`, `results*/` (one folder per run; `results/` = Week 4 sandbox, `results_laptop/` = Week 4 contract on laptop, `results_laptop_v2/` = six variants) |
 | `ape_project/` | Ape project (config, contracts incl. `ChargeLedgerPacked.vy`, 273 tests: 14 functional + 110 for the six variants and `quote_payload` + 63 for the packed layout + 86 ID-named T3/T4 cases in `test_t3_t4_plan.py`; `ReentrantToken.vy` is a test-only malicious token for T4-05) |
-| `experiments/` | `run_h3_h4.py`: registered runs of T1-03, T2-01, T5-01 on six contract variants; `run_packing.py`: exploratory T2-01P on the packed layout; `run_t1_01.py`: T1-01 bill correctness (H1); `run_data_checks.py`: T1-02 data check C1 and T2-02 tariff sensitivity (H6), Python only; `run_t4_07.py`: T4-07 source hash gate (raw CSV, one row per call, attempt or observation) |
+| `experiments/` | `run_h3_h4.py`: registered runs of T1-03, T2-01, T5-01 on six contract variants; `run_packing.py`: exploratory T2-01P on the packed layout; `run_t1_01.py`: T1-01 bill correctness (H1); `run_data_checks.py`: T1-02 data check C1 and T2-02 tariff sensitivity (H6), Python only; `run_t4_07.py`: T4-07 source hash gate; `run_t7_01.py`: T7-01 three tariff vectors; `run_t6_01.py`: T6-01 end to end (CSV -> chain -> events), 3 fresh runs (raw CSV, one row per call, attempt or observation) |
 | `scripts/` | `aggregate_h3_h4.py`, `aggregate_packing.py`, `aggregate_correctness.py` (T1-01, T1-02, T2-02, T3/T4 JUnit): raw -> paper tables; `make_figures_h3_h4.py`, `make_figures_correctness.py` + `paper_style.py` (Week 5 kit): figures (`make results`) |
 | `results/` | Week 5 results package: `raw/`, `tables/`, `figures/`, `logs/`, `RESULTS_MANIFEST.csv`, `DEVIATIONS.md`. Evidence summary with figures: `docs/EVIDENCE_H3_H4.md` |
 | `docs/` | figures (workflow, state machine, Gantt); `CONTRACT_UPDATE.md` (variants B2/F2, feedback 1-2); `PACKING.md` (feedback 3: estimate, then measurement); `REPORT_H3_H4.md`, `REPORT_H2_I1.md` (report text, feedback 1-4); `EVIDENCE_H3_H4.md` (evidence with figures) |
@@ -36,6 +36,8 @@ make runs-packing   # pilot venv: T2-01P on ChargeLedgerPacked.vy (about 9 min)
 make runs-t1-01     # pilot venv: T1-01, 1,100 sessions x B, F, B2, F2 (about 10 min)
 make runs-data-checks DATASET=<folder with Charging_Data.csv, Time-of-use_Price.csv>   # pilot venv: T1-02 (C1), T2-02 (about 15 s)
 make runs-t4-07 DATASET=<same folder>   # pilot venv: T4-07 hash gate on altered copies of the CSV
+make runs-t7-01 DATASET=<same folder>   # pilot venv: T7-01, 3 tariff vectors (about 3 min)
+make runs-t6-01 DATASET=<same folder>   # pilot venv: T6-01, 3 fresh end-to-end runs (about 5 min)
 make runs-tests     # ape venv: all Ape tests -> results/raw/T3_T4_tests.xml (JUnit, about 4 min)
 make results    # results venv: results/raw -> results/tables + results/figures
 ```

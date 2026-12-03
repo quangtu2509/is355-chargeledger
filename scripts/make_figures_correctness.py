@@ -1,4 +1,4 @@
-"""Raw results -> figures for C1 (T1-02) and H6 (T2-02). Never edit figures by hand.
+"""Raw results -> figures for C1 (T1-02), H6 (T2-02) and the end-to-end run (T6-01). Never edit figures by hand.
 
     python3 -I scripts/make_figures_correctness.py   # -> results/figures/Fig_*.pdf + .png (300 dpi)
 """
@@ -68,6 +68,33 @@ def fig_t2_02():
     save(fig, "Fig_T2-02_start_vs_prorata", FIG)
 
 
+def fig_t6_01():
+    """Seconds per end-to-end stage: each run as a dot, mean as a bar, whiskers t-based 95% CI (n = 3)."""
+    r = pd.read_csv(RAW / "T6-01_runs.csv")
+    t = pd.read_csv(ROOT / "tables" / "Tab_T6-01_stages.csv").set_index("stage")
+    stages = list(dict.fromkeys(r.stage))
+    label = {"step1_sample": "Step 1: sample", "step1_bills": "Step 1: reference bills", "deploy": "deploy",
+             "register": "register 1,100", "pay": "pay 1,100", "read_compare": "read events + compare"}
+    fig, ax = setup("single", height_ratio=0.62)
+    y = np.arange(len(stages))[::-1]
+    for yi, st in zip(y, stages):
+        m, lo, hi = t.loc[st, "mean_s"], t.loc[st, "ci95_low_s"], t.loc[st, "ci95_high_s"]
+        ax.barh(yi, m, 0.6, color=COLORS[0], alpha=0.35)
+        ax.errorbar(m, yi, xerr=[[m - max(lo, 0)], [hi - m]], fmt="none", ecolor="black", elinewidth=0.6, capsize=2)
+        x = r[r.stage == st].seconds
+        ax.scatter(x, np.full(len(x), yi), s=10, color=COLORS[1], marker=MARKERS[1], zorder=3)
+        ax.text(hi + 0.6, yi, f"{m:.1f} s", va="center", fontsize=6.5)
+    ax.set_yticks(y, [label.get(s, s) for s in stages])
+    ax.set_xlabel("Seconds on the laptop (Anvil; not blockchain latency)")
+    ax.grid(axis="y", visible=False)
+    ax.set_xlim(0, max(t.loc[stages, "ci95_high_s"]) * 1.25)
+    ax.text(0.99, 0.02, f"n = {r.run.nunique()} fresh runs; dots: runs; bars: mean;\nwhiskers: t-based 95% CI (cut at 0)",
+            transform=ax.transAxes, ha="right", va="bottom", fontsize=6, color=GREY)
+    save(fig, "Fig_T6-01_stage_times", FIG)
+
+
 if __name__ == "__main__":
     fig_t1_02()
     fig_t2_02()
+    if (RAW / "T6-01_runs.csv").exists():
+        fig_t6_01()

@@ -1,0 +1,18 @@
+{
+ "scenario": "T6-01",
+ "run_date": "2026-12-03",
+ "git_commit": "uncommitted (base 7b5d04f; source sha256 in logs/T6-01_meta.json)",
+ "command": "run_t6_01.py --anvil /home/toked/.foundry/bin/anvil --source /mnt/d/LAB IN SCHOOL/BLOCKCHAIN/Final Project/Dataset/Charging_Data.csv --tou /mnt/d/LAB IN SCHOOL/BLOCKCHAIN/Final Project/Dataset/Time-of-use_Price.csv --support ../data_prep --tmp /tmp --port 8580 --out ../results --commit uncommitted (base 7b5d04f; source sha256 in logs/T6-01_meta.json)",
+ "python": "3.12.3",
+ "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "vyper": "0.4.3",
+ "wall_seconds": 273.5,
+ "source_sha256": {
+  "ChargeLedger.vy": "4710a14a897753df6608e7b83460d5a512fabbcd379569e8f7338cbd21989271",
+  "CLTToken.vy": "0a4c401b5bddf1dbcf220cea4656296f2412fcb3a4d00f2fccb1d2eaa22e61e7",
+  "run_h3_h4.py": "f11be09f418845c3246f9013d4a25b6bb05b37503cc34769995ce6bb697b507f",
+  "run_t6_01.py": "c45a16471bed3b288cef5502844924131e01a67aa65b8a69a1dd75b3d29e2762",
+  "sample_stratified.py": "db4d5ca0a84041f0a6133a90da56be547454272c4c9e0db522f68e20391a935a",
+  "tou_reference.py": "42693e83ed96d5d2c04eefe3f26e6ac2725dcf4ed6767f69d59d664b8b43d1cf"
+ }
+}

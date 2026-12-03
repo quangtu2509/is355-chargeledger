@@ -1,0 +1,19 @@
+scenario_id,hypothesis,run,stage,seconds,ok,detail,network,git_commit,run_date,machine
+T6-01,H1,1,step1_sample,26.097,1,sample_manifest.csv and allocation.csv equal data_prep,anvil,uncommitted (base 7b5d04f; source sha256 in logs/T6-01_meta.json),2026-12-03,LAPTOP-HU7VHRTK
+T6-01,H1,1,step1_bills,8.437,1,expected_bills.csv equals data_prep,anvil,uncommitted (base 7b5d04f; source sha256 in logs/T6-01_meta.json),2026-12-03,LAPTOP-HU7VHRTK
+T6-01,H1,1,deploy,0.216,1,token + ledger F + operator + 10 payers,anvil,uncommitted (base 7b5d04f; source sha256 in logs/T6-01_meta.json),2026-12-03,LAPTOP-HU7VHRTK
+T6-01,H1,1,register,22.519,1,1100/1100 receipts with status 1,anvil,uncommitted (base 7b5d04f; source sha256 in logs/T6-01_meta.json),2026-12-03,LAPTOP-HU7VHRTK
+T6-01,H1,1,pay,28.127,1,1100/1100 receipts with status 1,anvil,uncommitted (base 7b5d04f; source sha256 in logs/T6-01_meta.json),2026-12-03,LAPTOP-HU7VHRTK
+T6-01,H1,1,read_compare,0.574,1,"1100/1100 rows match; events 1100; strat 14148.59 CLT, replay100 1212.36 CLT",anvil,uncommitted (base 7b5d04f; source sha256 in logs/T6-01_meta.json),2026-12-03,LAPTOP-HU7VHRTK
+T6-01,H1,2,step1_sample,13.59,1,sample_manifest.csv and allocation.csv equal data_prep,anvil,uncommitted (base 7b5d04f; source sha256 in logs/T6-01_meta.json),2026-12-03,LAPTOP-HU7VHRTK
+T6-01,H1,2,step1_bills,8.558,1,expected_bills.csv equals data_prep,anvil,uncommitted (base 7b5d04f; source sha256 in logs/T6-01_meta.json),2026-12-03,LAPTOP-HU7VHRTK
+T6-01,H1,2,deploy,0.232,1,token + ledger F + operator + 10 payers,anvil,uncommitted (base 7b5d04f; source sha256 in logs/T6-01_meta.json),2026-12-03,LAPTOP-HU7VHRTK
+T6-01,H1,2,register,21.591,1,1100/1100 receipts with status 1,anvil,uncommitted (base 7b5d04f; source sha256 in logs/T6-01_meta.json),2026-12-03,LAPTOP-HU7VHRTK
+T6-01,H1,2,pay,30.306,1,1100/1100 receipts with status 1,anvil,uncommitted (base 7b5d04f; source sha256 in logs/T6-01_meta.json),2026-12-03,LAPTOP-HU7VHRTK
+T6-01,H1,2,read_compare,0.637,1,"1100/1100 rows match; events 1100; strat 14148.59 CLT, replay100 1212.36 CLT",anvil,uncommitted (base 7b5d04f; source sha256 in logs/T6-01_meta.json),2026-12-03,LAPTOP-HU7VHRTK
+T6-01,H1,3,step1_sample,16.654,1,sample_manifest.csv and allocation.csv equal data_prep,anvil,uncommitted (base 7b5d04f; source sha256 in logs/T6-01_meta.json),2026-12-03,LAPTOP-HU7VHRTK
+T6-01,H1,3,step1_bills,7.654,1,expected_bills.csv equals data_prep,anvil,uncommitted (base 7b5d04f; source sha256 in logs/T6-01_meta.json),2026-12-03,LAPTOP-HU7VHRTK
+T6-01,H1,3,deploy,0.217,1,token + ledger F + operator + 10 payers,anvil,uncommitted (base 7b5d04f; source sha256 in logs/T6-01_meta.json),2026-12-03,LAPTOP-HU7VHRTK
+T6-01,H1,3,register,22.526,1,1100/1100 receipts with status 1,anvil,uncommitted (base 7b5d04f; source sha256 in logs/T6-01_meta.json),2026-12-03,LAPTOP-HU7VHRTK
+T6-01,H1,3,pay,61.195,1,1100/1100 receipts with status 1,anvil,uncommitted (base 7b5d04f; source sha256 in logs/T6-01_meta.json),2026-12-03,LAPTOP-HU7VHRTK
+T6-01,H1,3,read_compare,0.561,1,"1100/1100 rows match; events 1100; strat 14148.59 CLT, replay100 1212.36 CLT",anvil,uncommitted (base 7b5d04f; source sha256 in logs/T6-01_meta.json),2026-12-03,LAPTOP-HU7VHRTK

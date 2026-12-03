@@ -1,0 +1,10 @@
+vector,case_type,cases,mismatches,upper95_one_sided_pct,strata,months,districts,min_per_stratum
+A,stratum,1000,0,0.2991249545095295,72.0,24.0,3.0,1.0
+A,boundary,56,0,5.208952720877942,,,,
+A,random,200,0,1.4867039231272055,,,,
+B,stratum,1000,0,0.2991249545095295,72.0,24.0,3.0,1.0
+B,boundary,56,0,5.208952720877942,,,,
+B,random,200,0,1.4867039231272055,,,,
+C,stratum,1000,0,0.2991249545095295,72.0,24.0,3.0,1.0
+C,boundary,56,0,5.208952720877942,,,,
+C,random,200,0,1.4867039231272055,,,,
