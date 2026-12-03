@@ -11,6 +11,9 @@
 Latency = monotonic-clock seconds from the first send to the first receipt seen by polling (1 s), so it includes up
 to about 1 s of polling delay; registered H5 bounds: median 12-24 s, p95 <= 48 s, failures <= 2%,
 gas within +-1% of Anvil; rejected if median > 36 s, p95 > 72 s or failures > 2%.
+Rows with valid = 0 (refused by the RPC before broadcast, not mined after a re-send refused for lack of funds,
+interrupted runs, pays not attempted) are not network outcomes: they are counted in their own column and left out
+of the latency and failure statistics (results/DEVIATIONS.md row 17). Rows without the column count as valid.
 """
 import sys
 from pathlib import Path
@@ -42,15 +45,20 @@ def median_ci(x):
     return x[max(lo, 1) - 1], x[min(hi, n) - 1]
 
 
-def latency(d):
+def latency(d_all):
     rows = []
-    groups = [(f, w) for w in sorted(d.window.unique()) for f in ("register_session", "pay_session")]
-    groups += [(f, "A+B") for f in ("register_session", "pay_session")]
-    for f, w in groups:
-        g = d[(d.function == f) & ((d.window == w) if w != "A+B" else True)]
+    groups = [(f, "window", w) for w in sorted(d_all.window.unique()) for f in ("register_session", "pay_session")]
+    groups += [(f, "segment", g) for g in sorted(d_all.segment.unique()) if d_all.segment.nunique() > d_all.window.nunique()
+               for f in ("register_session", "pay_session")]
+    groups += [(f, "window", "A+B") for f in ("register_session", "pay_session")]
+    for f, col, w in groups:
+        sel = (d_all.function == f) & ((d_all[col] == w) if w != "A+B" else True)
+        bad = d_all[sel & (d_all.valid == 0)]
+        g = d_all[sel & (d_all.valid == 1)]
         ok = g[g.status == "success"].latency_s.dropna()
         lo, hi = median_ci(ok)
         rows.append(dict(function=f, window=w, sent=len(g), success=int((g.status == "success").sum()),
+                         invalid_not_network=len(bad),
                          reverted_or_failed=int(g.status.isin(["reverted", "failed"]).sum()),
                          timeout=int((g.status == "timeout").sum()), resent=int((g.attempts > 1).sum()),
                          failure_rate_pct=100 * (1 - (g.status == "success").mean()) if len(g) else np.nan,
@@ -64,7 +72,7 @@ def latency(d):
 
 
 def gas_cost(d, anv):
-    d = d[d.status == "success"]
+    d = d[(d.status == "success") & (d.valid == 1)]
     rows = []
     for f in ("register_session", "pay_session"):
         s = d[d.function == f].set_index("sample_id").gas_used
@@ -90,7 +98,8 @@ def fig(d):
     k = 0
     for w in sorted(d.window.unique()):
         for f, lab in (("register_session", "register"), ("pay_session", "pay")):
-            x = np.sort(d[(d.window == w) & (d.function == f) & (d.status == "success")].latency_s.dropna())
+            x = np.sort(d[(d.window == w) & (d.function == f) & (d.status == "success") & (d.valid == 1)]
+                        .latency_s.dropna())
             if len(x) == 0:
                 continue
             ax.step(x, np.arange(1, len(x) + 1) / len(x), where="post", color=COLORS[k], linestyle=LINES[k],
@@ -120,6 +129,12 @@ if __name__ == "__main__":
         print("aggregate_sepolia: results/raw/T5-02_latency.csv not found; T5-02/T6-02 not run yet, skipped")
         sys.exit(0)
     d = pd.read_csv(lat)
+    if "valid" not in d.columns:
+        d["valid"] = 1
+    d["valid"] = d["valid"].fillna(1).astype(int)
+    if "segment" not in d.columns:
+        d["segment"] = d.window + "1"
+    d["segment"] = d["segment"].fillna(d.window + "1")
     d = d[d.window.isin(["A", "B"])]
     latency(d)
     if (RAW / "T5-02_anvil_gas.csv").exists():

@@ -22,8 +22,22 @@ Usage (one deployment, then one call per window, then the read-back):
   python3 -I run_sepolia.py window --window A --network sepolia ...
   python3 -I run_sepolia.py window --window B --network sepolia ...
   python3 -I run_sepolia.py readback --network sepolia ...
+  python3 -I run_sepolia.py window --window A --only-missing --network sepolia ...   # finish an interrupted window
   python3 -I run_sepolia.py all --network anvil --anvil "$(which anvil)" ...   # rehearsal + reference gas
+  python3 -I run_sepolia.py <step> --network anvil --anvil-url http://127.0.0.1:8595 ...   # steps on a running Anvil
 Common options: --support ../data_prep --out ../results --commit <git commit>
+
+Safety rules (results/DEVIATIONS.md row 17, after window A ran out of SepoliaETH on 03/12):
+  * what is done is read from the contract (sessions(ref).payer / .settled), never from the CSV: with
+    --only-missing a settled session is skipped, a registered but unpaid one is only paid, the rest get both calls;
+    without it a window that already has a registered session is refused
+  * before a window: the plan and the balance are printed; the window is refused when the balance is below 3 x the
+    cost estimated from the mean gas already measured on the same network at the current base fee + tip
+  * a transaction the RPC refuses before broadcast is "send_error" (valid = 0), with no 120 s wait; "insufficient
+    funds" stops the window at once
+  * rows are written after every session (atomic replace), so an interruption keeps every finished session
+  * window B is refused until the 50 window-A sessions are settled on chain (override: --force)
+  * every row carries run_id (start time of the run), segment (A1, A2, ... per run of that window), valid, invalid_reason
 Raw files: results/raw/T5-02_latency.csv (one row per transaction attempt chain, Sepolia),
            results/raw/T5-02_anvil_gas.csv (same calls on Anvil), results/raw/T6-02_readback.csv,
            deployment record results/logs/T5-02_<network>_deployment.json (addresses and block only).
@@ -51,7 +65,9 @@ def utc():
 class Net:
     def __init__(self, a):
         self.a, self.proc = a, None
-        if a.network == "anvil":
+        if a.network == "anvil" and a.anvil_url:                     # attach to a running node (resume tests)
+            url, self.rpc_name = a.anvil_url, "local anvil"
+        elif a.network == "anvil":
             self.proc = subprocess.Popen([a.anvil, "--port", str(a.port), "--silent"],
                                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             url, self.rpc_name = f"http://127.0.0.1:{a.port}", "local anvil"
@@ -76,7 +92,8 @@ class Net:
             self.acct = Account.from_key(Account.decrypt(json.load(open(os.path.expanduser(a.keyfile))), pw))
         else:
             self.acct = Account.from_key(rh.keccak(b"chargeledger-anvil-rehearsal"))   # throw-away rehearsal key
-            self.w3.provider.make_request("anvil_setBalance", [self.acct.address, hex(10 ** 20)])
+            if a.step in ("deploy", "all"):                          # later steps keep the balance (funding tests)
+                self.w3.provider.make_request("anvil_setBalance", [self.acct.address, hex(10 ** 20)])
         self.me = self.acct.address
         self.art = {}
         for name in ("CLTToken.vy", "ChargeLedger.vy"):
@@ -118,26 +135,41 @@ class Net:
             try:
                 h = self.w3.eth.send_raw_transaction(raw)
                 hashes.append(h.to_0x_hex() if hasattr(h, "to_0x_hex") else "0x" + h.hex())
-            except Exception as e:                                   # e.g. "already known" / "nonce too low"
+            except Exception as e:                                   # e.g. "already known" / "insufficient funds"
                 hashes.append(f"send error: {str(e)[:80]}")
+            if not any(x.startswith("0x") for x in hashes):          # never broadcast: no receipt can come
+                err = hashes[-1]
+                funds = "insufficient funds" in err.lower()
+                return dict(function=function, label=label, status="send_error", attempts=len(hashes), nonce=nonce,
+                            sent_utc=sent_first, tx_hash=err, latency_s=None, valid=0, fatal=funds,
+                            invalid_reason="rejected by the RPC before broadcast" + (": insufficient funds" if funds else ""))
             deadline = t_send + TIMEOUT_S
-            while time.monotonic() < deadline:
-                for hh in [x for x in hashes if x.startswith("0x")]:
-                    try:
-                        rec = self.w3.eth.get_transaction_receipt(hh)
-                    except Exception:
-                        rec = None
+            try:
+                while time.monotonic() < deadline:
+                    for hh in [x for x in hashes if x.startswith("0x")]:
+                        try:
+                            rec = self.w3.eth.get_transaction_receipt(hh)
+                        except Exception:
+                            rec = None
+                        if rec is not None:
+                            break
                     if rec is not None:
                         break
-                if rec is not None:
-                    break
-                time.sleep(0.25 if self.a.network == "anvil" else 1.0)
+                    time.sleep(0.25 if self.a.network == "anvil" else 1.0)
+            except KeyboardInterrupt:                                # keep the hash: the tx may still be mined
+                return dict(function=function, label=label, status="interrupted", attempts=len(hashes), nonce=nonce,
+                            sent_utc=sent_first, tx_hash=";".join(hashes), latency_s=None, valid=0, interrupted=True,
+                            invalid_reason="run interrupted (Ctrl+C) while waiting for the receipt; outcome read "
+                                           "from the contract by the next run")
             if rec is not None:
                 break
         t_rec, wall_rec = time.monotonic(), time.time()
         if rec is None:
+            funds = any("insufficient funds" in x.lower() for x in hashes)
             return dict(function=function, label=label, status="timeout", attempts=len(hashes), nonce=nonce,
-                        sent_utc=sent_first, tx_hash=";".join(hashes), latency_s=None)
+                        sent_utc=sent_first, tx_hash=";".join(hashes), latency_s=None, fatal=funds,
+                        **(dict(valid=0, invalid_reason="not mined and a re-send was refused: insufficient funds")
+                           if funds else {}))
         blk = self.w3.eth.get_block(rec.blockNumber)
         return dict(function=function, label=label, status="success" if rec.status == 1 else "failed",
                     attempts=len(hashes), nonce=nonce, tx_hash=rec.transactionHash.to_0x_hex()
@@ -189,26 +221,100 @@ def subset(a):
     return s, fh
 
 
-def window(net, a, dep, w, common):
+def chain_state(led, ref):
+    """'settled', 'registered' (not paid) or 'new', read from the contract."""
+    st = led.functions.sessions(ref).call()
+    assert len(st) == 9, st                                 # Session struct: payer is field 3, settled field 8
+    if st[3] == "0x0000000000000000000000000000000000000000":
+        return "new"
+    return "settled" if st[8] else "registered"
+
+
+def window_rows(s, w):
+    return s.iloc[:50] if w == "A" else s.iloc[50:]
+
+
+def plan(net, a, dep, w):
+    """Per session of the window: (row, payload, minute, ref, rec_h, state). Refuses unsafe starts."""
     s, fh = subset(a)
-    part = s.iloc[:50] if w == "A" else s.iloc[50:]
+    tok, led = contracts(net, dep)
+    if w == "B" and not a.force and not a.limit:          # a --limit rehearsal never completes window A
+        open_a = [m.sample_id for _, m in window_rows(s, "A").iterrows()
+                  if chain_state(led, rh.rec_ref(rh.row_fields(m, fh)[0])[1]) != "settled"]
+        if open_a:
+            sys.exit(f"window B refused: {len(open_a)} window-A sessions are not settled on chain "
+                     f"({', '.join(open_a[:5])}{' ...' if len(open_a) > 5 else ''}); finish A first or pass --force")
+    part = window_rows(s, w)
     if a.limit:
         part = part.head(a.limit)                       # rehearsal only
-    tok, led = contracts(net, dep)
-    rows = []
+    out = []
     for i, m in part.iterrows():
         payload, minute = rh.row_fields(m, fh)
         rec_h, ref = rh.rec_ref(payload)
+        out.append((i, m, payload, minute, ref, rec_h, chain_state(led, ref)))
+    started = [x[1].sample_id for x in out if x[6] != "new"]
+    if started and not a.only_missing:
+        sys.exit(f"window {w} refused: {len(started)} of its sessions are already registered on chain "
+                 f"({', '.join(started[:5])}{' ...' if len(started) > 5 else ''}); use --only-missing to finish it")
+    return out
+
+
+def check_budget(net, a, todo, lat_file):
+    """Balance must cover 3 x the cost of the planned calls at the mean gas measured on this network."""
+    n_full = sum(1 for x in todo if x[6] == "new")
+    n_pay = sum(1 for x in todo if x[6] == "registered")
+    bal = net.w3.eth.get_balance(net.me)
+    blk = net.w3.eth.get_block("latest")
+    _, tip = net.fees()
+    price = blk["baseFeePerGas"] + tip
+    gas = {}
+    if os.path.exists(lat_file):
+        d = pd.read_csv(lat_file)
+        d = d[(d.status == "success") & d.function.isin(["register_session", "pay_session"])]
+        gas = d.groupby("function").gas_used.mean().to_dict()
+    need = (n_full * (gas.get("register_session", 0) + gas.get("pay_session", 0))
+            + n_pay * gas.get("pay_session", 0)) * price / 1e18
+    print(f"plan: {n_full} sessions register + pay, {n_pay} pay only, "
+          f"{len(todo) - n_full - n_pay} already settled (skipped); balance {bal / 1e18:.6f} ETH; "
+          f"estimate {need:.6f} ETH at {price / 1e9:.3f} gwei"
+          + ("" if gas else " (no gas measured yet on this network: estimate not available)"), flush=True)
+    if bal == 0 or bal / 1e18 < 3 * need:
+        sys.exit(f"refused: balance {bal / 1e18:.6f} ETH is below 3 x the estimate ({3 * need:.6f} ETH); top up first")
+
+
+def window(net, a, dep, w, common, emit):
+    tok, led = contracts(net, dep)
+    todo = plan(net, a, dep, w)
+    check_budget(net, a, todo, emit.lat_file)
+    for i, m, payload, minute, ref, rec_h, state in todo:
+        n = i + 1 - (0 if w == "A" else 50)
+        if state == "settled":
+            print(f"{w} {n:2d}/50 {m.sample_id}: already settled on chain, skipped", flush=True)
+            continue
         station = STATIONS[int(m.charging_post_id) % 10]
-        r1 = net.transact(led.functions.register_session(ref, rec_h, payload[4], minute, net.me, station, 0),
-                          "register_session", m.sample_id)
-        r2 = net.transact(led.functions.pay_session(payload, int(m.amount_fen)), "pay_session", m.sample_id) \
-            if r1["status"] == "success" else dict(function="pay_session", label=m.sample_id, status="skipped")
-        for r in (r1, r2):
-            rows.append(dict(scenario_id="T5-02", window=w, sample_id=m.sample_id, reference_fen=int(m.amount_fen), **r))
-        print(f"{w} {i + 1 - (0 if w == 'A' else 50):2d}/50 {m.sample_id}: register {r1['status']} "
-              f"{r1.get('latency_s')} s, pay {r2['status']} {r2.get('latency_s')} s", flush=True)
-    return rows
+        r1 = None
+        if state == "new":
+            r1 = net.transact(led.functions.register_session(ref, rec_h, payload[4], minute, net.me, station, 0),
+                              "register_session", m.sample_id)
+        if r1 is not None and r1.get("interrupted"):
+            r2 = dict(function="pay_session", label=m.sample_id, status="skipped", valid=0,
+                      invalid_reason="not attempted: its register did not succeed")
+        elif r1 is None or r1["status"] == "success":
+            r2 = net.transact(led.functions.pay_session(payload, int(m.amount_fen)), "pay_session", m.sample_id)
+        else:
+            r2 = dict(function="pay_session", label=m.sample_id, status="skipped", valid=0,
+                      invalid_reason="not attempted: its register did not succeed")
+        rows = [dict(scenario_id="T5-02", window=w, sample_id=m.sample_id, reference_fen=int(m.amount_fen),
+                     resume="pay only (registered in an earlier run)" if r1 is None else "", **r)
+                for r in ([r1] if r1 else []) + [r2]]
+        emit(rows, f"window {w}")
+        print(f"{w} {n:2d}/50 {m.sample_id}: register "
+              f"{'(on chain already)' if r1 is None else r1['status']} {'' if r1 is None else r1.get('latency_s')} s, "
+              f"pay {r2['status']} {r2.get('latency_s')} s", flush=True)
+        if any(r.get("interrupted") for r in rows):
+            raise KeyboardInterrupt
+        if any(r.get("fatal") for r in rows):
+            sys.exit(f"window {w} stopped: insufficient funds; top up, then re-run with --only-missing")
 
 
 def readback(net, a, dep, common):
@@ -251,6 +357,9 @@ def main():
     ap.add_argument("--keyfile", default="~/.ape/accounts/chargeledger.json")
     ap.add_argument("--rpc-name", default="alchemy")
     ap.add_argument("--anvil", default="anvil")
+    ap.add_argument("--anvil-url", default="", help="tests only: use a running Anvil instead of starting one")
+    ap.add_argument("--only-missing", action="store_true", help="finish a window: skip what is settled on chain")
+    ap.add_argument("--force", action="store_true", help="start window B although window A is not complete")
     ap.add_argument("--port", type=int, default=8595)
     ap.add_argument("--anvil-block-time", type=int, default=0, help="rehearsal only: mine every N seconds")
     ap.add_argument("--limit", type=int, default=0, help="rehearsal only: sessions per window")
@@ -260,8 +369,8 @@ def main():
     a = ap.parse_args()
     if a.network == "sepolia" and a.limit:
         sys.exit("--limit is for Anvil rehearsals only")
-    if a.network == "anvil" and a.step != "all":
-        sys.exit("on Anvil use the step 'all' (the node does not survive between calls)")
+    if a.network == "anvil" and a.step != "all" and not a.anvil_url:
+        sys.exit("on Anvil use the step 'all' (the node does not survive between calls) or --anvil-url")
     for sub in ("raw", "logs"):
         os.makedirs(os.path.join(a.out, sub), exist_ok=True)
     common = dict(git_commit=a.commit, run_date=datetime.date.today().isoformat(), machine=platform.node())
@@ -270,44 +379,76 @@ def main():
     net = Net(a)
     lat_file = os.path.join(a.out, "raw", "T5-02_latency.csv" if a.network == "sepolia" else "T5-02_anvil_gas.csv")
     meta_path = os.path.join(a.out, "logs", f"T5-02_{a.network}_meta.json")
-    meta = json.load(open(meta_path)) if (os.path.exists(meta_path) and a.network == "sepolia") else {}
+    keep = a.network == "sepolia" or a.anvil_url                  # runs accumulate; a fresh Anvil starts over
+    if not keep and os.path.exists(lat_file):
+        os.remove(lat_file)
+    meta = json.load(open(meta_path)) if (os.path.exists(meta_path) and keep) else {}
+    run_id = utc()
     meta.setdefault("runs", []).append({
-        "step": a.step, "window": a.window, "started_utc": utc(), "command": " ".join(sys.argv),
+        "step": a.step, "window": a.window, "only_missing": a.only_missing, "started_utc": run_id,
+        "command": " ".join(sys.argv),
         "python": platform.python_version(), "os": platform.platform(), "account": net.me, "chain_id": net.chain_id,
         "rpc": net.rpc_name,
         "source_sha256": {f: rh.sha256_file(os.path.join(rh.CONTRACTS, f)) for f in ("ChargeLedger.vy", "CLTToken.vy")}
         | {f: rh.sha256_file(os.path.join(HERE, f)) for f in ("run_h3_h4.py", "run_sepolia.py")}})
-    tx_rows = []
+    json.dump(meta, open(meta_path, "w"), indent=1)
+
+    def segment(w):                                    # A1, A2, ...: valid earlier runs of the same window + 1
+        n = sum(1 for r in meta["runs"][:-1] if r.get("step") in ("window", "all") and r.get("valid", True)
+                and r.get("transactions_written", 0) > 0 and (r.get("window") == w or r.get("step") == "all"))
+        return f"{w}{n + 1}"
+
+    written = [0]
+
+    def emit(rows, step):
+        """Append rows to the raw file at once (write to a temporary file, then an atomic replace)."""
+        df = pd.DataFrame([dict(r, step=step) for r in rows])
+        df = df.drop(columns=[c for c in ("fatal", "interrupted") if c in df.columns])
+        df["network"], df["rpc"] = a.network, net.rpc_name
+        for k, v in common.items():
+            df[k] = v
+        df["run_id"] = run_id
+        df["segment"] = [segment(w) if w in ("A", "B") else w for w in df.window]
+        if "valid" not in df.columns:
+            df["valid"] = 1
+        df["valid"] = df["valid"].fillna(1).astype(int)
+        if "invalid_reason" not in df.columns:
+            df["invalid_reason"] = ""
+        if os.path.exists(lat_file):
+            old = pd.read_csv(lat_file)
+            df = pd.concat([old, df], ignore_index=True)[list(old.columns) + [c for c in df.columns if c not in old.columns]]
+        tmp = lat_file + ".tmp"
+        df.to_csv(tmp, index=False)
+        os.replace(tmp, lat_file)
+        written[0] += len(rows)
+        blocks = [r.get("block_number") or 0 for r in rows]
+        if dep_ref and max(blocks) > dep_ref[0].get("last_block", 0):
+            dep_ref[0]["last_block"] = max(blocks)
+            json.dump(dep_ref[0], open(deployment_path(a), "w"), indent=1)
+
+    emit.lat_file = lat_file
+    dep_ref = []
     try:
         if a.step in ("deploy", "all"):
             dep, rows = deploy(net, a, common)
-            tx_rows += [dict(scenario_id="T5-02", window="setup", sample_id="", step="deploy", **r) for r in rows]
+            dep_ref.append(dep)
+            emit([dict(scenario_id="T5-02", window="setup", sample_id="", **r) for r in rows], "deploy")
         else:
             dep = json.load(open(deployment_path(a)))
+            dep_ref.append(dep)
         if a.network == "anvil" and a.anvil_block_time:          # rehearsal: slow blocks after the setup
             net.w3.provider.make_request("evm_setAutomine", [False])
             net.w3.provider.make_request("evm_setIntervalMining", [a.anvil_block_time])
         if a.step in ("window", "all"):
             for w in ([a.window] if a.step == "window" else ["A", "B"]):
-                rows = window(net, a, dep, w, common)
-                tx_rows += [dict(r, step=f"window {w}") for r in rows]
-                dep["last_block"] = max([r.get("block_number") or 0 for r in rows] + [dep.get("last_block", 0)])
-                json.dump(dep, open(deployment_path(a), "w"), indent=1)
+                window(net, a, dep, w, common, emit)
         if a.step in ("readback", "all"):
             df = readback(net, a, dep, common)
             df.to_csv(os.path.join(a.out, "raw", "T6-02_readback.csv" if a.network == "sepolia"
                                    else "T6-02_anvil_readback.csv"), index=False)
     finally:
-        if tx_rows:                       # every transaction is written, also after an interruption
-            df = pd.DataFrame(tx_rows)
-            df["network"], df["rpc"] = a.network, net.rpc_name
-            for k, v in common.items():
-                df[k] = v
-            if a.network == "sepolia" and os.path.exists(lat_file):     # windows run on different days: append
-                df = pd.concat([pd.read_csv(lat_file), df], ignore_index=True)
-            df.to_csv(lat_file, index=False)
         meta["runs"][-1]["finished_utc"] = utc()
-        meta["runs"][-1]["transactions_written"] = len(tx_rows)
+        meta["runs"][-1]["transactions_written"] = written[0]
         json.dump(meta, open(meta_path, "w"), indent=1)
         net.close()
 

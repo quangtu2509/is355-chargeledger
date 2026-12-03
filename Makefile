@@ -1,4 +1,6 @@
 # Regenerate every H3/H4 table and figure from results/raw with one command:  make results   (venv ~/venvs/results)
+SHELL := /bin/bash
+.SHELLFLAGS := -o pipefail -c    # a failing run is not hidden by | tee
 # Raw files come from experiments/run_h3_h4.py (venv ~/venvs/pilot); see results/RESULTS_MANIFEST.csv.
 PY ?= python3 -I
 ANVIL ?= $(shell which anvil)
@@ -45,6 +47,8 @@ sepolia-deploy:
 	$(SEP) deploy --network sepolia --rpc-name alchemy 2>&1 | tee -a ../results/logs/T5-02_sepolia_run.log
 sepolia-window:
 	$(SEP) window --window $(W) --network sepolia --rpc-name alchemy 2>&1 | tee -a ../results/logs/T5-02_sepolia_run.log
+sepolia-resume:                # finish window W: what is settled on chain is skipped (DEVIATIONS row 17)
+	$(SEP) window --window $(W) --only-missing --network sepolia --rpc-name alchemy 2>&1 | tee -a ../results/logs/T5-02_sepolia_run.log
 sepolia-readback:
 	$(SEP) readback --network sepolia --rpc-name alchemy 2>&1 | tee -a ../results/logs/T5-02_sepolia_run.log
 
@@ -64,4 +68,4 @@ runs:
 runs-packing:
 	cd experiments && $(PY) run_packing.py --port 8574 --anvil "$(ANVIL)" --support ../data_prep --out ../results --commit "$(COMMIT)" > ../results/logs/T2-01P_run.log
 
-.PHONY: results runs runs-packing runs-t1-01 runs-data-checks runs-t4-07 runs-t7-01 runs-t6-01 runs-tests sepolia-anvil-ref sepolia-deploy sepolia-window sepolia-readback
+.PHONY: results runs runs-packing runs-t1-01 runs-data-checks runs-t4-07 runs-t7-01 runs-t6-01 runs-tests sepolia-anvil-ref sepolia-deploy sepolia-window sepolia-resume sepolia-readback

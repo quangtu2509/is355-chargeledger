@@ -54,7 +54,8 @@ export CL_PASSPHRASE=<keystore passphrase>                               # shell
 make sepolia-anvil-ref         # same calls on Anvil: reference gas (already in results/raw/T5-02_anvil_gas.csv)
 make sepolia-deploy            # token + ledger F + operator + mint + approve; addresses in results/logs/
 make sepolia-window W=A        # 50 sessions (about 25-40 min)
-make sepolia-window W=B        # another day or time of day
+make sepolia-resume W=A        # finish an interrupted window: reads what is settled on chain, sends only the rest
+make sepolia-window W=B        # another day or time of day (refused until all 50 window-A sessions are settled)
 make sepolia-readback          # T6-02: events after 2 confirmations vs the reference bills
 make results
 ```
