@@ -1,0 +1,38 @@
+\begin{table}
+\caption{T1-03: accepted duplicate and tampered payments per attack class and variant (n attempts, exact Clopper-Pearson 95\% interval)}
+\label{tab:Tab_T1-03_acceptance}
+\begin{tabular}{llrrrrrrrrl}
+\toprule
+attack_class & variant & n & accepted & rate & cp95_low & cp95_high & bill_differs_from_honest & debit_minus_honest_fen & quote_payload_agrees & reasons \\
+\midrule
+duplicate & B & 200 & 200 & 1 & 0.9817 & 1 & 0 & 0 & 200 &  \\
+duplicate & B2 & 200 & 0 & 0 & 0 & 0.01828 & 0 & 0 & 200 & already settled x200 \\
+duplicate & F & 200 & 0 & 0 & 0 & 0.01828 & 0 & 0 & 200 & already settled x200 \\
+duplicate & F2 & 200 & 0 & 0 & 0 & 0.01828 & 0 & 0 & 200 & already settled x200 \\
+energy & B & 200 & 200 & 1 & 0.9817 & 1 & 134 & 1875 & 200 &  \\
+energy & B2 & 200 & 0 & 0 & 0 & 0.01828 & 0 & 0 & 200 & energy mismatch x200 \\
+energy & F & 200 & 0 & 0 & 0 & 0.01828 & 0 & 0 & 200 & hash mismatch x200 \\
+energy & F2 & 200 & 0 & 0 & 0 & 0.01828 & 0 & 0 & 200 & hash mismatch x200 \\
+start & B & 200 & 200 & 1 & 0.9817 & 1 & 0 & 0 & 200 &  \\
+start & B2 & 200 & 0 & 0 & 0 & 0.01828 & 0 & 0 & 200 & start mismatch x200 \\
+start & F & 200 & 0 & 0 & 0 & 0.01828 & 0 & 0 & 200 & hash mismatch x200 \\
+start & F2 & 200 & 0 & 0 & 0 & 0.01828 & 0 & 0 & 200 & hash mismatch x200 \\
+post_id & B & 200 & 200 & 1 & 0.9817 & 1 & 0 & 0 & 200 &  \\
+post_id & B2 & 200 & 200 & 1 & 0.9817 & 1 & 0 & 0 & 200 &  \\
+post_id & F & 200 & 0 & 0 & 0 & 0.01828 & 0 & 0 & 200 & hash mismatch x200 \\
+post_id & F2 & 200 & 0 & 0 & 0 & 0.01828 & 0 & 0 & 200 & hash mismatch x200 \\
+hist_gross & B & 200 & 200 & 1 & 0.9817 & 1 & 0 & 0 & 200 &  \\
+hist_gross & B2 & 200 & 200 & 1 & 0.9817 & 1 & 0 & 0 & 200 &  \\
+hist_gross & F & 200 & 0 & 0 & 0 & 0.01828 & 0 & 0 & 200 & hash mismatch x200 \\
+hist_gross & F2 & 200 & 0 & 0 & 0 & 0.01828 & 0 & 0 & 200 & hash mismatch x200 \\
+hist_paid & B & 200 & 200 & 1 & 0.9817 & 1 & 0 & 0 & 200 &  \\
+hist_paid & B2 & 200 & 200 & 1 & 0.9817 & 1 & 0 & 0 & 200 &  \\
+hist_paid & F & 200 & 0 & 0 & 0 & 0.01828 & 0 & 0 & 200 & hash mismatch x200 \\
+hist_paid & F2 & 200 & 0 & 0 & 0 & 0.01828 & 0 & 0 & 200 & hash mismatch x200 \\
+schema_tag & B & 200 & 200 & 1 & 0.9817 & 1 & 0 & 0 & 200 &  \\
+schema_tag & B2 & 200 & 200 & 1 & 0.9817 & 1 & 0 & 0 & 200 &  \\
+schema_tag & F & 200 & 0 & 0 & 0 & 0.01828 & 0 & 0 & 200 & hash mismatch x200 \\
+schema_tag & F2 & 200 & 0 & 0 & 0 & 0.01828 & 0 & 0 & 200 & hash mismatch x200 \\
+\bottomrule
+\end{tabular}
+\end{table}

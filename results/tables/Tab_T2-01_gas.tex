@@ -1,0 +1,16 @@
+\begin{table}
+\caption{T2-01: gas per call on 1,000 stratified sessions per variant (session = register + pay to a recipient that already holds tokens; mean, SD, 95\% CI)}
+\label{tab:Tab_T2-01_gas}
+\begin{tabular}{lrrrrrrrrrrrrrrr}
+\toprule
+variant & sessions & bills_ok & register_mean & register_sd & pay_known_n & pay_known_mean & pay_known_sd & pay_new_n & pay_new_mean & session_mean & session_sd & session_ci95_low & session_ci95_high & deploy_gas & runtime_bytes \\
+\midrule
+B & 1000 & 1000 & 1.241e+05 & 40.54 & 990 & 5.835e+04 & 11.8 & 10 & 7.545e+04 & 1.825e+05 & 44.38 & 1.825e+05 & 1.825e+05 & 1293351 & 5207 \\
+H & 1000 & 1000 & 1.907e+05 & 40.54 & 990 & 6.532e+04 & 11.8 & 10 & 8.242e+04 & 2.56e+05 & 44.38 & 2.56e+05 & 2.56e+05 & 1293375 & 5207 \\
+G & 1000 & 1000 & 1.241e+05 & 40.54 & 990 & 8.063e+04 & 11.8 & 10 & 9.774e+04 & 2.047e+05 & 44.38 & 2.047e+05 & 2.048e+05 & 1293363 & 5207 \\
+F & 1000 & 1000 & 1.907e+05 & 40.54 & 990 & 8.76e+04 & 11.8 & 10 & 1.047e+05 & 2.783e+05 & 44.38 & 2.783e+05 & 2.783e+05 & 1293387 & 5207 \\
+B2 & 1000 & 1000 & 1.685e+05 & 40.54 & 990 & 8.505e+04 & 11.8 & 10 & 1.021e+05 & 2.535e+05 & 44.38 & 2.535e+05 & 2.535e+05 & 1293375 & 5207 \\
+F2 & 1000 & 1000 & 1.463e+05 & 40.54 & 990 & 8.319e+04 & 11.8 & 10 & 1.003e+05 & 2.295e+05 & 44.38 & 2.295e+05 & 2.295e+05 & 1293375 & 5207 \\
+\bottomrule
+\end{tabular}
+\end{table}

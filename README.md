@@ -8,9 +8,12 @@ and a mock ERC-20 token (CLT, no monetary value).
 | Folder | Content |
 |---|---|
 | `data_prep/` | stratified sample builder, TOU reference-bill script, sensitivity script, and their outputs (manifest, allocation, expected bills) |
-| `pilot/` | Vyper contracts (`ChargeLedger.vy`, `CLTToken.vy`), Anvil pilot script `pilot_anvil.py`, `results/pilot_results.json` |
-| `ape_project/` | Ape project (config, contracts, 14 functional tests) |
-| `docs/` | figures (workflow, state machine, Gantt) |
+| `pilot/` | Vyper contracts (`ChargeLedger.vy`, `CLTToken.vy`), Anvil pilot script `pilot_anvil.py`, `results*/` (one folder per run; `results/` = Week 4 sandbox, `results_laptop/` = Week 4 contract on laptop, `results_laptop_v2/` = six variants) |
+| `ape_project/` | Ape project (config, contracts, 124 tests: 14 functional + 110 for the six variants and `quote_payload`) |
+| `experiments/` | `run_h3_h4.py`: registered runs of T1-03, T2-01, T5-01 on six contract variants (raw CSV, one row per call or attempt) |
+| `scripts/` | `aggregate_h3_h4.py`: raw CSV -> paper tables; `make_figures_h3_h4.py` + `paper_style.py` (Week 5 kit): figures (`make results`) |
+| `results/` | Week 5 results package: `raw/`, `tables/`, `figures/`, `logs/`, `RESULTS_MANIFEST.csv`, `DEVIATIONS.md`. Evidence summary with figures: `docs/EVIDENCE_H3_H4.md` |
+| `docs/` | figures (workflow, state machine, Gantt); `CONTRACT_UPDATE.md` (variants B2/F2, Week 4 feedback items 1-2) |
 
 ## Dataset (not included)
 Zhang et al., *Scientific Data* 12:643 (2025), Figshare doi:10.6084/m9.figshare.28182251.v3, CC BY 4.0.
@@ -22,7 +25,14 @@ Download `Charging_Data.csv` and check its SHA-256 equals
 pip install -r requirements.txt            # Anvil (Foundry) must be on PATH for the Ape tests
 cd data_prep && python3 -I sample_stratified.py --source <path>/Charging_Data.csv --outdir out --n 1000 --sepolia 100 --seed 355
 cd ../ape_project && ape test --network ethereum:local:foundry
-cd ../pilot && python3 -I pilot_anvil.py --anvil <path-to-anvil> --support ../data_prep
+cd ../pilot && python3 -I pilot_anvil.py --anvil <path-to-anvil> --support ../data_prep --out results_<name>
+```
+
+Three virtual environments (eth-ape needs numpy<2): `requirements-ape.txt` (Ape tests; activate it so `vyper` is on
+PATH), `requirements-pilot.txt` (pilot and `experiments/`), `requirements-results.txt` (tables, from the Week 5 kit).
+```
+make runs       # pilot venv: T1-03, T2-01, T5-01 into results/raw (about 16 min, three Anvil nodes in parallel)
+make results    # results venv: results/raw -> results/tables + results/figures
 ```
 
 ---

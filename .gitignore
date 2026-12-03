@@ -19,3 +19,6 @@ keyfile*
 accounts/
 # office temp files
 ~$*
+# local working notes (AI assistant context, internal handoff) - not part of the submission
+CLAUDE.md
+docs/HANDOFF_*.md

@@ -1,0 +1,810 @@
+{
+ "date": "2026-12-03",
+ "variants": {
+  "B": {
+   "hash_check": false,
+   "one_time": false,
+   "store_plain": false
+  },
+  "H": {
+   "hash_check": true,
+   "one_time": false,
+   "store_plain": true
+  },
+  "G": {
+   "hash_check": false,
+   "one_time": true,
+   "store_plain": false
+  },
+  "F": {
+   "hash_check": true,
+   "one_time": true,
+   "store_plain": true
+  },
+  "B2": {
+   "hash_check": false,
+   "one_time": true,
+   "store_plain": true
+  },
+  "F2": {
+   "hash_check": true,
+   "one_time": true,
+   "store_plain": false
+  }
+ },
+ "env": {
+  "anvil": "anvil/v1.5.1",
+  "chain_id": 31337,
+  "node_info": {
+   "currentBlockNumber": "0x0",
+   "currentBlockTimestamp": 1,
+   "currentBlockHash": "0x3081ae0ac866e63cff501b475113ae2497deff8008ed9271fc5e11f1465172cb",
+   "hardFork": "Prague",
+   "transactionOrder": "fees",
+   "environment": {
+    "baseFee": "0x3b9aca00",
+    "chainId": 31337,
+    "gasLimit": "0x1c9c380",
+    "gasPrice": "0x77359400"
+   },
+   "forkConfig": {
+    "forkUrl": null,
+    "forkBlockNumber": null,
+    "forkRetryBackoff": null
+   }
+  },
+  "vyper": "0.4.3",
+  "web3": "8.0.0",
+  "python": "3.12.3",
+  "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39"
+ },
+ "deploy_gas": {
+  "CLTToken": 460805,
+  "ChargeLedger_B": 1215951,
+  "ChargeLedger_H": 1215975,
+  "ChargeLedger_G": 1215963,
+  "ChargeLedger_F": 1215987,
+  "ChargeLedger_B2": 1215975,
+  "ChargeLedger_F2": 1215975
+ },
+ "runtime_bytes": {
+  "B": 4848,
+  "H": 4848,
+  "G": 4848,
+  "F": 4848,
+  "B2": 4848,
+  "F2": 4848
+ },
+ "P1_bill_correctness": {
+  "variant": "F",
+  "sessions": 1100,
+  "matches": 1100,
+  "mismatches": 0,
+  "seconds": 116.0
+ },
+ "P1b_settlement_B2_F2": {
+  "B2": {
+   "sessions": 1100,
+   "settled_at_reference_bill": 1100,
+   "mismatches": 0,
+   "seconds": 275.4
+  },
+  "F2": {
+   "sessions": 1100,
+   "settled_at_reference_bill": 1100,
+   "mismatches": 0,
+   "seconds": 281.6
+  }
+ },
+ "P2_gas": {
+  "B": {
+   "register_median": 124121,
+   "register_all": [
+    124162,
+    124069,
+    124121,
+    124121,
+    124121,
+    124069,
+    124147,
+    124121,
+    124121,
+    124121
+   ],
+   "approve_first": 45767,
+   "pay_new_recipient_median": 75338,
+   "pay_new_recipient_n": 2,
+   "pay_existing_recipient_median": 58244,
+   "pay_existing_recipient_n": 8,
+   "pay_zero_amount": 37423,
+   "session_existing_recipient": 182365
+  },
+  "H": {
+   "register_median": 190688,
+   "register_all": [
+    190729,
+    190636,
+    190688,
+    190688,
+    190688,
+    190612,
+    190690,
+    190676,
+    190688,
+    190688
+   ],
+   "approve_first": 45767,
+   "pay_new_recipient_median": 82310,
+   "pay_new_recipient_n": 2,
+   "pay_existing_recipient_median": 65216,
+   "pay_existing_recipient_n": 8,
+   "pay_zero_amount": 44407,
+   "session_existing_recipient": 255904
+  },
+  "G": {
+   "register_median": 124121,
+   "register_all": [
+    124162,
+    124057,
+    124121,
+    124121,
+    124121,
+    124069,
+    124147,
+    124109,
+    124121,
+    124121
+   ],
+   "approve_first": 45767,
+   "pay_new_recipient_median": 97619,
+   "pay_new_recipient_n": 2,
+   "pay_existing_recipient_median": 80525,
+   "pay_existing_recipient_n": 8,
+   "pay_zero_amount": 59704,
+   "session_existing_recipient": 204646
+  },
+  "F": {
+   "register_median": 190688,
+   "register_all": [
+    190729,
+    190636,
+    190688,
+    190676,
+    190688,
+    190636,
+    190702,
+    190676,
+    190688,
+    190688
+   ],
+   "approve_first": 45767,
+   "pay_new_recipient_median": 104591,
+   "pay_new_recipient_n": 2,
+   "pay_existing_recipient_median": 87497,
+   "pay_existing_recipient_n": 8,
+   "pay_zero_amount": 66688,
+   "session_existing_recipient": 278185
+  },
+  "B2": {
+   "register_median": 168471,
+   "register_all": [
+    168524,
+    168431,
+    168471,
+    168495,
+    168471,
+    168419,
+    168509,
+    168495,
+    168471,
+    168471
+   ],
+   "approve_first": 28667,
+   "pay_new_recipient_median": 102032,
+   "pay_new_recipient_n": 2,
+   "pay_existing_recipient_median": 84938,
+   "pay_existing_recipient_n": 8,
+   "pay_zero_amount": 64117,
+   "session_existing_recipient": 253409
+  },
+  "F2": {
+   "register_median": 146308,
+   "register_all": [
+    146343,
+    146262,
+    146302,
+    146290,
+    146314,
+    146262,
+    146340,
+    146302,
+    146314,
+    146314
+   ],
+   "approve_first": 28667,
+   "pay_new_recipient_median": 100178,
+   "pay_new_recipient_n": 2,
+   "pay_existing_recipient_median": 83084,
+   "pay_existing_recipient_n": 8,
+   "pay_zero_amount": 62275,
+   "session_existing_recipient": 229392
+  }
+ },
+ "P2_ratios": {
+  "basis": "register_median + pay_existing_recipient_median per session",
+  "vs_B": {
+   "B": 1.0,
+   "H": 1.403,
+   "G": 1.122,
+   "F": 1.525,
+   "B2": 1.39,
+   "F2": 1.258
+  },
+  "vs_B2": {
+   "B": 0.72,
+   "H": 1.01,
+   "G": 0.808,
+   "F": 1.098,
+   "B2": 1.0,
+   "F2": 0.905
+  },
+  "F2_minus_B2": -24017,
+  "F_minus_F2": 48793
+ },
+ "P3_attacks": {
+  "B": {
+   "A1_duplicate_settlement": "ACCEPTED (double debit 227)",
+   "A1_first_payment_ok": true,
+   "A2_tampered_energy": "ACCEPTED (bill 137 instead of 227)",
+   "A2b_tampered_start": "ACCEPTED (record differs from the registered one)",
+   "A10_tampered_post_id": "ACCEPTED (record differs from the registered one)",
+   "A11_tampered_hist_gross": "ACCEPTED (record differs from the registered one)",
+   "A12_tampered_hist_paid": "ACCEPTED (record differs from the registered one)",
+   "A13_tampered_schema_tag": "ACCEPTED (record differs from the registered one)",
+   "A3_wrong_payer": "reverted: ('not payer', '0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000096e6f742070617965720000000000000000000000000000000000000000000000')",
+   "A4_unknown_session": "('unknown session', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000f756e6b6e6f776e2073657373696f6e0000000000000000000000000000000000')",
+   "A5_duplicate_registration": "('session exists', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000e73657373696f6e20657869737473000000000000000000000000000000000000')",
+   "A6_unauthorised_register": "('not operator', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000c6e6f74206f70657261746f720000000000000000000000000000000000000000')",
+   "A7_wrong_quote": "('quote mismatch', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000e71756f7465206d69736d61746368000000000000000000000000000000000000')",
+   "A8_energy_zero": "('bad energy', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000a62616420656e6572677900000000000000000000000000000000000000000000')",
+   "A8_energy_over_max": "('bad energy', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000a62616420656e6572677900000000000000000000000000000000000000000000')",
+   "A8_start_1440": "('bad start', '0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000096261642073746172740000000000000000000000000000000000000000000000')",
+   "A9_no_allowance": "('insufficient allowance', '0x08c379a000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000016696e73756666696369656e7420616c6c6f77616e636500000000000000000000')"
+  },
+  "H": {
+   "A1_duplicate_settlement": "ACCEPTED (double debit 227)",
+   "A1_first_payment_ok": true,
+   "A2_tampered_energy": "reverted: ('hash mismatch', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d68617368206d69736d6174636800000000000000000000000000000000000000')",
+   "A2b_tampered_start": "reverted: ('hash mismatch', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d68617368206d69736d6174636800000000000000000000000000000000000000')",
+   "A10_tampered_post_id": "reverted: ('hash mismatch', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d68617368206d69736d6174636800000000000000000000000000000000000000')",
+   "A11_tampered_hist_gross": "reverted: ('hash mismatch', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d68617368206d69736d6174636800000000000000000000000000000000000000')",
+   "A12_tampered_hist_paid": "reverted: ('hash mismatch', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d68617368206d69736d6174636800000000000000000000000000000000000000')",
+   "A13_tampered_schema_tag": "reverted: ('hash mismatch', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d68617368206d69736d6174636800000000000000000000000000000000000000')",
+   "A3_wrong_payer": "reverted: ('not payer', '0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000096e6f742070617965720000000000000000000000000000000000000000000000')",
+   "A4_unknown_session": "('unknown session', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000f756e6b6e6f776e2073657373696f6e0000000000000000000000000000000000')",
+   "A5_duplicate_registration": "('session exists', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000e73657373696f6e20657869737473000000000000000000000000000000000000')",
+   "A6_unauthorised_register": "('not operator', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000c6e6f74206f70657261746f720000000000000000000000000000000000000000')",
+   "A7_wrong_quote": "('quote mismatch', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000e71756f7465206d69736d61746368000000000000000000000000000000000000')",
+   "A8_energy_zero": "('bad energy', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000a62616420656e6572677900000000000000000000000000000000000000000000')",
+   "A8_energy_over_max": "('bad energy', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000a62616420656e6572677900000000000000000000000000000000000000000000')",
+   "A8_start_1440": "('bad start', '0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000096261642073746172740000000000000000000000000000000000000000000000')",
+   "A9_no_allowance": "('insufficient allowance', '0x08c379a000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000016696e73756666696369656e7420616c6c6f77616e636500000000000000000000')"
+  },
+  "G": {
+   "A1_duplicate_settlement": "reverted: ('already settled', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000f616c726561647920736574746c65640000000000000000000000000000000000')",
+   "A1_first_payment_ok": true,
+   "A2_tampered_energy": "ACCEPTED (bill 137 instead of 227)",
+   "A2b_tampered_start": "ACCEPTED (record differs from the registered one)",
+   "A10_tampered_post_id": "ACCEPTED (record differs from the registered one)",
+   "A11_tampered_hist_gross": "ACCEPTED (record differs from the registered one)",
+   "A12_tampered_hist_paid": "ACCEPTED (record differs from the registered one)",
+   "A13_tampered_schema_tag": "ACCEPTED (record differs from the registered one)",
+   "A3_wrong_payer": "reverted: ('not payer', '0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000096e6f742070617965720000000000000000000000000000000000000000000000')",
+   "A4_unknown_session": "('unknown session', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000f756e6b6e6f776e2073657373696f6e0000000000000000000000000000000000')",
+   "A5_duplicate_registration": "('session exists', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000e73657373696f6e20657869737473000000000000000000000000000000000000')",
+   "A6_unauthorised_register": "('not operator', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000c6e6f74206f70657261746f720000000000000000000000000000000000000000')",
+   "A7_wrong_quote": "('quote mismatch', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000e71756f7465206d69736d61746368000000000000000000000000000000000000')",
+   "A8_energy_zero": "('bad energy', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000a62616420656e6572677900000000000000000000000000000000000000000000')",
+   "A8_energy_over_max": "('bad energy', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000a62616420656e6572677900000000000000000000000000000000000000000000')",
+   "A8_start_1440": "('bad start', '0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000096261642073746172740000000000000000000000000000000000000000000000')",
+   "A9_no_allowance": "('insufficient allowance', '0x08c379a000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000016696e73756666696369656e7420616c6c6f77616e636500000000000000000000')"
+  },
+  "F": {
+   "A1_duplicate_settlement": "reverted: ('already settled', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000f616c726561647920736574746c65640000000000000000000000000000000000')",
+   "A1_first_payment_ok": true,
+   "A2_tampered_energy": "reverted: ('hash mismatch', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d68617368206d69736d6174636800000000000000000000000000000000000000')",
+   "A2b_tampered_start": "reverted: ('hash mismatch', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d68617368206d69736d6174636800000000000000000000000000000000000000')",
+   "A10_tampered_post_id": "reverted: ('hash mismatch', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d68617368206d69736d6174636800000000000000000000000000000000000000')",
+   "A11_tampered_hist_gross": "reverted: ('hash mismatch', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d68617368206d69736d6174636800000000000000000000000000000000000000')",
+   "A12_tampered_hist_paid": "reverted: ('hash mismatch', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d68617368206d69736d6174636800000000000000000000000000000000000000')",
+   "A13_tampered_schema_tag": "reverted: ('hash mismatch', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d68617368206d69736d6174636800000000000000000000000000000000000000')",
+   "A3_wrong_payer": "reverted: ('not payer', '0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000096e6f742070617965720000000000000000000000000000000000000000000000')",
+   "A4_unknown_session": "('unknown session', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000f756e6b6e6f776e2073657373696f6e0000000000000000000000000000000000')",
+   "A5_duplicate_registration": "('session exists', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000e73657373696f6e20657869737473000000000000000000000000000000000000')",
+   "A6_unauthorised_register": "('not operator', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000c6e6f74206f70657261746f720000000000000000000000000000000000000000')",
+   "A7_wrong_quote": "('quote mismatch', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000e71756f7465206d69736d61746368000000000000000000000000000000000000')",
+   "A8_energy_zero": "('bad energy', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000a62616420656e6572677900000000000000000000000000000000000000000000')",
+   "A8_energy_over_max": "('bad energy', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000a62616420656e6572677900000000000000000000000000000000000000000000')",
+   "A8_start_1440": "('bad start', '0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000096261642073746172740000000000000000000000000000000000000000000000')",
+   "A9_no_allowance": "('insufficient allowance', '0x08c379a000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000016696e73756666696369656e7420616c6c6f77616e636500000000000000000000')"
+  },
+  "B2": {
+   "A1_duplicate_settlement": "reverted: ('already settled', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000f616c726561647920736574746c65640000000000000000000000000000000000')",
+   "A1_first_payment_ok": true,
+   "A2_tampered_energy": "reverted: ('energy mismatch', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000f656e65726779206d69736d617463680000000000000000000000000000000000')",
+   "A2b_tampered_start": "reverted: ('start mismatch', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000e7374617274206d69736d61746368000000000000000000000000000000000000')",
+   "A10_tampered_post_id": "ACCEPTED (record differs from the registered one)",
+   "A11_tampered_hist_gross": "ACCEPTED (record differs from the registered one)",
+   "A12_tampered_hist_paid": "ACCEPTED (record differs from the registered one)",
+   "A13_tampered_schema_tag": "ACCEPTED (record differs from the registered one)",
+   "A3_wrong_payer": "reverted: ('not payer', '0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000096e6f742070617965720000000000000000000000000000000000000000000000')",
+   "A4_unknown_session": "('unknown session', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000f756e6b6e6f776e2073657373696f6e0000000000000000000000000000000000')",
+   "A5_duplicate_registration": "('session exists', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000e73657373696f6e20657869737473000000000000000000000000000000000000')",
+   "A6_unauthorised_register": "('not operator', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000c6e6f74206f70657261746f720000000000000000000000000000000000000000')",
+   "A7_wrong_quote": "('quote mismatch', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000e71756f7465206d69736d61746368000000000000000000000000000000000000')",
+   "A8_energy_zero": "('bad energy', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000a62616420656e6572677900000000000000000000000000000000000000000000')",
+   "A8_energy_over_max": "('bad energy', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000a62616420656e6572677900000000000000000000000000000000000000000000')",
+   "A8_start_1440": "('bad start', '0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000096261642073746172740000000000000000000000000000000000000000000000')",
+   "A9_no_allowance": "('insufficient allowance', '0x08c379a000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000016696e73756666696369656e7420616c6c6f77616e636500000000000000000000')"
+  },
+  "F2": {
+   "A1_duplicate_settlement": "reverted: ('already settled', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000f616c726561647920736574746c65640000000000000000000000000000000000')",
+   "A1_first_payment_ok": true,
+   "A2_tampered_energy": "reverted: ('hash mismatch', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d68617368206d69736d6174636800000000000000000000000000000000000000')",
+   "A2b_tampered_start": "reverted: ('hash mismatch', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d68617368206d69736d6174636800000000000000000000000000000000000000')",
+   "A10_tampered_post_id": "reverted: ('hash mismatch', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d68617368206d69736d6174636800000000000000000000000000000000000000')",
+   "A11_tampered_hist_gross": "reverted: ('hash mismatch', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d68617368206d69736d6174636800000000000000000000000000000000000000')",
+   "A12_tampered_hist_paid": "reverted: ('hash mismatch', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d68617368206d69736d6174636800000000000000000000000000000000000000')",
+   "A13_tampered_schema_tag": "reverted: ('hash mismatch', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d68617368206d69736d6174636800000000000000000000000000000000000000')",
+   "A3_wrong_payer": "reverted: ('not payer', '0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000096e6f742070617965720000000000000000000000000000000000000000000000')",
+   "A4_unknown_session": "('unknown session', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000f756e6b6e6f776e2073657373696f6e0000000000000000000000000000000000')",
+   "A5_duplicate_registration": "('session exists', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000e73657373696f6e20657869737473000000000000000000000000000000000000')",
+   "A6_unauthorised_register": "('not operator', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000c6e6f74206f70657261746f720000000000000000000000000000000000000000')",
+   "A7_wrong_quote": "('quote mismatch', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000e71756f7465206d69736d61746368000000000000000000000000000000000000')",
+   "A8_energy_zero": "('bad energy', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000a62616420656e6572677900000000000000000000000000000000000000000000')",
+   "A8_energy_over_max": "('bad energy', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000a62616420656e6572677900000000000000000000000000000000000000000000')",
+   "A8_start_1440": "('bad start', '0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000096261642073746172740000000000000000000000000000000000000000000000')",
+   "A9_no_allowance": "('insufficient allowance', '0x08c379a000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000016696e73756666696369656e7420616c6c6f77616e636500000000000000000000')"
+  }
+ },
+ "P3_matrix": {
+  "variants": [
+   "B",
+   "H",
+   "G",
+   "F",
+   "B2",
+   "F2"
+  ],
+  "cases_per_variant": 16,
+  "cells": 96,
+  "as_predicted": 96,
+  "blocked_per_variant": {
+   "B": 9,
+   "H": 15,
+   "G": 10,
+   "F": 16,
+   "B2": 12,
+   "F2": 16
+  },
+  "detail": {
+   "B": {
+    "A1_duplicate_settlement": {
+     "predicted_blocked": false,
+     "observed_blocked": false
+    },
+    "A2_tampered_energy": {
+     "predicted_blocked": false,
+     "observed_blocked": false
+    },
+    "A2b_tampered_start": {
+     "predicted_blocked": false,
+     "observed_blocked": false
+    },
+    "A10_tampered_post_id": {
+     "predicted_blocked": false,
+     "observed_blocked": false
+    },
+    "A11_tampered_hist_gross": {
+     "predicted_blocked": false,
+     "observed_blocked": false
+    },
+    "A12_tampered_hist_paid": {
+     "predicted_blocked": false,
+     "observed_blocked": false
+    },
+    "A13_tampered_schema_tag": {
+     "predicted_blocked": false,
+     "observed_blocked": false
+    },
+    "A3_wrong_payer": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A4_unknown_session": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A5_duplicate_registration": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A6_unauthorised_register": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A7_wrong_quote": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A8_energy_zero": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A8_energy_over_max": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A8_start_1440": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A9_no_allowance": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    }
+   },
+   "H": {
+    "A1_duplicate_settlement": {
+     "predicted_blocked": false,
+     "observed_blocked": false
+    },
+    "A2_tampered_energy": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A2b_tampered_start": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A10_tampered_post_id": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A11_tampered_hist_gross": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A12_tampered_hist_paid": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A13_tampered_schema_tag": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A3_wrong_payer": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A4_unknown_session": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A5_duplicate_registration": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A6_unauthorised_register": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A7_wrong_quote": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A8_energy_zero": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A8_energy_over_max": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A8_start_1440": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A9_no_allowance": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    }
+   },
+   "G": {
+    "A1_duplicate_settlement": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A2_tampered_energy": {
+     "predicted_blocked": false,
+     "observed_blocked": false
+    },
+    "A2b_tampered_start": {
+     "predicted_blocked": false,
+     "observed_blocked": false
+    },
+    "A10_tampered_post_id": {
+     "predicted_blocked": false,
+     "observed_blocked": false
+    },
+    "A11_tampered_hist_gross": {
+     "predicted_blocked": false,
+     "observed_blocked": false
+    },
+    "A12_tampered_hist_paid": {
+     "predicted_blocked": false,
+     "observed_blocked": false
+    },
+    "A13_tampered_schema_tag": {
+     "predicted_blocked": false,
+     "observed_blocked": false
+    },
+    "A3_wrong_payer": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A4_unknown_session": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A5_duplicate_registration": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A6_unauthorised_register": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A7_wrong_quote": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A8_energy_zero": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A8_energy_over_max": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A8_start_1440": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A9_no_allowance": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    }
+   },
+   "F": {
+    "A1_duplicate_settlement": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A2_tampered_energy": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A2b_tampered_start": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A10_tampered_post_id": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A11_tampered_hist_gross": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A12_tampered_hist_paid": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A13_tampered_schema_tag": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A3_wrong_payer": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A4_unknown_session": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A5_duplicate_registration": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A6_unauthorised_register": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A7_wrong_quote": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A8_energy_zero": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A8_energy_over_max": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A8_start_1440": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A9_no_allowance": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    }
+   },
+   "B2": {
+    "A1_duplicate_settlement": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A2_tampered_energy": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A2b_tampered_start": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A10_tampered_post_id": {
+     "predicted_blocked": false,
+     "observed_blocked": false
+    },
+    "A11_tampered_hist_gross": {
+     "predicted_blocked": false,
+     "observed_blocked": false
+    },
+    "A12_tampered_hist_paid": {
+     "predicted_blocked": false,
+     "observed_blocked": false
+    },
+    "A13_tampered_schema_tag": {
+     "predicted_blocked": false,
+     "observed_blocked": false
+    },
+    "A3_wrong_payer": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A4_unknown_session": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A5_duplicate_registration": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A6_unauthorised_register": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A7_wrong_quote": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A8_energy_zero": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A8_energy_over_max": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A8_start_1440": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A9_no_allowance": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    }
+   },
+   "F2": {
+    "A1_duplicate_settlement": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A2_tampered_energy": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A2b_tampered_start": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A10_tampered_post_id": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A11_tampered_hist_gross": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A12_tampered_hist_paid": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A13_tampered_schema_tag": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A3_wrong_payer": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A4_unknown_session": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A5_duplicate_registration": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A6_unauthorised_register": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A7_wrong_quote": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A8_energy_zero": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A8_energy_over_max": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A8_start_1440": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A9_no_allowance": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    }
+   }
+  }
+ },
+ "P4_property_bill": {
+  "examples": 200,
+  "boundary_minutes": [
+   0,
+   479,
+   480,
+   659,
+   660,
+   779,
+   780,
+   1139,
+   1140,
+   1259,
+   1260,
+   1319,
+   1320,
+   1439
+  ],
+  "result": "all equal"
+ },
+ "P5_hash_parity": "pay_session succeeded for 10 sessions in variants H, F and F2 (and 1,100 in F2, P1b), so contract SHA-256(abi_encode) equals Python hashlib.sha256(eth_abi.encode)"
+}

@@ -1,0 +1,28 @@
+\begin{table}
+\caption{T2-01: abuse matrix, 6 variants x 16 cases (one deterministic run per cell)}
+\label{tab:Tab_T2-01_matrix}
+\begin{tabular}{lllllll}
+\toprule
+case & B & H & G & F & B2 & F2 \\
+\midrule
+A1_duplicate_settlement & ACCEPTED & ACCEPTED & blocked & blocked & blocked & blocked \\
+A2_tampered_energy & ACCEPTED & blocked & ACCEPTED & blocked & blocked & blocked \\
+A2b_tampered_start & ACCEPTED & blocked & ACCEPTED & blocked & blocked & blocked \\
+A10_tampered_post_id & ACCEPTED & blocked & ACCEPTED & blocked & ACCEPTED & blocked \\
+A11_tampered_hist_gross & ACCEPTED & blocked & ACCEPTED & blocked & ACCEPTED & blocked \\
+A12_tampered_hist_paid & ACCEPTED & blocked & ACCEPTED & blocked & ACCEPTED & blocked \\
+A13_tampered_schema_tag & ACCEPTED & blocked & ACCEPTED & blocked & ACCEPTED & blocked \\
+A3_wrong_payer & blocked & blocked & blocked & blocked & blocked & blocked \\
+A4_unknown_session & blocked & blocked & blocked & blocked & blocked & blocked \\
+A5_duplicate_registration & blocked & blocked & blocked & blocked & blocked & blocked \\
+A6_unauthorised_register & blocked & blocked & blocked & blocked & blocked & blocked \\
+A7_wrong_quote & blocked & blocked & blocked & blocked & blocked & blocked \\
+A8_energy_zero & blocked & blocked & blocked & blocked & blocked & blocked \\
+A8_energy_over_max & blocked & blocked & blocked & blocked & blocked & blocked \\
+A8_start_1440 & blocked & blocked & blocked & blocked & blocked & blocked \\
+A9_no_allowance & blocked & blocked & blocked & blocked & blocked & blocked \\
+blocked / 16 & 9 & 15 & 10 & 16 & 12 & 16 \\
+as predicted & 16 & 16 & 16 & 16 & 16 & 16 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,50 @@
+{
+ "scenario": "T1-03",
+ "run_date": "2026-12-03",
+ "git_commit": "uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json)",
+ "command": "run_h3_h4.py --scenario T1-03 --port 8571 --anvil /home/toked/.foundry/bin/anvil --support ../data_prep --out ../results --commit uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json)",
+ "python": "3.12.3",
+ "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "vyper": "0.4.3",
+ "web3": "8.0.0",
+ "source_sha256": {
+  "ChargeLedger.vy": "4710a14a897753df6608e7b83460d5a512fabbcd379569e8f7338cbd21989271",
+  "CLTToken.vy": "0a4c401b5bddf1dbcf220cea4656296f2412fcb3a4d00f2fccb1d2eaa22e61e7",
+  "run_h3_h4.py": "f11be09f418845c3246f9013d4a25b6bb05b37503cc34769995ce6bb697b507f"
+ },
+ "anvil": "anvil/v1.5.1",
+ "seconds": {
+  "B/duplicate": 9.0,
+  "B2/duplicate": 6.0,
+  "F/duplicate": 7.9,
+  "F2/duplicate": 11.0,
+  "B/energy": 15.8,
+  "B2/energy": 12.2,
+  "F/energy": 23.3,
+  "F2/energy": 19.9,
+  "B/start": 40.4,
+  "B2/start": 16.2,
+  "F/start": 16.4,
+  "F2/start": 14.6,
+  "B/post_id": 27.2,
+  "B2/post_id": 39.0,
+  "F/post_id": 9.8,
+  "F2/post_id": 19.5,
+  "B/hist_gross": 40.9,
+  "B2/hist_gross": 39.6,
+  "F/hist_gross": 22.4,
+  "F2/hist_gross": 25.4,
+  "B/hist_paid": 50.3,
+  "B2/hist_paid": 42.2,
+  "F/hist_paid": 30.1,
+  "F2/hist_paid": 15.0,
+  "B/schema_tag": 35.3,
+  "B2/schema_tag": 45.3,
+  "F/schema_tag": 21.4,
+  "F2/schema_tag": 44.5
+ },
+ "wall_seconds": 733.1,
+ "rows": {
+  "T1-03_attempts.csv": 5600
+ }
+}

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""ChargeLedger Week 4 pilot on a local Anvil node (Vyper 0.4.3 contracts, web3.py).
+"""ChargeLedger pilot on a local Anvil node (Vyper 0.4.3 contracts, web3.py).
 
-Pilot only: 1 deployment per variant, small n. Results are written to results/pilot_results.json.
-Usage: python3 -I pilot_anvil.py --anvil /path/to/anvil --support /path/to/chargeledger_support
+Pilot only: 1 deployment per variant, small n. Six variants (Week 4 feedback items 1 and 2 add B2 and F2).
+Usage: python3 -I pilot_anvil.py --anvil /path/to/anvil --support ../data_prep --out results_<name>
 """
 import argparse, hashlib, json, os, platform, statistics, subprocess, sys, time, datetime
 import pandas as pd
@@ -17,7 +17,23 @@ from vyper import compile_code
 HERE = os.path.dirname(os.path.abspath(__file__))
 RATES = [3784, 9014, 12064]      # off-peak, normal, sharp (1e-4 CNY/kWh)
 SERVICE_FEE = 20
-VARIANTS = {"B": (False, False), "H": (True, False), "G": (False, True), "F": (True, True)}
+# (HASH_CHECK, ONE_TIME, STORE_PLAIN); keep in step with ape_project/tests/conftest.py
+VARIANTS = {"B": (False, False, False), "H": (True, False, True), "G": (False, True, False),
+            "F": (True, True, True), "B2": (False, True, True), "F2": (True, True, False)}
+ORDER = list(VARIANTS)
+TAMPER_CASES = ["A2_tampered_energy", "A2b_tampered_start", "A10_tampered_post_id",
+                "A11_tampered_hist_gross", "A12_tampered_hist_paid", "A13_tampered_schema_tag"]
+
+
+def predicted_blocked(case, hc, ot, sp):
+    """Registered prediction for the abuse matrix: True if the variant should reject the case."""
+    if case == "A1_duplicate_settlement":
+        return ot
+    if case in ("A2_tampered_energy", "A2b_tampered_start"):
+        return hc or sp
+    if case in TAMPER_CASES:
+        return hc
+    return True        # access control, input bounds, quote and allowance checks exist in every variant
 PAYLOAD_T = ["bytes32", "bytes32", "uint256", "uint256", "uint256", "uint256", "uint256", "uint256"]
 
 
@@ -43,9 +59,10 @@ def main():
     ap.add_argument("--out", default=os.path.join(HERE, "results"))
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
-    res = {"date": datetime.date.today().isoformat()}
+    res = {"date": datetime.date.today().isoformat(),
+           "variants": {k: dict(zip(("hash_check", "one_time", "store_plain"), v)) for k, v in VARIANTS.items()}}
 
-    proc = subprocess.Popen([a.anvil, "--port", "8546", "--accounts", "40", "--silent"],
+    proc = subprocess.Popen([a.anvil, "--port", "8546", "--accounts", "60", "--silent"],
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
         w3 = Web3(Web3.HTTPProvider("http://127.0.0.1:8546", request_kwargs={"timeout": 60}))
@@ -63,6 +80,7 @@ def main():
         payers = acc[2:12]
         stations = acc[12:22]
         thief = acc[30]
+        fresh_stations = {k: (acc[40 + 2 * j], acc[41 + 2 * j]) for j, k in enumerate(ORDER)}  # P2 only
 
         def compile_(path):
             src = open(os.path.join(HERE, "contracts", path)).read()
@@ -84,7 +102,7 @@ def main():
             try:
                 fn.call({"from": frm}); return None
             except ContractLogicError as e:
-                return str(e).replace("execution reverted: ", "")
+                return (getattr(e, "message", None) or str(e)).replace("execution reverted: ", "")
             except Exception as e:
                 return "ERR " + str(e)[:80]
 
@@ -107,8 +125,8 @@ def main():
         token, g_tok = deploy("CLTToken.vy")
         res["deploy_gas"] = {"CLTToken": g_tok}
         led = {}
-        for k, (hc, ot) in VARIANTS.items():
-            led[k], g = deploy("ChargeLedger.vy", token.address, RATES, SERVICE_FEE, hc, ot)
+        for k, flags in VARIANTS.items():
+            led[k], g = deploy("ChargeLedger.vy", token.address, RATES, SERVICE_FEE, *flags)
             send(led[k].functions.set_operator(operator, True), owner)
             res["deploy_gas"]["ChargeLedger_" + k] = g
         res["runtime_bytes"] = {k: (len(w3.eth.get_code(led[k].address))) for k in led}
@@ -129,14 +147,38 @@ def main():
                 mism += 1
             else:
                 n_ok += 1
-        res["P1_bill_correctness"] = {"sessions": len(man), "matches": n_ok, "mismatches": mism,
+        res["P1_bill_correctness"] = {"variant": "F", "sessions": len(man), "matches": n_ok, "mismatches": mism,
                                       "seconds": round(time.time() - t0, 1)}
+
+        # ---------------- P1b: register and settle all 1,100 sessions on B2 and F2; the settled amount
+        # must equal the reference bill (pay_session reverts unless the on-chain amount equals it)
+        big = 2 ** 255
+        for p_ in payers:
+            send(token.functions.mint(p_, 10_000_000), owner)
+            for k in ("B2", "F2"):
+                send(token.functions.approve(led[k].address, big), p_)
+        p1b = {}
+        for k in ("B2", "F2"):
+            L = led[k]; t0 = time.time(); ok = bad = 0
+            for i, m in man.iterrows():
+                payload, rec, ref, minute = row_fields(m)
+                payer = payers[i % 10]
+                station = stations[int(m.charging_post_id) % 10]
+                exp = int(bills.loc[bills.sample_id == m.sample_id, "amount_fen"].iloc[0])
+                send(L.functions.register_session(ref, rec, int(m.energy_wh), minute, payer, station, 0), operator)
+                if try_call(L.functions.pay_session(payload, exp), payer) is None and \
+                        send(L.functions.pay_session(payload, exp), payer).status == 1:
+                    ok += 1
+                else:
+                    bad += 1
+            p1b[k] = {"sessions": len(man), "settled_at_reference_bill": ok, "mismatches": bad,
+                      "seconds": round(time.time() - t0, 1)}
+        res["P1b_settlement_B2_F2"] = p1b
 
         # ---------------- P2: gas per function and variant (10 sessions each, fresh refs)
         sub = man[man.set == "strat"].head(10).reset_index(drop=True)
         gas = {}
-        big = 2 ** 255
-        for k in ["B", "H", "G", "F"]:
+        for k in ORDER:
             L = led[k]
             reg, pay_new, pay_old, appr = [], [], [], []
             seen_rec = set()
@@ -146,9 +188,9 @@ def main():
             appr.append(r.gasUsed)
             for i, m in sub.iterrows():
                 # use a distinct source_row offset per variant so refs do not collide with P1
-                m2 = m.copy(); m2["source_row"] = int(m.source_row) + 1_000_000 * (1 + "BHGF".index(k))
+                m2 = m.copy(); m2["source_row"] = int(m.source_row) + 1_000_000 * (1 + ORDER.index(k))
                 payload, rec, ref, minute = row_fields(m2)
-                station = stations[i % 2]
+                station = fresh_stations[k][i % 2]     # token balance starts at zero for every variant
                 r1 = send(L.functions.register_session(ref, rec, int(m.energy_wh), minute, payer, station, 0), operator)
                 reg.append(r1.gasUsed)
                 amt = py_amount(int(m.energy_wh), minute)
@@ -158,7 +200,7 @@ def main():
                 (pay_new if new_recipient else pay_old).append(r2.gasUsed)
                 seen_rec.add(station)
             # zero-amount settlement
-            m = sub.iloc[0].copy(); m["source_row"] = int(m.source_row) + 7_000_000 + 1_000_000 * "BHGF".index(k)
+            m = sub.iloc[0].copy(); m["source_row"] = int(m.source_row) + 7_000_000 + 1_000_000 * ORDER.index(k)
             payload, rec, ref, minute = row_fields(m)
             send(L.functions.register_session(ref, rec, int(m.energy_wh), minute, payer, stations[0], 10 ** 6), operator)
             r3 = send(L.functions.pay_session(payload, 0), payer)
@@ -169,14 +211,20 @@ def main():
                       "pay_existing_recipient_median": int(statistics.median(pay_old)),
                       "pay_existing_recipient_n": len(pay_old),
                       "pay_zero_amount": r3.gasUsed}
+            gas[k]["session_existing_recipient"] = gas[k]["register_median"] + gas[k]["pay_existing_recipient_median"]
         res["P2_gas"] = gas
+        per = {k: gas[k]["session_existing_recipient"] for k in ORDER}
+        res["P2_ratios"] = {"basis": "register_median + pay_existing_recipient_median per session",
+                            "vs_B": {k: round(per[k] / per["B"], 3) for k in ORDER},
+                            "vs_B2": {k: round(per[k] / per["B2"], 3) for k in ORDER},
+                            "F2_minus_B2": per["F2"] - per["B2"], "F_minus_F2": per["F"] - per["F2"]}
 
         # ---------------- P3: attack / abuse suite on all four variants
-        att = {}
+        att = {}; matrix = {}
         base_m = man[man.set == "strat"].iloc[20].copy()
-        for k in ["B", "H", "G", "F"]:
+        for k in ORDER:
             L = led[k]; out = {}
-            off = 20_000_000 + 1_000_000 * "BHGF".index(k)
+            off = 20_000_000 + 1_000_000 * ORDER.index(k)
             def mk(j):
                 m2 = base_m.copy(); m2["source_row"] = off + j
                 return m2
@@ -194,13 +242,23 @@ def main():
             if second is None:
                 send(L.functions.pay_session(payload, amt), payer)
             bal1 = token.functions.balanceOf(payer).call()
-            out["A1_duplicate_settlement"] = {"first_ok": first.status == 1, "second_attempt": "ACCEPTED (double debit %d)" % (bal0 - bal1) if second is None else "reverted: " + second}
+            out["A1_duplicate_settlement"] = "ACCEPTED (double debit %d)" % (bal0 - bal1) if second is None else "reverted: " + second
+            out["A1_first_payment_ok"] = first.status == 1
             # A2 tampered energy (payer lowers energy by 1000 Wh and adjusts expected amount)
             payload, rec, ref, minute = row_fields(mk(2))
             send(L.functions.register_session(ref, rec, e, minute, payer, stations[3], 0), operator)
             tp = list(payload); tp[4] = e - 1000
             r_ = try_call(L.functions.pay_session(tuple(tp), py_amount(e - 1000, minute)), payer)
             out["A2_tampered_energy"] = "ACCEPTED (bill %d instead of %d)" % (py_amount(e - 1000, minute), amt) if r_ is None else "reverted: " + r_
+            # A2b, A10-A13: other payload fields changed; the bill is unchanged because the rate is snapshotted
+            for case, idx, val in (("A2b_tampered_start", 5, (minute + 180) % 1440),
+                                   ("A10_tampered_post_id", 3, payload[3] + 1),
+                                   ("A11_tampered_hist_gross", 6, payload[6] + 100),
+                                   ("A12_tampered_hist_paid", 7, payload[7] + 100),
+                                   ("A13_tampered_schema_tag", 0, b"ChargeLedger.v2".ljust(32, b"\0"))):
+                tp = list(payload); tp[idx] = val
+                r_ = try_call(L.functions.pay_session(tuple(tp), amt), payer)
+                out[case] = "ACCEPTED (record differs from the registered one)" if r_ is None else "reverted: " + r_
             # A3 wrong payer with allowance
             send(token.functions.approve(L.address, big), thief)
             r_ = try_call(L.functions.pay_session(payload, amt), thief)
@@ -226,7 +284,17 @@ def main():
             send(L.functions.register_session(ref9, rec9, e, minute9, poor, stations[3], 0), operator)
             out["A9_no_allowance"] = try_call(L.functions.pay_session(payload9, py_amount(e, minute9)), poor) or "ACCEPTED"
             att[k] = out
+            hc, ot, sp = VARIANTS[k]
+            matrix[k] = {c: {"predicted_blocked": predicted_blocked(c, hc, ot, sp),
+                             "observed_blocked": not str(v).startswith("ACCEPTED")}
+                         for c, v in out.items() if c != "A1_first_payment_ok"}
         res["P3_attacks"] = att
+        cells = [c for k in ORDER for c in matrix[k].values()]
+        res["P3_matrix"] = {"variants": ORDER, "cases_per_variant": len(matrix["B"]), "cells": len(cells),
+                            "as_predicted": sum(c["predicted_blocked"] == c["observed_blocked"] for c in cells),
+                            "blocked_per_variant": {k: sum(c["observed_blocked"] for c in matrix[k].values())
+                                                    for k in ORDER},
+                            "detail": matrix}
 
         # ---------------- P4: property test, bill formula vs Python reference (200 random inputs, variant B quote)
         B = led["B"]
@@ -248,7 +316,7 @@ def main():
         res["P4_property_bill"] = {"examples": cnt["n"], "boundary_minutes": sorted(refs), "result": "all equal"}
 
         # ---------------- P5: SHA-256 / keccak parity (python vs contract) - implied by P2/P3 pay success in H/F
-        res["P5_hash_parity"] = "pay_session succeeded for 10 sessions in variants H and F, so contract SHA-256(abi_encode) equals Python hashlib.sha256(eth_abi.encode)"
+        res["P5_hash_parity"] = "pay_session succeeded for 10 sessions in variants H, F and F2 (and 1,100 in F2, P1b), so contract SHA-256(abi_encode) equals Python hashlib.sha256(eth_abi.encode)"
 
     finally:
         proc.terminate()

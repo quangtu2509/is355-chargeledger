@@ -1,0 +1,64 @@
+\begin{table}
+\caption{T5-01: gas per function, variant, recipient state and number of stored sessions}
+\label{tab:Tab_T5-01_gas}
+\begin{tabular}{lllrrrrrrrr}
+\toprule
+contract & function & state & stored_sessions & n & mean & sd & min & max & estimated_gas & diff_vs_estimate_pct \\
+\midrule
+B & register_session & new & 0 & 20 & 1.241e+05 & 67.62 & 124018 & 124173 & 1.234e+05 & 0.5732 \\
+B & pay_session & new & 0 & 10 & 7.546e+04 & 0 & 75459 & 75459 & 7.487e+04 & 0.7894 \\
+B & pay_session & overwrite & 0 & 10 & 5.834e+04 & 11.03 & 58323 & 58359 & 5.777e+04 & 0.9981 \\
+B & register_session & new & 100 & 20 & 1.24e+05 & 8.05 & 124018 & 124042 & 1.234e+05 & 0.5139 \\
+B & pay_session & new & 100 & 10 & 7.544e+04 & 11.66 & 75411 & 75447 & 7.487e+04 & 0.7653 \\
+B & pay_session & overwrite & 100 & 10 & 5.836e+04 & 5.797 & 58347 & 58359 & 5.777e+04 & 1.017 \\
+B & register_session & new & 1000 & 20 & 1.241e+05 & 12.88 & 124042 & 124094 & 1.234e+05 & 0.5392 \\
+B & pay_session & new & 1000 & 10 & 7.546e+04 & 11.38 & 75423 & 75459 & 7.487e+04 & 0.7846 \\
+B & pay_session & overwrite & 1000 & 10 & 5.836e+04 & 3.795 & 58347 & 58359 & 5.777e+04 & 1.021 \\
+H & register_session & new & 0 & 20 & 1.907e+05 & 67.62 & 190585 & 190740 & -- & -- \\
+H & pay_session & new & 0 & 10 & 8.242e+04 & 0 & 82425 & 82425 & -- & -- \\
+H & pay_session & overwrite & 0 & 10 & 6.531e+04 & 11.03 & 65289 & 65325 & -- & -- \\
+H & register_session & new & 100 & 20 & 1.906e+05 & 8.942 & 190573 & 190609 & -- & -- \\
+H & pay_session & new & 100 & 10 & 8.241e+04 & 11.66 & 82377 & 82413 & -- & -- \\
+H & pay_session & overwrite & 100 & 10 & 6.532e+04 & 5.797 & 65313 & 65325 & -- & -- \\
+H & register_session & new & 1000 & 20 & 1.906e+05 & 12.75 & 190609 & 190661 & -- & -- \\
+H & pay_session & new & 1000 & 10 & 8.242e+04 & 11.38 & 82389 & 82425 & -- & -- \\
+H & pay_session & overwrite & 1000 & 10 & 6.532e+04 & 3.795 & 65313 & 65325 & -- & -- \\
+G & register_session & new & 0 & 20 & 1.241e+05 & 67.96 & 124018 & 124173 & -- & -- \\
+G & pay_session & new & 0 & 10 & 9.774e+04 & 0 & 97740 & 97740 & -- & -- \\
+G & pay_session & overwrite & 0 & 10 & 8.063e+04 & 11.03 & 80604 & 80640 & -- & -- \\
+G & register_session & new & 100 & 20 & 1.24e+05 & 8.05 & 124018 & 124042 & -- & -- \\
+G & pay_session & new & 100 & 10 & 9.772e+04 & 11.66 & 97692 & 97728 & -- & -- \\
+G & pay_session & overwrite & 100 & 10 & 8.064e+04 & 5.797 & 80628 & 80640 & -- & -- \\
+G & register_session & new & 1000 & 20 & 1.241e+05 & 12.88 & 124042 & 124094 & -- & -- \\
+G & pay_session & new & 1000 & 10 & 9.774e+04 & 11.38 & 97704 & 97740 & -- & -- \\
+G & pay_session & overwrite & 1000 & 10 & 8.064e+04 & 3.795 & 80628 & 80640 & -- & -- \\
+F & register_session & new & 0 & 20 & 1.907e+05 & 67.96 & 190585 & 190740 & 1.897e+05 & 0.5139 \\
+F & pay_session & new & 0 & 10 & 1.047e+05 & 0 & 104706 & 104706 & 1.036e+05 & 1.099 \\
+F & pay_session & overwrite & 0 & 10 & 8.759e+04 & 11.03 & 87570 & 87606 & 8.647e+04 & 1.299 \\
+F & register_session & new & 100 & 20 & 1.906e+05 & 8.05 & 190585 & 190609 & 1.897e+05 & 0.4751 \\
+F & pay_session & new & 100 & 10 & 1.047e+05 & 11.66 & 104658 & 104694 & 1.036e+05 & 1.081 \\
+F & pay_session & overwrite & 100 & 10 & 8.76e+04 & 5.797 & 87594 & 87606 & 8.647e+04 & 1.312 \\
+F & register_session & new & 1000 & 20 & 1.906e+05 & 12.75 & 190609 & 190661 & 1.897e+05 & 0.4918 \\
+F & pay_session & new & 1000 & 10 & 1.047e+05 & 11.38 & 104670 & 104706 & 1.036e+05 & 1.095 \\
+F & pay_session & overwrite & 1000 & 10 & 8.76e+04 & 3.795 & 87594 & 87606 & 8.647e+04 & 1.315 \\
+B2 & register_session & new & 0 & 20 & 1.685e+05 & 67.51 & 168392 & 168547 & -- & -- \\
+B2 & pay_session & new & 0 & 10 & 1.022e+05 & 0 & 102153 & 102153 & -- & -- \\
+B2 & pay_session & overwrite & 0 & 10 & 8.504e+04 & 11.03 & 85017 & 85053 & -- & -- \\
+B2 & register_session & new & 100 & 20 & 1.684e+05 & 8.05 & 168392 & 168416 & -- & -- \\
+B2 & pay_session & new & 100 & 10 & 1.021e+05 & 11.66 & 102105 & 102141 & -- & -- \\
+B2 & pay_session & overwrite & 100 & 10 & 8.505e+04 & 5.797 & 85041 & 85053 & -- & -- \\
+B2 & register_session & new & 1000 & 20 & 1.684e+05 & 12.75 & 168416 & 168468 & -- & -- \\
+B2 & pay_session & new & 1000 & 10 & 1.021e+05 & 11.38 & 102117 & 102153 & -- & -- \\
+B2 & pay_session & overwrite & 1000 & 10 & 8.505e+04 & 3.795 & 85041 & 85053 & -- & -- \\
+F2 & register_session & new & 0 & 20 & 1.463e+05 & 67.96 & 146211 & 146366 & -- & -- \\
+F2 & pay_session & new & 0 & 10 & 1.003e+05 & 0 & 100293 & 100293 & -- & -- \\
+F2 & pay_session & overwrite & 0 & 10 & 8.318e+04 & 11.03 & 83157 & 83193 & -- & -- \\
+F2 & register_session & new & 100 & 20 & 1.462e+05 & 7.179 & 146211 & 146235 & -- & -- \\
+F2 & pay_session & new & 100 & 10 & 1.003e+05 & 11.66 & 100245 & 100281 & -- & -- \\
+F2 & pay_session & overwrite & 100 & 10 & 8.319e+04 & 5.797 & 83181 & 83193 & -- & -- \\
+F2 & register_session & new & 1000 & 20 & 1.463e+05 & 14.01 & 146226 & 146287 & -- & -- \\
+F2 & pay_session & new & 1000 & 10 & 1.003e+05 & 11.38 & 100257 & 100293 & -- & -- \\
+F2 & pay_session & overwrite & 1000 & 10 & 8.319e+04 & 3.795 & 83181 & 83193 & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

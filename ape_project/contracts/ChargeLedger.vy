@@ -1,9 +1,18 @@
 # pragma version ^0.4.0
 # ChargeLedger: experimental EV-charging billing and tamper-evident settlement.
-# Two immutable switches give four deployable variants from one source:
-#   HASH_CHECK = record commitment verified at payment time      (improvement I2a)
-#   ONE_TIME   = a session can be settled only once              (improvement I2b)
-# Baseline fixture = both False. Full ChargeLedger = both True.
+# Three immutable switches give the deployable variants from one source:
+#   HASH_CHECK  = record commitment stored at registration, verified at payment (improvement I2a)
+#   ONE_TIME    = a session can be settled only once                              (improvement I2b)
+#   STORE_PLAIN = energy_wh and start_minute stored in plain and matched at payment
+# Variants (HASH_CHECK, ONE_TIME, STORE_PLAIN):
+#   B  = (F, F, F) weak baseline (Week 4)
+#   H  = (T, F, T) hash without one-time flag      G = (F, T, F) one-time flag only
+#   F  = (T, T, T) ChargeLedger as in Week 4 (hash plus plain energy/start)
+#   B2 = (F, T, T) strong baseline: plain energy/start and settled flag, no hash
+#   F2 = (T, T, F) hash-only ChargeLedger: energy/start are bound by record_hash, not stored
+# quote_payload(p) runs every check of pay_session except the caller and returns the bill, so a payer can
+# verify a record before paying in every variant. quote(ref, energy) is kept for Week 4 compatibility;
+# without STORE_PLAIN it is a calculator only.
 
 interface IToken:
     def transferFrom(frm: address, to: address, amount: uint256) -> bool: nonpayable
@@ -62,6 +71,7 @@ MAX_RATE: constant(uint256) = 100_000      # 10 CNY/kWh in 1e-4 CNY units
 TOKEN: public(immutable(address))
 HASH_CHECK: public(immutable(bool))
 ONE_TIME: public(immutable(bool))
+STORE_PLAIN: public(immutable(bool))
 
 owner: public(address)
 operators: public(HashMap[address, bool])
@@ -71,7 +81,8 @@ sessions: public(HashMap[bytes32, Session])
 
 
 @deploy
-def __init__(token: address, rates: uint256[3], service_fee: uint256, hash_check: bool, one_time: bool):
+def __init__(token: address, rates: uint256[3], service_fee: uint256, hash_check: bool, one_time: bool,
+             store_plain: bool):
     assert token != empty(address), "zero token"
     for i: uint256 in range(3):
         assert rates[i] > 0 and rates[i] <= MAX_RATE, "bad rate"
@@ -81,6 +92,7 @@ def __init__(token: address, rates: uint256[3], service_fee: uint256, hash_check
     TOKEN = token
     HASH_CHECK = hash_check
     ONE_TIME = one_time
+    STORE_PLAIN = store_plain
 
 
 @external
@@ -146,16 +158,42 @@ def register_session(ref: bytes32, record_hash: bytes32, energy_wh: uint256, sta
     if HASH_CHECK:
         assert record_hash != empty(bytes32), "empty hash"
         self.sessions[ref].record_hash = record_hash
+    if STORE_PLAIN:
         self.sessions[ref].energy_wh = energy_wh
         self.sessions[ref].start_minute = start_minute
     log SessionRegistered(ref=ref, payer=payer, recipient=recipient, energy_wh=energy_wh, rate=rate, record_hash=record_hash)
+
+
+@internal
+@view
+def _verify(p: Payload, ref: bytes32):
+    # record checks shared by pay_session and quote_payload
+    if ONE_TIME:
+        assert not self.sessions[ref].settled, "already settled"
+    if HASH_CHECK:
+        digest: bytes32 = sha256(abi_encode(p.schema_tag, p.source_file_hash, p.source_row, p.post_id,
+                                            p.energy_wh, p.start_minute, p.hist_gross_fen, p.hist_paid_fen))
+        assert digest == self.sessions[ref].record_hash, "hash mismatch"
+    if STORE_PLAIN:
+        assert p.energy_wh == self.sessions[ref].energy_wh, "energy mismatch"
+        assert p.start_minute == self.sessions[ref].start_minute, "start mismatch"
+
+
+@external
+@view
+def quote_payload(p: Payload) -> uint256:
+    ref: bytes32 = keccak256(abi_encode(p.source_file_hash, p.source_row))
+    assert self.sessions[ref].payer != empty(address), "unknown session"
+    self._verify(p, ref)
+    return self._amount(p.energy_wh, self.sessions[ref].rate, self.sessions[ref].service_fee,
+                        self.sessions[ref].discount)
 
 
 @external
 @view
 def quote(ref: bytes32, energy_wh: uint256) -> uint256:
     assert self.sessions[ref].payer != empty(address), "unknown session"
-    if HASH_CHECK:
+    if STORE_PLAIN:
         assert energy_wh == self.sessions[ref].energy_wh, "energy mismatch"
     return self._amount(energy_wh, self.sessions[ref].rate, self.sessions[ref].service_fee,
                         self.sessions[ref].discount)
@@ -168,14 +206,7 @@ def pay_session(p: Payload, expected_amount: uint256):
     payer: address = self.sessions[ref].payer
     assert payer != empty(address), "unknown session"
     assert msg.sender == payer, "not payer"
-    if ONE_TIME:
-        assert not self.sessions[ref].settled, "already settled"
-    if HASH_CHECK:
-        digest: bytes32 = sha256(abi_encode(p.schema_tag, p.source_file_hash, p.source_row, p.post_id,
-                                            p.energy_wh, p.start_minute, p.hist_gross_fen, p.hist_paid_fen))
-        assert digest == self.sessions[ref].record_hash, "hash mismatch"
-        assert p.energy_wh == self.sessions[ref].energy_wh, "energy mismatch"
-        assert p.start_minute == self.sessions[ref].start_minute, "start mismatch"
+    self._verify(p, ref)
     amount: uint256 = self._amount(p.energy_wh, self.sessions[ref].rate, self.sessions[ref].service_fee,
                                    self.sessions[ref].discount)
     assert amount == expected_amount, "quote mismatch"

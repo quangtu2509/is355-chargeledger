@@ -9,6 +9,10 @@ FILE_HASH = bytes.fromhex("6f3643db401327ec4f4a074109987706e421896869acac26a8ee1
 TAG = b"ChargeLedger.v1".ljust(32, b"\0")
 PT = ["bytes32", "bytes32", "uint256", "uint256", "uint256", "uint256", "uint256", "uint256"]
 
+# (HASH_CHECK, ONE_TIME, STORE_PLAIN); keep in step with pilot/pilot_anvil.py
+VARIANTS = {"B": (False, False, False), "H": (True, False, True), "G": (False, True, False),
+            "F": (True, True, True), "B2": (False, True, True), "F2": (True, True, False)}
+
 
 def tier(minute):
     for lim, k in ((480, 0), (660, 1), (780, 0), (1140, 1), (1260, 2), (1320, 1)):
@@ -38,8 +42,22 @@ def acc(accounts):
 def env(project, acc):
     owner, op, payer, station, thief = acc[0], acc[1], acc[2], acc[3], acc[4]
     token = owner.deploy(project.CLTToken)
-    led = owner.deploy(project.ChargeLedger, token, RATES, FEE, True, True)
+    led = owner.deploy(project.ChargeLedger, token, RATES, FEE, *VARIANTS["F"])
     led.set_operator(op, True, sender=owner)
     token.mint(payer, 10_000_000, sender=owner)
     token.approve(led, 2**255, sender=payer)
     return dict(owner=owner, op=op, payer=payer, station=station, thief=thief, token=token, led=led)
+
+
+@pytest.fixture()
+def deploy_variant(project, acc):
+    """Deploy one ChargeLedger variant with a funded, approved payer."""
+    def _deploy(name):
+        owner, op, payer, station = acc[0], acc[1], acc[2], acc[3]
+        token = owner.deploy(project.CLTToken)
+        led = owner.deploy(project.ChargeLedger, token, RATES, FEE, *VARIANTS[name])
+        led.set_operator(op, True, sender=owner)
+        token.mint(payer, 10_000_000, sender=owner)
+        token.approve(led, 2**255, sender=payer)
+        return dict(owner=owner, op=op, payer=payer, station=station, token=token, led=led)
+    return _deploy

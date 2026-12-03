@@ -1,0 +1,97 @@
+scenario_id,variant,case,predicted_blocked,observed_blocked,outcome,git_commit,run_date
+T2-01,B,A1_duplicate_settlement,0,0,ACCEPTED,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,B,A2_tampered_energy,0,0,ACCEPTED,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,B,A2b_tampered_start,0,0,ACCEPTED,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,B,A10_tampered_post_id,0,0,ACCEPTED,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,B,A11_tampered_hist_gross,0,0,ACCEPTED,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,B,A12_tampered_hist_paid,0,0,ACCEPTED,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,B,A13_tampered_schema_tag,0,0,ACCEPTED,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,B,A3_wrong_payer,1,1,reverted: not payer,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,B,A4_unknown_session,1,1,reverted: unknown session,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,B,A5_duplicate_registration,1,1,reverted: session exists,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,B,A6_unauthorised_register,1,1,reverted: not operator,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,B,A7_wrong_quote,1,1,reverted: quote mismatch,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,B,A8_energy_zero,1,1,reverted: bad energy,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,B,A8_energy_over_max,1,1,reverted: bad energy,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,B,A8_start_1440,1,1,reverted: bad start,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,B,A9_no_allowance,1,1,reverted: insufficient allowance,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,H,A1_duplicate_settlement,0,0,ACCEPTED,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,H,A2_tampered_energy,1,1,reverted: hash mismatch,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,H,A2b_tampered_start,1,1,reverted: hash mismatch,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,H,A10_tampered_post_id,1,1,reverted: hash mismatch,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,H,A11_tampered_hist_gross,1,1,reverted: hash mismatch,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,H,A12_tampered_hist_paid,1,1,reverted: hash mismatch,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,H,A13_tampered_schema_tag,1,1,reverted: hash mismatch,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,H,A3_wrong_payer,1,1,reverted: not payer,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,H,A4_unknown_session,1,1,reverted: unknown session,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,H,A5_duplicate_registration,1,1,reverted: session exists,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,H,A6_unauthorised_register,1,1,reverted: not operator,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,H,A7_wrong_quote,1,1,reverted: quote mismatch,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,H,A8_energy_zero,1,1,reverted: bad energy,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,H,A8_energy_over_max,1,1,reverted: bad energy,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,H,A8_start_1440,1,1,reverted: bad start,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,H,A9_no_allowance,1,1,reverted: insufficient allowance,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,G,A1_duplicate_settlement,1,1,reverted: already settled,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,G,A2_tampered_energy,0,0,ACCEPTED,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,G,A2b_tampered_start,0,0,ACCEPTED,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,G,A10_tampered_post_id,0,0,ACCEPTED,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,G,A11_tampered_hist_gross,0,0,ACCEPTED,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,G,A12_tampered_hist_paid,0,0,ACCEPTED,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,G,A13_tampered_schema_tag,0,0,ACCEPTED,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,G,A3_wrong_payer,1,1,reverted: not payer,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,G,A4_unknown_session,1,1,reverted: unknown session,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,G,A5_duplicate_registration,1,1,reverted: session exists,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,G,A6_unauthorised_register,1,1,reverted: not operator,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,G,A7_wrong_quote,1,1,reverted: quote mismatch,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,G,A8_energy_zero,1,1,reverted: bad energy,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,G,A8_energy_over_max,1,1,reverted: bad energy,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,G,A8_start_1440,1,1,reverted: bad start,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,G,A9_no_allowance,1,1,reverted: insufficient allowance,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,F,A1_duplicate_settlement,1,1,reverted: already settled,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,F,A2_tampered_energy,1,1,reverted: hash mismatch,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,F,A2b_tampered_start,1,1,reverted: hash mismatch,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,F,A10_tampered_post_id,1,1,reverted: hash mismatch,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,F,A11_tampered_hist_gross,1,1,reverted: hash mismatch,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,F,A12_tampered_hist_paid,1,1,reverted: hash mismatch,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,F,A13_tampered_schema_tag,1,1,reverted: hash mismatch,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,F,A3_wrong_payer,1,1,reverted: not payer,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,F,A4_unknown_session,1,1,reverted: unknown session,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,F,A5_duplicate_registration,1,1,reverted: session exists,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,F,A6_unauthorised_register,1,1,reverted: not operator,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,F,A7_wrong_quote,1,1,reverted: quote mismatch,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,F,A8_energy_zero,1,1,reverted: bad energy,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,F,A8_energy_over_max,1,1,reverted: bad energy,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,F,A8_start_1440,1,1,reverted: bad start,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,F,A9_no_allowance,1,1,reverted: insufficient allowance,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,B2,A1_duplicate_settlement,1,1,reverted: already settled,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,B2,A2_tampered_energy,1,1,reverted: energy mismatch,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,B2,A2b_tampered_start,1,1,reverted: start mismatch,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,B2,A10_tampered_post_id,0,0,ACCEPTED,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,B2,A11_tampered_hist_gross,0,0,ACCEPTED,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,B2,A12_tampered_hist_paid,0,0,ACCEPTED,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,B2,A13_tampered_schema_tag,0,0,ACCEPTED,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,B2,A3_wrong_payer,1,1,reverted: not payer,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,B2,A4_unknown_session,1,1,reverted: unknown session,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,B2,A5_duplicate_registration,1,1,reverted: session exists,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,B2,A6_unauthorised_register,1,1,reverted: not operator,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,B2,A7_wrong_quote,1,1,reverted: quote mismatch,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,B2,A8_energy_zero,1,1,reverted: bad energy,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,B2,A8_energy_over_max,1,1,reverted: bad energy,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,B2,A8_start_1440,1,1,reverted: bad start,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,B2,A9_no_allowance,1,1,reverted: insufficient allowance,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,F2,A1_duplicate_settlement,1,1,reverted: already settled,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,F2,A2_tampered_energy,1,1,reverted: hash mismatch,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,F2,A2b_tampered_start,1,1,reverted: hash mismatch,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,F2,A10_tampered_post_id,1,1,reverted: hash mismatch,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,F2,A11_tampered_hist_gross,1,1,reverted: hash mismatch,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,F2,A12_tampered_hist_paid,1,1,reverted: hash mismatch,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,F2,A13_tampered_schema_tag,1,1,reverted: hash mismatch,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,F2,A3_wrong_payer,1,1,reverted: not payer,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,F2,A4_unknown_session,1,1,reverted: unknown session,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,F2,A5_duplicate_registration,1,1,reverted: session exists,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,F2,A6_unauthorised_register,1,1,reverted: not operator,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,F2,A7_wrong_quote,1,1,reverted: quote mismatch,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,F2,A8_energy_zero,1,1,reverted: bad energy,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,F2,A8_energy_over_max,1,1,reverted: bad energy,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,F2,A8_start_1440,1,1,reverted: bad start,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03
+T2-01,F2,A9_no_allowance,1,1,reverted: insufficient allowance,uncommitted (base e540f8d; source sha256 in logs/<scenario>_meta.json),2026-12-03

@@ -1,0 +1,23 @@
+	Command being timed: "/home/toked/venvs/pilot/bin/python3 -I pilot_anvil.py --anvil /home/toked/.foundry/bin/anvil --support ../data_prep --out results_laptop_v3"
+	User time (seconds): 107.07
+	System time (seconds): 6.39
+	Percent of CPU this job got: 12%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 14:55.37
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 137964
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 51
+	Minor (reclaiming a frame) page faults: 39364
+	Voluntary context switches: 54936
+	Involuntary context switches: 1041
+	Swaps: 0
+	File system inputs: 8888
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

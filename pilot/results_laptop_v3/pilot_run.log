@@ -1,0 +1,810 @@
+{
+ "date": "2026-12-03",
+ "variants": {
+  "B": {
+   "hash_check": false,
+   "one_time": false,
+   "store_plain": false
+  },
+  "H": {
+   "hash_check": true,
+   "one_time": false,
+   "store_plain": true
+  },
+  "G": {
+   "hash_check": false,
+   "one_time": true,
+   "store_plain": false
+  },
+  "F": {
+   "hash_check": true,
+   "one_time": true,
+   "store_plain": true
+  },
+  "B2": {
+   "hash_check": false,
+   "one_time": true,
+   "store_plain": true
+  },
+  "F2": {
+   "hash_check": true,
+   "one_time": true,
+   "store_plain": false
+  }
+ },
+ "env": {
+  "anvil": "anvil/v1.5.1",
+  "chain_id": 31337,
+  "node_info": {
+   "currentBlockNumber": "0x0",
+   "currentBlockTimestamp": 1,
+   "currentBlockHash": "0x788c31dcb38bdbabdebf5102a362d0fac549fc32ce565ad0737ae5a2bc97143f",
+   "hardFork": "Prague",
+   "transactionOrder": "fees",
+   "environment": {
+    "baseFee": "0x3b9aca00",
+    "chainId": 31337,
+    "gasLimit": "0x1c9c380",
+    "gasPrice": "0x77359400"
+   },
+   "forkConfig": {
+    "forkUrl": null,
+    "forkBlockNumber": null,
+    "forkRetryBackoff": null
+   }
+  },
+  "vyper": "0.4.3",
+  "web3": "8.0.0",
+  "python": "3.12.3",
+  "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39"
+ },
+ "deploy_gas": {
+  "CLTToken": 460805,
+  "ChargeLedger_B": 1293351,
+  "ChargeLedger_H": 1293375,
+  "ChargeLedger_G": 1293363,
+  "ChargeLedger_F": 1293387,
+  "ChargeLedger_B2": 1293375,
+  "ChargeLedger_F2": 1293375
+ },
+ "runtime_bytes": {
+  "B": 5207,
+  "H": 5207,
+  "G": 5207,
+  "F": 5207,
+  "B2": 5207,
+  "F2": 5207
+ },
+ "P1_bill_correctness": {
+  "variant": "F",
+  "sessions": 1100,
+  "matches": 1100,
+  "mismatches": 0,
+  "seconds": 162.3
+ },
+ "P1b_settlement_B2_F2": {
+  "B2": {
+   "sessions": 1100,
+   "settled_at_reference_bill": 1100,
+   "mismatches": 0,
+   "seconds": 282.8
+  },
+  "F2": {
+   "sessions": 1100,
+   "settled_at_reference_bill": 1100,
+   "mismatches": 0,
+   "seconds": 417.2
+  }
+ },
+ "P2_gas": {
+  "B": {
+   "register_median": 124121,
+   "register_all": [
+    124162,
+    124069,
+    124121,
+    124121,
+    124121,
+    124069,
+    124147,
+    124121,
+    124121,
+    124121
+   ],
+   "approve_first": 45767,
+   "pay_new_recipient_median": 75453,
+   "pay_new_recipient_n": 2,
+   "pay_existing_recipient_median": 58359,
+   "pay_existing_recipient_n": 8,
+   "pay_zero_amount": 37538,
+   "session_existing_recipient": 182480
+  },
+  "H": {
+   "register_median": 190688,
+   "register_all": [
+    190729,
+    190636,
+    190688,
+    190688,
+    190688,
+    190612,
+    190690,
+    190676,
+    190688,
+    190688
+   ],
+   "approve_first": 45767,
+   "pay_new_recipient_median": 82419,
+   "pay_new_recipient_n": 2,
+   "pay_existing_recipient_median": 65325,
+   "pay_existing_recipient_n": 8,
+   "pay_zero_amount": 44504,
+   "session_existing_recipient": 256013
+  },
+  "G": {
+   "register_median": 124121,
+   "register_all": [
+    124162,
+    124057,
+    124121,
+    124121,
+    124121,
+    124069,
+    124147,
+    124109,
+    124121,
+    124121
+   ],
+   "approve_first": 45767,
+   "pay_new_recipient_median": 97734,
+   "pay_new_recipient_n": 2,
+   "pay_existing_recipient_median": 80640,
+   "pay_existing_recipient_n": 8,
+   "pay_zero_amount": 59819,
+   "session_existing_recipient": 204761
+  },
+  "F": {
+   "register_median": 190688,
+   "register_all": [
+    190729,
+    190636,
+    190688,
+    190676,
+    190688,
+    190636,
+    190702,
+    190676,
+    190688,
+    190688
+   ],
+   "approve_first": 45767,
+   "pay_new_recipient_median": 104700,
+   "pay_new_recipient_n": 2,
+   "pay_existing_recipient_median": 87606,
+   "pay_existing_recipient_n": 8,
+   "pay_zero_amount": 66785,
+   "session_existing_recipient": 278294
+  },
+  "B2": {
+   "register_median": 168471,
+   "register_all": [
+    168524,
+    168431,
+    168471,
+    168495,
+    168471,
+    168419,
+    168509,
+    168495,
+    168471,
+    168471
+   ],
+   "approve_first": 28667,
+   "pay_new_recipient_median": 102147,
+   "pay_new_recipient_n": 2,
+   "pay_existing_recipient_median": 85053,
+   "pay_existing_recipient_n": 8,
+   "pay_zero_amount": 64232,
+   "session_existing_recipient": 253524
+  },
+  "F2": {
+   "register_median": 146308,
+   "register_all": [
+    146343,
+    146262,
+    146302,
+    146290,
+    146314,
+    146262,
+    146340,
+    146302,
+    146314,
+    146314
+   ],
+   "approve_first": 28667,
+   "pay_new_recipient_median": 100287,
+   "pay_new_recipient_n": 2,
+   "pay_existing_recipient_median": 83193,
+   "pay_existing_recipient_n": 8,
+   "pay_zero_amount": 62372,
+   "session_existing_recipient": 229501
+  }
+ },
+ "P2_ratios": {
+  "basis": "register_median + pay_existing_recipient_median per session",
+  "vs_B": {
+   "B": 1.0,
+   "H": 1.403,
+   "G": 1.122,
+   "F": 1.525,
+   "B2": 1.389,
+   "F2": 1.258
+  },
+  "vs_B2": {
+   "B": 0.72,
+   "H": 1.01,
+   "G": 0.808,
+   "F": 1.098,
+   "B2": 1.0,
+   "F2": 0.905
+  },
+  "F2_minus_B2": -24023,
+  "F_minus_F2": 48793
+ },
+ "P3_attacks": {
+  "B": {
+   "A1_duplicate_settlement": "ACCEPTED (double debit 227)",
+   "A1_first_payment_ok": true,
+   "A2_tampered_energy": "ACCEPTED (bill 137 instead of 227)",
+   "A2b_tampered_start": "ACCEPTED (record differs from the registered one)",
+   "A10_tampered_post_id": "ACCEPTED (record differs from the registered one)",
+   "A11_tampered_hist_gross": "ACCEPTED (record differs from the registered one)",
+   "A12_tampered_hist_paid": "ACCEPTED (record differs from the registered one)",
+   "A13_tampered_schema_tag": "ACCEPTED (record differs from the registered one)",
+   "A3_wrong_payer": "reverted: not payer",
+   "A4_unknown_session": "unknown session",
+   "A5_duplicate_registration": "session exists",
+   "A6_unauthorised_register": "not operator",
+   "A7_wrong_quote": "quote mismatch",
+   "A8_energy_zero": "bad energy",
+   "A8_energy_over_max": "bad energy",
+   "A8_start_1440": "bad start",
+   "A9_no_allowance": "insufficient allowance"
+  },
+  "H": {
+   "A1_duplicate_settlement": "ACCEPTED (double debit 227)",
+   "A1_first_payment_ok": true,
+   "A2_tampered_energy": "reverted: hash mismatch",
+   "A2b_tampered_start": "reverted: hash mismatch",
+   "A10_tampered_post_id": "reverted: hash mismatch",
+   "A11_tampered_hist_gross": "reverted: hash mismatch",
+   "A12_tampered_hist_paid": "reverted: hash mismatch",
+   "A13_tampered_schema_tag": "reverted: hash mismatch",
+   "A3_wrong_payer": "reverted: not payer",
+   "A4_unknown_session": "unknown session",
+   "A5_duplicate_registration": "session exists",
+   "A6_unauthorised_register": "not operator",
+   "A7_wrong_quote": "quote mismatch",
+   "A8_energy_zero": "bad energy",
+   "A8_energy_over_max": "bad energy",
+   "A8_start_1440": "bad start",
+   "A9_no_allowance": "insufficient allowance"
+  },
+  "G": {
+   "A1_duplicate_settlement": "reverted: already settled",
+   "A1_first_payment_ok": true,
+   "A2_tampered_energy": "ACCEPTED (bill 137 instead of 227)",
+   "A2b_tampered_start": "ACCEPTED (record differs from the registered one)",
+   "A10_tampered_post_id": "ACCEPTED (record differs from the registered one)",
+   "A11_tampered_hist_gross": "ACCEPTED (record differs from the registered one)",
+   "A12_tampered_hist_paid": "ACCEPTED (record differs from the registered one)",
+   "A13_tampered_schema_tag": "ACCEPTED (record differs from the registered one)",
+   "A3_wrong_payer": "reverted: not payer",
+   "A4_unknown_session": "unknown session",
+   "A5_duplicate_registration": "session exists",
+   "A6_unauthorised_register": "not operator",
+   "A7_wrong_quote": "quote mismatch",
+   "A8_energy_zero": "bad energy",
+   "A8_energy_over_max": "bad energy",
+   "A8_start_1440": "bad start",
+   "A9_no_allowance": "insufficient allowance"
+  },
+  "F": {
+   "A1_duplicate_settlement": "reverted: already settled",
+   "A1_first_payment_ok": true,
+   "A2_tampered_energy": "reverted: hash mismatch",
+   "A2b_tampered_start": "reverted: hash mismatch",
+   "A10_tampered_post_id": "reverted: hash mismatch",
+   "A11_tampered_hist_gross": "reverted: hash mismatch",
+   "A12_tampered_hist_paid": "reverted: hash mismatch",
+   "A13_tampered_schema_tag": "reverted: hash mismatch",
+   "A3_wrong_payer": "reverted: not payer",
+   "A4_unknown_session": "unknown session",
+   "A5_duplicate_registration": "session exists",
+   "A6_unauthorised_register": "not operator",
+   "A7_wrong_quote": "quote mismatch",
+   "A8_energy_zero": "bad energy",
+   "A8_energy_over_max": "bad energy",
+   "A8_start_1440": "bad start",
+   "A9_no_allowance": "insufficient allowance"
+  },
+  "B2": {
+   "A1_duplicate_settlement": "reverted: already settled",
+   "A1_first_payment_ok": true,
+   "A2_tampered_energy": "reverted: energy mismatch",
+   "A2b_tampered_start": "reverted: start mismatch",
+   "A10_tampered_post_id": "ACCEPTED (record differs from the registered one)",
+   "A11_tampered_hist_gross": "ACCEPTED (record differs from the registered one)",
+   "A12_tampered_hist_paid": "ACCEPTED (record differs from the registered one)",
+   "A13_tampered_schema_tag": "ACCEPTED (record differs from the registered one)",
+   "A3_wrong_payer": "reverted: not payer",
+   "A4_unknown_session": "unknown session",
+   "A5_duplicate_registration": "session exists",
+   "A6_unauthorised_register": "not operator",
+   "A7_wrong_quote": "quote mismatch",
+   "A8_energy_zero": "bad energy",
+   "A8_energy_over_max": "bad energy",
+   "A8_start_1440": "bad start",
+   "A9_no_allowance": "insufficient allowance"
+  },
+  "F2": {
+   "A1_duplicate_settlement": "reverted: already settled",
+   "A1_first_payment_ok": true,
+   "A2_tampered_energy": "reverted: hash mismatch",
+   "A2b_tampered_start": "reverted: hash mismatch",
+   "A10_tampered_post_id": "reverted: hash mismatch",
+   "A11_tampered_hist_gross": "reverted: hash mismatch",
+   "A12_tampered_hist_paid": "reverted: hash mismatch",
+   "A13_tampered_schema_tag": "reverted: hash mismatch",
+   "A3_wrong_payer": "reverted: not payer",
+   "A4_unknown_session": "unknown session",
+   "A5_duplicate_registration": "session exists",
+   "A6_unauthorised_register": "not operator",
+   "A7_wrong_quote": "quote mismatch",
+   "A8_energy_zero": "bad energy",
+   "A8_energy_over_max": "bad energy",
+   "A8_start_1440": "bad start",
+   "A9_no_allowance": "insufficient allowance"
+  }
+ },
+ "P3_matrix": {
+  "variants": [
+   "B",
+   "H",
+   "G",
+   "F",
+   "B2",
+   "F2"
+  ],
+  "cases_per_variant": 16,
+  "cells": 96,
+  "as_predicted": 96,
+  "blocked_per_variant": {
+   "B": 9,
+   "H": 15,
+   "G": 10,
+   "F": 16,
+   "B2": 12,
+   "F2": 16
+  },
+  "detail": {
+   "B": {
+    "A1_duplicate_settlement": {
+     "predicted_blocked": false,
+     "observed_blocked": false
+    },
+    "A2_tampered_energy": {
+     "predicted_blocked": false,
+     "observed_blocked": false
+    },
+    "A2b_tampered_start": {
+     "predicted_blocked": false,
+     "observed_blocked": false
+    },
+    "A10_tampered_post_id": {
+     "predicted_blocked": false,
+     "observed_blocked": false
+    },
+    "A11_tampered_hist_gross": {
+     "predicted_blocked": false,
+     "observed_blocked": false
+    },
+    "A12_tampered_hist_paid": {
+     "predicted_blocked": false,
+     "observed_blocked": false
+    },
+    "A13_tampered_schema_tag": {
+     "predicted_blocked": false,
+     "observed_blocked": false
+    },
+    "A3_wrong_payer": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A4_unknown_session": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A5_duplicate_registration": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A6_unauthorised_register": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A7_wrong_quote": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A8_energy_zero": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A8_energy_over_max": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A8_start_1440": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A9_no_allowance": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    }
+   },
+   "H": {
+    "A1_duplicate_settlement": {
+     "predicted_blocked": false,
+     "observed_blocked": false
+    },
+    "A2_tampered_energy": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A2b_tampered_start": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A10_tampered_post_id": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A11_tampered_hist_gross": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A12_tampered_hist_paid": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A13_tampered_schema_tag": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A3_wrong_payer": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A4_unknown_session": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A5_duplicate_registration": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A6_unauthorised_register": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A7_wrong_quote": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A8_energy_zero": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A8_energy_over_max": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A8_start_1440": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A9_no_allowance": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    }
+   },
+   "G": {
+    "A1_duplicate_settlement": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A2_tampered_energy": {
+     "predicted_blocked": false,
+     "observed_blocked": false
+    },
+    "A2b_tampered_start": {
+     "predicted_blocked": false,
+     "observed_blocked": false
+    },
+    "A10_tampered_post_id": {
+     "predicted_blocked": false,
+     "observed_blocked": false
+    },
+    "A11_tampered_hist_gross": {
+     "predicted_blocked": false,
+     "observed_blocked": false
+    },
+    "A12_tampered_hist_paid": {
+     "predicted_blocked": false,
+     "observed_blocked": false
+    },
+    "A13_tampered_schema_tag": {
+     "predicted_blocked": false,
+     "observed_blocked": false
+    },
+    "A3_wrong_payer": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A4_unknown_session": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A5_duplicate_registration": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A6_unauthorised_register": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A7_wrong_quote": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A8_energy_zero": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A8_energy_over_max": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A8_start_1440": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A9_no_allowance": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    }
+   },
+   "F": {
+    "A1_duplicate_settlement": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A2_tampered_energy": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A2b_tampered_start": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A10_tampered_post_id": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A11_tampered_hist_gross": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A12_tampered_hist_paid": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A13_tampered_schema_tag": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A3_wrong_payer": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A4_unknown_session": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A5_duplicate_registration": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A6_unauthorised_register": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A7_wrong_quote": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A8_energy_zero": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A8_energy_over_max": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A8_start_1440": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A9_no_allowance": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    }
+   },
+   "B2": {
+    "A1_duplicate_settlement": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A2_tampered_energy": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A2b_tampered_start": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A10_tampered_post_id": {
+     "predicted_blocked": false,
+     "observed_blocked": false
+    },
+    "A11_tampered_hist_gross": {
+     "predicted_blocked": false,
+     "observed_blocked": false
+    },
+    "A12_tampered_hist_paid": {
+     "predicted_blocked": false,
+     "observed_blocked": false
+    },
+    "A13_tampered_schema_tag": {
+     "predicted_blocked": false,
+     "observed_blocked": false
+    },
+    "A3_wrong_payer": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A4_unknown_session": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A5_duplicate_registration": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A6_unauthorised_register": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A7_wrong_quote": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A8_energy_zero": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A8_energy_over_max": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A8_start_1440": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A9_no_allowance": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    }
+   },
+   "F2": {
+    "A1_duplicate_settlement": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A2_tampered_energy": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A2b_tampered_start": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A10_tampered_post_id": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A11_tampered_hist_gross": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A12_tampered_hist_paid": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A13_tampered_schema_tag": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A3_wrong_payer": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A4_unknown_session": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A5_duplicate_registration": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A6_unauthorised_register": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A7_wrong_quote": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A8_energy_zero": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A8_energy_over_max": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A8_start_1440": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    },
+    "A9_no_allowance": {
+     "predicted_blocked": true,
+     "observed_blocked": true
+    }
+   }
+  }
+ },
+ "P4_property_bill": {
+  "examples": 200,
+  "boundary_minutes": [
+   0,
+   479,
+   480,
+   659,
+   660,
+   779,
+   780,
+   1139,
+   1140,
+   1259,
+   1260,
+   1319,
+   1320,
+   1439
+  ],
+  "result": "all equal"
+ },
+ "P5_hash_parity": "pay_session succeeded for 10 sessions in variants H, F and F2 (and 1,100 in F2, P1b), so contract SHA-256(abi_encode) equals Python hashlib.sha256(eth_abi.encode)"
+}
