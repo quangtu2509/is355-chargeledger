@@ -64,8 +64,15 @@ runs:
 	  $(PY) run_h3_h4.py --scenario T5-01 --port 8573 --anvil "$(ANVIL)" --support ../data_prep --out ../results --commit "$(COMMIT)" > ../results/logs/T5-01_run.log & \
 	  wait )
 
+# Supplementary (DEVIATIONS row 20): the gas runs again under the Amsterdam gas schedule that Sepolia runs, with
+# anvil 1.10.1 installed apart from the registered anvil 1.5.1. Files get the suffix _amsterdam; nothing registered
+# is overwritten. About 20 min in parallel.
+ANVIL_AMS ?= $(HOME)/foundry-v1.10.1/bin/anvil
+runs-amsterdam:
+	cd experiments && 	( $(PY) run_h3_h4.py --scenario T2-01 --hardfork amsterdam --port 8581 --anvil "$(ANVIL_AMS)" --support ../data_prep --out ../results --commit "$(COMMIT)" > ../results/logs/T2-01_amsterdam_run.log & 	  $(PY) run_h3_h4.py --scenario T5-01 --hardfork amsterdam --port 8582 --anvil "$(ANVIL_AMS)" --support ../data_prep --out ../results --commit "$(COMMIT)" > ../results/logs/T5-01_amsterdam_run.log & 	  $(PY) run_packing.py --hardfork amsterdam --port 8583 --anvil "$(ANVIL_AMS)" --support ../data_prep --out ../results --commit "$(COMMIT)" > ../results/logs/T2-01P_amsterdam_run.log & 	  $(PY) run_sepolia.py all --network anvil --hardfork amsterdam --port 8584 --anvil "$(ANVIL_AMS)" --support ../data_prep --out ../results --commit "$(COMMIT)" > ../results/logs/T5-02_anvil_amsterdam_run.log & 	  wait )
+
 # Exploratory packed layout (feedback item 3; about 16 min)
 runs-packing:
 	cd experiments && $(PY) run_packing.py --port 8574 --anvil "$(ANVIL)" --support ../data_prep --out ../results --commit "$(COMMIT)" > ../results/logs/T2-01P_run.log
 
-.PHONY: results runs runs-packing runs-t1-01 runs-data-checks runs-t4-07 runs-t7-01 runs-t6-01 runs-tests sepolia-anvil-ref sepolia-deploy sepolia-window sepolia-resume sepolia-readback
+.PHONY: results runs runs-amsterdam runs-packing runs-t1-01 runs-data-checks runs-t4-07 runs-t7-01 runs-t6-01 runs-tests sepolia-anvil-ref sepolia-deploy sepolia-window sepolia-resume sepolia-readback

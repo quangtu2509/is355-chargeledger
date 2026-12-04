@@ -57,8 +57,12 @@ def sha256_file(p):
 
 
 class Chain:
-    def __init__(self, anvil, port, accounts):
-        self.proc = subprocess.Popen([anvil, "--port", str(port), "--accounts", str(accounts), "--silent"],
+    def __init__(self, anvil, port, accounts, hardfork=""):
+        extra = ["--hardfork", hardfork] if hardfork else []      # empty: the node's default (the registered runs)
+        # deploy gas limit: 5M in the registered runs; a later gas schedule (Amsterdam: ledger deploy 8.8M gas) needs
+        # more. 16M stays under the 16,777,216 per-transaction cap; the limit does not change the gas used.
+        self.deploy_gas = 16_000_000 if hardfork else 5_000_000
+        self.proc = subprocess.Popen([anvil, "--port", str(port), "--accounts", str(accounts), "--silent"] + extra,
                                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         self.w3 = Web3(Web3.HTTPProvider(f"http://127.0.0.1:{port}", request_kwargs={"timeout": 60}))
         for _ in range(100):
@@ -90,7 +94,8 @@ class Chain:
 
     def deploy(self, name, *args):
         abi, bc = self.art[name]
-        r = self.send(self.w3.eth.contract(abi=abi, bytecode=bc).constructor(*args), self.owner, gas=5_000_000)
+        r = self.send(self.w3.eth.contract(abi=abi, bytecode=bc).constructor(*args), self.owner, gas=self.deploy_gas)
+        assert r.status == 1 and r.contractAddress, f"deployment of {name} failed (gas used {r.gasUsed})"
         return self.w3.eth.contract(address=r.contractAddress, abi=abi), r.gasUsed
 
     def try_call(self, fn, frm):
@@ -353,6 +358,8 @@ def main():
     ap.add_argument("--attempts", type=int, default=200)
     ap.add_argument("--calls", type=int, default=10)
     ap.add_argument("--smoke", action="store_true", help="tiny run to test the script; never use for results")
+    ap.add_argument("--hardfork", default="", help="supplementary runs only (e.g. amsterdam): passed to Anvil; "
+                    "raw and meta file names get the suffix _<hardfork>, so the registered files are never overwritten")
     a = ap.parse_args()
     for sub in ("raw", "logs"):
         os.makedirs(os.path.join(a.out, sub), exist_ok=True)
@@ -369,7 +376,8 @@ def main():
             "source_sha256": {f: sha256_file(os.path.join(CONTRACTS, f)) for f in ("ChargeLedger.vy", "CLTToken.vy")}
             | {"run_h3_h4.py": sha256_file(os.path.abspath(__file__))}}
     t0 = time.time()
-    ch = Chain(a.anvil, a.port, 40)
+    meta["hardfork"] = a.hardfork or "default"
+    ch = Chain(a.anvil, a.port, 40, a.hardfork)
     try:
         meta["anvil"] = ch.w3.client_version
         if a.scenario == "T1-03":
@@ -381,10 +389,14 @@ def main():
     finally:
         ch.close()
     meta["wall_seconds"] = round(time.time() - t0, 1)
+    sfx = f"_{a.hardfork}" if a.hardfork else ""
     for name, df in out.items():
+        if a.hardfork:
+            df["hardfork"] = a.hardfork
+        name = name.replace(".csv", f"{sfx}.csv")
         df.to_csv(os.path.join(a.out, "raw", name), index=False)
         meta.setdefault("rows", {})[name] = len(df)
-    json.dump(meta, open(os.path.join(a.out, "logs", f"{a.scenario}_meta.json"), "w"), indent=1)
+    json.dump(meta, open(os.path.join(a.out, "logs", f"{a.scenario}{sfx}_meta.json"), "w"), indent=1)
     print(json.dumps({k: meta[k] for k in ("scenario", "rows", "wall_seconds")}))
 
 

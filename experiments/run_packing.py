@@ -26,6 +26,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--commit", required=True)
     ap.add_argument("--smoke", action="store_true", help="tiny run to test the script; never use for results")
+    ap.add_argument("--hardfork", default="", help="supplementary runs only: passed to Anvil; file names get _<hardfork>")
     a = ap.parse_args()
     for sub in ("raw", "logs"):
         os.makedirs(os.path.join(a.out, sub), exist_ok=True)
@@ -41,7 +42,8 @@ def main():
             "source_sha256": {f: base.sha256_file(os.path.join(base.CONTRACTS, f)) for f in files}
             | {s: base.sha256_file(os.path.join(base.HERE, s)) for s in ("run_h3_h4.py", "run_packing.py")}}
     t0 = time.time()
-    ch = base.Chain(a.anvil, a.port, 40)
+    meta["hardfork"] = a.hardfork or "default"
+    ch = base.Chain(a.anvil, a.port, 40, a.hardfork)
     try:
         meta["anvil"] = ch.w3.client_version
         out = compile_code(open(os.path.join(base.CONTRACTS, PACKED)).read(), output_formats=["abi", "bytecode"])
@@ -50,15 +52,18 @@ def main():
     finally:
         ch.close()
     meta["wall_seconds"] = round(time.time() - t0, 1)
-    names = {"T2-01_gas.csv": "T2-01P_gas.csv", "T2-01_matrix.csv": "T2-01P_matrix.csv"}
+    sfx = f"_{a.hardfork}" if a.hardfork else ""
+    names = {"T2-01_gas.csv": f"T2-01P_gas{sfx}.csv", "T2-01_matrix.csv": f"T2-01P_matrix{sfx}.csv"}
     for name, df in res.items():
         df["scenario_id"] = "T2-01P"
         if "estimated_gas" in df:
             df["estimated_gas"] = ""      # Week 4 estimates are for the unpacked layout; see docs/PACKING.md
         df.insert(2, "layout", "packed")
+        if a.hardfork:
+            df["hardfork"] = a.hardfork
         df.to_csv(os.path.join(a.out, "raw", names[name]), index=False)
         meta.setdefault("rows", {})[names[name]] = len(df)
-    json.dump(meta, open(os.path.join(a.out, "logs", "T2-01P_meta.json"), "w"), indent=1)
+    json.dump(meta, open(os.path.join(a.out, "logs", f"T2-01P{sfx}_meta.json"), "w"), indent=1)
     print(json.dumps({k: meta[k] for k in ("scenario", "rows", "wall_seconds")}))
 
 

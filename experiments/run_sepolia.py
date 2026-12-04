@@ -86,7 +86,8 @@ class Net:
         if a.network == "anvil" and a.anvil_url:                     # attach to a running node (resume tests)
             url, self.rpc_name = a.anvil_url, "local anvil"
         elif a.network == "anvil":
-            self.proc = subprocess.Popen([a.anvil, "--port", str(a.port), "--silent"],
+            self.proc = subprocess.Popen([a.anvil, "--port", str(a.port), "--silent"]
+                                         + (["--hardfork", a.hardfork] if a.hardfork else []),
                                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             url, self.rpc_name = f"http://127.0.0.1:{a.port}", "local anvil"
         else:
@@ -200,8 +201,13 @@ class Net:
                     cost_eth=rec.gasUsed * rec.effectiveGasPrice / 1e18, contract_address=rec.contractAddress)
 
 
+def label(a):
+    """File label: 'sepolia', 'anvil', or 'anvil_<hardfork>' for a supplementary Anvil reference."""
+    return f"anvil_{a.hardfork}" if (a.network == "anvil" and a.hardfork) else a.network
+
+
 def deployment_path(a):
-    return os.path.join(a.out, "logs", f"T5-02_{a.network}_deployment.json")
+    return os.path.join(a.out, "logs", f"T5-02_{label(a)}_deployment.json")
 
 
 def contracts(net, dep):
@@ -387,6 +393,8 @@ def main():
     ap.add_argument("--keyfile", default="~/.ape/accounts/chargeledger.json")
     ap.add_argument("--rpc-name", default="alchemy")
     ap.add_argument("--anvil", default="anvil")
+    ap.add_argument("--hardfork", default="", help="Anvil only, supplementary: hardfork passed to Anvil; "
+                    "files are named T5-02_anvil_<hardfork>_* so the reference of the plan is kept")
     ap.add_argument("--page", type=int, default=0, help="blocks per eth_getLogs call in the read-back (default 100)")
     ap.add_argument("--anvil-url", default="", help="tests only: use a running Anvil instead of starting one")
     ap.add_argument("--only-missing", action="store_true", help="finish a window: skip what is settled on chain")
@@ -408,8 +416,10 @@ def main():
     if a.step == "window" and not a.window:
         sys.exit("--window A or B is required")
     net = Net(a)
-    lat_file = os.path.join(a.out, "raw", "T5-02_latency.csv" if a.network == "sepolia" else "T5-02_anvil_gas.csv")
-    meta_path = os.path.join(a.out, "logs", f"T5-02_{a.network}_meta.json")
+    if a.hardfork and a.network != "anvil":
+        sys.exit("--hardfork is for Anvil only")
+    lat_file = os.path.join(a.out, "raw", "T5-02_latency.csv" if a.network == "sepolia" else f"T5-02_{label(a)}_gas.csv")
+    meta_path = os.path.join(a.out, "logs", f"T5-02_{label(a)}_meta.json")
     keep = a.network == "sepolia" or a.anvil_url                  # runs accumulate; a fresh Anvil starts over
     if not keep and os.path.exists(lat_file):
         os.remove(lat_file)
@@ -419,7 +429,8 @@ def main():
         "step": a.step, "window": a.window, "only_missing": a.only_missing, "started_utc": run_id,
         "command": " ".join(sys.argv),
         "python": platform.python_version(), "os": platform.platform(), "account": net.me, "chain_id": net.chain_id,
-        "rpc": net.rpc_name,
+        "rpc": net.rpc_name, "hardfork": a.hardfork or "default",
+        "client": net.w3.client_version,
         "source_sha256": {f: rh.sha256_file(os.path.join(rh.CONTRACTS, f)) for f in ("ChargeLedger.vy", "CLTToken.vy")}
         | {f: rh.sha256_file(os.path.join(HERE, f)) for f in ("run_h3_h4.py", "run_sepolia.py")}})
     json.dump(meta, open(meta_path, "w"), indent=1)
@@ -476,7 +487,7 @@ def main():
         if a.step in ("readback", "all"):
             df = readback(net, a, dep, common)
             df.to_csv(os.path.join(a.out, "raw", "T6-02_readback.csv" if a.network == "sepolia"
-                                   else "T6-02_anvil_readback.csv"), index=False)
+                                   else f"T6-02_{label(a)}_readback.csv"), index=False)
     finally:
         meta["runs"][-1]["finished_utc"] = utc()
         meta["runs"][-1]["transactions_written"] = written[0]
