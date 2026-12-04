@@ -14,6 +14,7 @@ results:
 	$(PY) scripts/aggregate_correctness.py
 	$(PY) scripts/aggregate_sepolia.py
 	$(PY) scripts/aggregate_amsterdam.py
+	$(PY) scripts/aggregate_t4_06q.py
 	$(PY) scripts/make_figures_h3_h4.py
 	$(PY) scripts/make_figures_correctness.py
 
@@ -29,6 +30,11 @@ runs-data-checks:
 # T4-07 (detect only): altered copies of Charging_Data.csv must stop run_data_checks.py at the hash gate (pilot venv)
 runs-t4-07:
 	cd experiments && $(PY) run_t4_07.py --source "$(abspath $(DATASET))/Charging_Data.csv" --tou "$(abspath $(DATASET))/Time-of-use_Price.csv" --support ../data_prep --out ../results --commit "$(COMMIT)" > ../results/logs/T4-07_run.log
+
+# T4-06Q (added after M2; plan docs/T4-06Q_PLAN.md fixed before any run): operator commits false data, quantified;
+# Anvil 1.5.1, pilot venv, about 20 s
+runs-t4-06q:
+	cd experiments && $(PY) run_t4_06q.py --port 8577 --anvil "$(ANVIL)" --support ../data_prep --out ../results --commit "$(COMMIT)" > ../results/logs/T4-06Q_run.log
 
 # T7-01 (H1) on Anvil, pilot venv (about 3 min): 3 tariff vectors x (1,000 strat + 56 boundary + 200 random cases)
 runs-t7-01:
@@ -76,4 +82,4 @@ runs-amsterdam:
 runs-packing:
 	cd experiments && $(PY) run_packing.py --port 8574 --anvil "$(ANVIL)" --support ../data_prep --out ../results --commit "$(COMMIT)" > ../results/logs/T2-01P_run.log
 
-.PHONY: results runs runs-amsterdam runs-packing runs-t1-01 runs-data-checks runs-t4-07 runs-t7-01 runs-t6-01 runs-tests sepolia-anvil-ref sepolia-deploy sepolia-window sepolia-resume sepolia-readback
+.PHONY: results runs runs-amsterdam runs-t4-06q runs-packing runs-t1-01 runs-data-checks runs-t4-07 runs-t7-01 runs-t6-01 runs-tests sepolia-anvil-ref sepolia-deploy sepolia-window sepolia-resume sepolia-readback
