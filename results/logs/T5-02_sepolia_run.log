@@ -206,3 +206,4 @@ Traceback (most recent call last):
   File "/home/toked/venvs/pilot/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
     raise HTTPError(http_error_msg, response=self)
 requests.exceptions.HTTPError: 400 Client Error: Bad Request for url: https://eth-sepolia.g.alchemy.com/v2/<API-KEY-REDACTED>
+T6-02 read-back: 100/100 sessions match; events 100

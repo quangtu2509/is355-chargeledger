@@ -1,0 +1,4 @@
+window,sessions,events,rows_match,total_reference_clt,total_events_clt
+A,50,50,50,644.15,644.15
+B,50,50,50,697.22,697.22
+A+B,100,100,100,1341.37,1341.37

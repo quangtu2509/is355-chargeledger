@@ -119,6 +119,26 @@
    },
    "finished_utc": "2026-12-04T00:31:52.543+00:00",
    "transactions_written": 0
+  },
+  {
+   "step": "readback",
+   "window": null,
+   "only_missing": false,
+   "started_utc": "2026-12-04T00:44:46.654+00:00",
+   "command": "run_sepolia.py --support ../data_prep --out ../results --commit 7385f7c readback --network sepolia --rpc-name alchemy --page 10",
+   "python": "3.12.3",
+   "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+   "account": "0x219273b016674DB7b127BFec10dA81000C8df754",
+   "chain_id": 11155111,
+   "rpc": "alchemy",
+   "source_sha256": {
+    "ChargeLedger.vy": "4710a14a897753df6608e7b83460d5a512fabbcd379569e8f7338cbd21989271",
+    "CLTToken.vy": "0a4c401b5bddf1dbcf220cea4656296f2412fcb3a4d00f2fccb1d2eaa22e61e7",
+    "run_h3_h4.py": "f11be09f418845c3246f9013d4a25b6bb05b37503cc34769995ce6bb697b507f",
+    "run_sepolia.py": "111a50d0f87a14c7e670dd8b2d5c760a921aea2fb6e1840596eeaeae27dbd7d0"
+   },
+   "finished_utc": "2026-12-04T00:45:44.481+00:00",
+   "transactions_written": 0
   }
  ]
 }

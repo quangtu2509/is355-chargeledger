@@ -1,0 +1,13 @@
+\begin{table}
+\caption{T5-02 (H5): gas used on Sepolia vs the same calls in the same order on Anvil (paired by session) and the cost in SepoliaETH at the effective gas price paid}
+\label{tab:Tab_T5-02_gas_cost}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+function & pairs & sepolia\_gas\_mean & anvil\_gas\_mean & diff\_pct\_mean & diff\_pct\_max\_abs & gas\_price\_gwei\_median & gas\_price\_gwei\_min & gas\_price\_gwei\_max & cost\_eth\_mean \\
+\midrule
+register\_session & 100 & 8.001e+05 & 1.907e+05 & 319.6 & 319.8 & 1 & 1 & 1 & 0.0008001 \\
+pay\_session & 100 & 2.014e+05 & 8.931e+04 & 124.5 & 176.6 & 1 & 1 & 1 & 0.0002014 \\
+session (register + pay) & 100 & -- & -- & -- & -- & 1 & -- & -- & 0.001002 \\
+\bottomrule
+\end{tabular}
+\end{table}

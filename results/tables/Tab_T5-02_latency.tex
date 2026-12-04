@@ -1,0 +1,22 @@
+\begin{table}
+\caption{T5-02 (H5): confirmation latency on Sepolia (1 confirmation; seconds from first send to first receipt, polled every 1 s); median with order-statistic 95\% CI; p95 indicative for n < 100; variant F; 50 sessions per window}
+\label{tab:Tab_T5-02_latency}
+\begin{tabular}{llrrrrrrrrrrrr}
+\toprule
+function & window & sent & success & invalid\_not\_network & reverted\_or\_failed & timeout & resent & failure\_rate\_pct & median\_s & median\_ci95\_low & median\_ci95\_high & p95\_s & max\_s \\
+\midrule
+register\_session & A & 50 & 50 & 13 & 0 & 0 & 0 & 0 & 12.01 & 11.96 & 12.08 & 30.73 & 37.21 \\
+pay\_session & A & 50 & 50 & 14 & 0 & 0 & 0 & 0 & 12.01 & 11.96 & 12.05 & 24.31 & 25.1 \\
+register\_session & B & 50 & 50 & 0 & 0 & 0 & 0 & 0 & 11.79 & 11.77 & 11.8 & 23.44 & 24.82 \\
+pay\_session & B & 50 & 50 & 0 & 0 & 0 & 0 & 0 & 11.78 & 11.77 & 11.79 & 23.45 & 23.45 \\
+register\_session & A1 & 37 & 37 & 13 & 0 & 0 & 0 & 0 & 12.01 & 11.88 & 12.12 & 35.66 & 37.21 \\
+pay\_session & A1 & 36 & 36 & 14 & 0 & 0 & 0 & 0 & 12.01 & 11.92 & 12.07 & 13.16 & 23.81 \\
+register\_session & A2 & 13 & 13 & 0 & 0 & 0 & 0 & 0 & 12.02 & 11.91 & 12.94 & 17.65 & 24.7 \\
+pay\_session & A2 & 14 & 14 & 0 & 0 & 0 & 0 & 0 & 12 & 11.9 & 13.11 & 25.04 & 25.1 \\
+register\_session & B1 & 50 & 50 & 0 & 0 & 0 & 0 & 0 & 11.79 & 11.77 & 11.8 & 23.44 & 24.82 \\
+pay\_session & B1 & 50 & 50 & 0 & 0 & 0 & 0 & 0 & 11.78 & 11.77 & 11.79 & 23.45 & 23.45 \\
+register\_session & A+B & 100 & 100 & 13 & 0 & 0 & 0 & 0 & 11.86 & 11.79 & 11.98 & 24.83 & 37.21 \\
+pay\_session & A+B & 100 & 100 & 14 & 0 & 0 & 0 & 0 & 11.86 & 11.79 & 11.96 & 23.45 & 25.1 \\
+\bottomrule
+\end{tabular}
+\end{table}
