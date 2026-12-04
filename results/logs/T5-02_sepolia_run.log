@@ -51,3 +51,158 @@ A 49/50 S0487: register timeout None s, pay skipped None s
 A 50/50 S0490: register timeout None s, pay skipped None s
 B  1/50 S0506: register timeout None s, pay skipped None s
 # INVALID (marked 2026-12-03, DEVIATIONS row 17): window B was started by mistake at 11:46 UTC, 33 min after window A; the S0506 register was never mined (account nonce still 78 on chain; balance unchanged apart from the 0.89 ETH top-up) and the run was stopped with Ctrl+C at about 11:56 UTC. No row of this run reached results/raw/T5-02_latency.csv (the runner wrote rows only at the end of a window). Window B is to be run again in full, from S0506, in a later window.
+plan: 13 sessions register + pay, 1 pay only, 36 already settled (skipped); balance 0.890228 ETH; estimate 0.013427 ETH at 1.000 gwei
+A  1/50 S0006: already settled on chain, skipped
+A  2/50 S0021: already settled on chain, skipped
+A  3/50 S0030: already settled on chain, skipped
+A  4/50 S0043: already settled on chain, skipped
+A  5/50 S0051: already settled on chain, skipped
+A  6/50 S0069: already settled on chain, skipped
+A  7/50 S0084: already settled on chain, skipped
+A  8/50 S0086: already settled on chain, skipped
+A  9/50 S0102: already settled on chain, skipped
+A 10/50 S0103: already settled on chain, skipped
+A 11/50 S0112: already settled on chain, skipped
+A 12/50 S0124: already settled on chain, skipped
+A 13/50 S0130: already settled on chain, skipped
+A 14/50 S0138: already settled on chain, skipped
+A 15/50 S0141: already settled on chain, skipped
+A 16/50 S0171: already settled on chain, skipped
+A 17/50 S0178: already settled on chain, skipped
+A 18/50 S0188: already settled on chain, skipped
+A 19/50 S0190: already settled on chain, skipped
+A 20/50 S0217: already settled on chain, skipped
+A 21/50 S0219: already settled on chain, skipped
+A 22/50 S0221: already settled on chain, skipped
+A 23/50 S0238: already settled on chain, skipped
+A 24/50 S0262: already settled on chain, skipped
+A 25/50 S0271: already settled on chain, skipped
+A 26/50 S0280: already settled on chain, skipped
+A 27/50 S0283: already settled on chain, skipped
+A 28/50 S0294: already settled on chain, skipped
+A 29/50 S0295: already settled on chain, skipped
+A 30/50 S0303: already settled on chain, skipped
+A 31/50 S0317: already settled on chain, skipped
+A 32/50 S0329: already settled on chain, skipped
+A 33/50 S0333: already settled on chain, skipped
+A 34/50 S0354: already settled on chain, skipped
+A 35/50 S0358: already settled on chain, skipped
+A 36/50 S0366: already settled on chain, skipped
+A 37/50 S0371: register (on chain already)  s, pay success 7.572 s
+A 38/50 S0386: register success 24.699 s, pay success 11.98 s
+A 39/50 S0387: register success 11.962 s, pay success 11.935 s
+A 40/50 S0395: register success 12.959 s, pay success 10.995 s
+A 41/50 S0415: register success 12.214 s, pay success 25.098 s
+A 42/50 S0416: register success 12.068 s, pay success 11.935 s
+A 43/50 S0426: register success 11.947 s, pay success 25.014 s
+A 44/50 S0428: register success 12.942 s, pay success 24.715 s
+A 45/50 S0451: register success 10.911 s, pay success 12.05 s
+A 46/50 S0458: register success 12.077 s, pay success 12.137 s
+A 47/50 S0480: register success 11.976 s, pay success 13.114 s
+A 48/50 S0484: register success 12.017 s, pay success 11.904 s
+A 49/50 S0487: register success 11.946 s, pay success 11.964 s
+A 50/50 S0490: register success 11.909 s, pay success 12.018 s
+plan: 50 sessions register + pay, 0 pay only, 0 already settled (skipped); balance 0.877045 ETH; estimate 0.050566 ETH at 1.000 gwei
+B  1/50 S0506: register success 11.775 s, pay success 11.773 s
+B  2/50 S0517: register success 23.44 s, pay success 23.449 s
+B  3/50 S0543: register success 11.77 s, pay success 11.776 s
+B  4/50 S0554: register success 11.779 s, pay success 10.892 s
+B  5/50 S0556: register success 11.779 s, pay success 10.717 s
+B  6/50 S0566: register success 11.77 s, pay success 11.781 s
+B  7/50 S0574: register success 11.855 s, pay success 10.713 s
+B  8/50 S0591: register success 11.79 s, pay success 11.811 s
+B  9/50 S0600: register success 11.834 s, pay success 10.755 s
+B 10/50 S0608: register success 11.797 s, pay success 11.796 s
+B 11/50 S0610: register success 11.808 s, pay success 10.726 s
+B 12/50 S0616: register success 11.777 s, pay success 11.77 s
+B 13/50 S0619: register success 11.781 s, pay success 11.785 s
+B 14/50 S0651: register success 10.708 s, pay success 11.798 s
+B 15/50 S0653: register success 10.722 s, pay success 11.787 s
+B 16/50 S0671: register success 11.792 s, pay success 11.775 s
+B 17/50 S0674: register success 11.838 s, pay success 10.72 s
+B 18/50 S0675: register success 11.793 s, pay success 11.863 s
+B 19/50 S0684: register success 10.717 s, pay success 23.452 s
+B 20/50 S0695: register success 11.788 s, pay success 12.843 s
+B 21/50 S0711: register success 9.92 s, pay success 11.773 s
+B 22/50 S0719: register success 12.844 s, pay success 10.727 s
+B 23/50 S0725: register success 10.723 s, pay success 12.856 s
+B 24/50 S0726: register success 10.717 s, pay success 11.795 s
+B 25/50 S0743: register success 11.772 s, pay success 11.802 s
+B 26/50 S0753: register success 10.717 s, pay success 11.805 s
+B 27/50 S0772: register success 11.856 s, pay success 11.776 s
+B 28/50 S0777: register success 10.725 s, pay success 11.781 s
+B 29/50 S0781: register success 11.796 s, pay success 10.727 s
+B 30/50 S0782: register success 11.784 s, pay success 11.793 s
+B 31/50 S0795: register success 11.767 s, pay success 10.835 s
+B 32/50 S0815: register success 11.774 s, pay success 11.791 s
+B 33/50 S0824: register success 11.773 s, pay success 10.695 s
+B 34/50 S0843: register success 11.744 s, pay success 11.748 s
+B 35/50 S0845: register success 13.877 s, pay success 9.615 s
+B 36/50 S0848: register success 10.683 s, pay success 11.736 s
+B 37/50 S0853: register success 11.747 s, pay success 11.778 s
+B 38/50 S0859: register success 23.453 s, pay success 11.786 s
+B 39/50 S0889: register success 23.446 s, pay success 23.446 s
+B 40/50 S0890: register success 24.824 s, pay success 11.782 s
+B 41/50 S0898: register success 10.713 s, pay success 23.448 s
+B 42/50 S0913: register success 12.868 s, pay success 11.048 s
+B 43/50 S0924: register success 12.231 s, pay success 11.789 s
+B 44/50 S0934: register success 11.789 s, pay success 12.069 s
+B 45/50 S0947: register success 10.787 s, pay success 11.906 s
+B 46/50 S0948: register success 13.24 s, pay success 10.789 s
+B 47/50 S0954: register success 11.971 s, pay success 11.884 s
+B 48/50 S0975: register success 11.854 s, pay success 12.905 s
+B 49/50 S0992: register success 11.85 s, pay success 11.857 s
+B 50/50 S0996: register success 12.049 s, pay success 11.95 s
+Traceback (most recent call last):
+  File "/mnt/d/LAB IN SCHOOL/BLOCKCHAIN/Final Project/is355-chargeledger/experiments/run_sepolia.py", line 456, in <module>
+    main()
+  File "/mnt/d/LAB IN SCHOOL/BLOCKCHAIN/Final Project/is355-chargeledger/experiments/run_sepolia.py", line 446, in main
+    df = readback(net, a, dep, common)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/LAB IN SCHOOL/BLOCKCHAIN/Final Project/is355-chargeledger/experiments/run_sepolia.py", line 334, in readback
+    for e in led.events.SessionSettled().get_logs(from_block=lo, to_block=min(lo + PAGE - 1, last)):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/toked/venvs/pilot/lib/python3.12/site-packages/eth_utils/decorators.py", line 28, in _wrapper
+    return self.method(obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/toked/venvs/pilot/lib/python3.12/site-packages/web3/contract/contract.py", line 180, in get_logs
+    logs = self.w3.eth.get_logs(_filter_params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/toked/venvs/pilot/lib/python3.12/site-packages/web3/eth/eth.py", line 455, in get_logs
+    return self._get_logs(filter_params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/toked/venvs/pilot/lib/python3.12/site-packages/web3/module.py", line 106, in caller
+    result = w3.manager.request_blocking(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/toked/venvs/pilot/lib/python3.12/site-packages/web3/manager.py", line 225, in request_blocking
+    response = self._make_request(method, params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/toked/venvs/pilot/lib/python3.12/site-packages/web3/manager.py", line 156, in _make_request
+    return request_func(method, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/toked/venvs/pilot/lib/python3.12/site-packages/web3/middleware/base.py", line 53, in middleware
+    return self.response_processor(method, make_request(method, params))
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/toked/venvs/pilot/lib/python3.12/site-packages/web3/middleware/base.py", line 53, in middleware
+    return self.response_processor(method, make_request(method, params))
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/toked/venvs/pilot/lib/python3.12/site-packages/web3/middleware/base.py", line 53, in middleware
+    return self.response_processor(method, make_request(method, params))
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  [Previous line repeated 2 more times]
+  File "/home/toked/venvs/pilot/lib/python3.12/site-packages/web3/_utils/caching/caching_utils.py", line 249, in wrapper
+    return func(provider, method, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/toked/venvs/pilot/lib/python3.12/site-packages/web3/providers/rpc/rpc.py", line 157, in make_request
+    raw_response = self._make_request(method, request_data)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/toked/venvs/pilot/lib/python3.12/site-packages/web3/providers/rpc/rpc.py", line 144, in _make_request
+    raise e
+  File "/home/toked/venvs/pilot/lib/python3.12/site-packages/web3/providers/rpc/rpc.py", line 134, in _make_request
+    return self._request_session_manager.make_post_request(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/toked/venvs/pilot/lib/python3.12/site-packages/web3/_utils/http_session_manager.py", line 151, in make_post_request
+    response.raise_for_status()
+  File "/home/toked/venvs/pilot/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 400 Client Error: Bad Request for url: https://eth-sepolia.g.alchemy.com/v2/<API-KEY-REDACTED>

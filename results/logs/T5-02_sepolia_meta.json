@@ -59,6 +59,66 @@
    "valid": false,
    "invalid_reason": "started by mistake 33 min after window A; S0506 register never mined (nonce still 78, balance unchanged apart from the 0.89 ETH top-up); stopped with Ctrl+C; 0 rows written; window B to be run again in full (DEVIATIONS row 17)",
    "marked_invalid_utc": "2026-12-03"
+  },
+  {
+   "step": "window",
+   "window": "A",
+   "only_missing": true,
+   "started_utc": "2026-12-03T13:49:22.193+00:00",
+   "command": "run_sepolia.py --support ../data_prep --out ../results --commit 8da8a22 window --window A --only-missing --network sepolia --rpc-name alchemy",
+   "python": "3.12.3",
+   "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+   "account": "0x219273b016674DB7b127BFec10dA81000C8df754",
+   "chain_id": 11155111,
+   "rpc": "alchemy",
+   "source_sha256": {
+    "ChargeLedger.vy": "4710a14a897753df6608e7b83460d5a512fabbcd379569e8f7338cbd21989271",
+    "CLTToken.vy": "0a4c401b5bddf1dbcf220cea4656296f2412fcb3a4d00f2fccb1d2eaa22e61e7",
+    "run_h3_h4.py": "f11be09f418845c3246f9013d4a25b6bb05b37503cc34769995ce6bb697b507f",
+    "run_sepolia.py": "902c0b104f6158f177d1ba96978911b5ddd948bfeba3cf96dac711b7ca9610ee"
+   },
+   "finished_utc": "2026-12-03T13:55:38.312+00:00",
+   "transactions_written": 27
+  },
+  {
+   "step": "window",
+   "window": "B",
+   "only_missing": false,
+   "started_utc": "2026-12-04T00:09:08.625+00:00",
+   "command": "run_sepolia.py --support ../data_prep --out ../results --commit 8da8a22 window --window B --network sepolia --rpc-name alchemy",
+   "python": "3.12.3",
+   "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+   "account": "0x219273b016674DB7b127BFec10dA81000C8df754",
+   "chain_id": 11155111,
+   "rpc": "alchemy",
+   "source_sha256": {
+    "ChargeLedger.vy": "4710a14a897753df6608e7b83460d5a512fabbcd379569e8f7338cbd21989271",
+    "CLTToken.vy": "0a4c401b5bddf1dbcf220cea4656296f2412fcb3a4d00f2fccb1d2eaa22e61e7",
+    "run_h3_h4.py": "f11be09f418845c3246f9013d4a25b6bb05b37503cc34769995ce6bb697b507f",
+    "run_sepolia.py": "902c0b104f6158f177d1ba96978911b5ddd948bfeba3cf96dac711b7ca9610ee"
+   },
+   "finished_utc": "2026-12-04T00:31:02.152+00:00",
+   "transactions_written": 100
+  },
+  {
+   "step": "readback",
+   "window": null,
+   "only_missing": false,
+   "started_utc": "2026-12-04T00:31:50.049+00:00",
+   "command": "run_sepolia.py --support ../data_prep --out ../results --commit 8da8a22 readback --network sepolia --rpc-name alchemy",
+   "python": "3.12.3",
+   "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+   "account": "0x219273b016674DB7b127BFec10dA81000C8df754",
+   "chain_id": 11155111,
+   "rpc": "alchemy",
+   "source_sha256": {
+    "ChargeLedger.vy": "4710a14a897753df6608e7b83460d5a512fabbcd379569e8f7338cbd21989271",
+    "CLTToken.vy": "0a4c401b5bddf1dbcf220cea4656296f2412fcb3a4d00f2fccb1d2eaa22e61e7",
+    "run_h3_h4.py": "f11be09f418845c3246f9013d4a25b6bb05b37503cc34769995ce6bb697b507f",
+    "run_sepolia.py": "902c0b104f6158f177d1ba96978911b5ddd948bfeba3cf96dac711b7ca9610ee"
+   },
+   "finished_utc": "2026-12-04T00:31:52.543+00:00",
+   "transactions_written": 0
   }
  ]
 }
