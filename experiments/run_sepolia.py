@@ -58,6 +58,24 @@ MINT = 10_000_000                                  # 100,000.00 CLT, as in the W
 STATIONS = [Web3.to_checksum_address(rh.keccak(f"chargeledger-station-{i}".encode())[:20]) for i in range(10)]
 
 
+def _redact(text):
+    """Remove the RPC URL (it carries the API key) from any text that is printed or logged."""
+    import re
+    for u in (os.environ.get("SEPOLIA_RPC_URL", ""), ):
+        if len(u) >= 20:
+            text = text.replace(u, "<RPC-URL-REDACTED>")
+    return re.sub(r"(/v2/|/v3/|apikey=|api_key=|key=)[A-Za-z0-9_-]{8,}", lambda m: m.group(1) + "<API-KEY-REDACTED>", text)
+
+
+def _excepthook(tp, val, tb):
+    """Tracebacks of failed requests contain the URL; make.sepolia-* tees them into results/logs."""
+    import traceback
+    sys.stderr.write(_redact("".join(traceback.format_exception(tp, val, tb))))
+
+
+sys.excepthook = _excepthook
+
+
 def utc():
     return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="milliseconds")
 
@@ -330,8 +348,20 @@ def readback(net, a, dep, common):
             time.sleep(2)
     last = net.w3.eth.block_number - 2
     ev = {}
-    for lo in range(dep["first_block"], last + 1, PAGE):
-        for e in led.events.SessionSettled().get_logs(from_block=lo, to_block=min(lo + PAGE - 1, last)):
+    page = a.page or PAGE
+    for lo in range(dep["first_block"], last + 1, page):
+        for attempt in range(4):                                  # Week 4: 3 retries with back-off
+            try:
+                logs = led.events.SessionSettled().get_logs(from_block=lo, to_block=min(lo + page - 1, last))
+                break
+            except Exception as e:
+                body = getattr(getattr(e, "response", None), "text", "")[:300]
+                if attempt == 3:
+                    sys.exit(_redact(f"eth_getLogs failed for blocks {lo}-{min(lo + page - 1, last)} (page {page}): "
+                                     f"{type(e).__name__}: {str(e)[:200]} {body} | A provider may limit the block range of "
+                                     f"eth_getLogs (free tiers: 10 blocks): re-run with --page 10"))
+                time.sleep(2 ** attempt)
+        for e in logs:
             ev.setdefault(bytes(e["args"]["ref"]), []).append(int(e["args"]["amount"]))
     rows = []
     _, fh = rh.load_data(a.support)
@@ -342,7 +372,7 @@ def readback(net, a, dep, common):
         rows.append(dict(scenario_id="T6-02", hypothesis="H1; H5", sample_id=m.sample_id,
                          window="A" if m.name < 50 else "B", reference_fen=int(m.amount_fen), events=len(got),
                          event_amount_fen=got[0] if got else None,
-                         match=int(len(got) == 1 and got[0] == int(m.amount_fen)), to_block=last,
+                         match=int(len(got) == 1 and got[0] == int(m.amount_fen)), to_block=last, page_blocks=page,
                          network=a.network, rpc=net.rpc_name, **common))
     df = pd.DataFrame(rows)
     print(f"T6-02 read-back: {int(df.match.sum())}/{len(df)} sessions match; events {int(df.events.sum())}", flush=True)
@@ -357,6 +387,7 @@ def main():
     ap.add_argument("--keyfile", default="~/.ape/accounts/chargeledger.json")
     ap.add_argument("--rpc-name", default="alchemy")
     ap.add_argument("--anvil", default="anvil")
+    ap.add_argument("--page", type=int, default=0, help="blocks per eth_getLogs call in the read-back (default 100)")
     ap.add_argument("--anvil-url", default="", help="tests only: use a running Anvil instead of starting one")
     ap.add_argument("--only-missing", action="store_true", help="finish a window: skip what is settled on chain")
     ap.add_argument("--force", action="store_true", help="start window B although window A is not complete")

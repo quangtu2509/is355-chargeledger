@@ -57,6 +57,7 @@ make sepolia-window W=A        # 50 sessions (about 25-40 min)
 make sepolia-resume W=A        # finish an interrupted window: reads what is settled on chain, sends only the rest
 make sepolia-window W=B        # another day or time of day (refused until all 50 window-A sessions are settled)
 make sepolia-readback          # T6-02: events after 2 confirmations vs the reference bills
+                               # (a provider that limits eth_getLogs, e.g. Alchemy free: make sepolia-readback PAGE=10)
 make results
 ```
 Deploying on Anvil instead: `make sepolia-anvil-ref` (or `python3 -I experiments/run_sepolia.py all --network anvil ...`).

@@ -50,7 +50,7 @@ sepolia-window:
 sepolia-resume:                # finish window W: what is settled on chain is skipped (DEVIATIONS row 17)
 	$(SEP) window --window $(W) --only-missing --network sepolia --rpc-name alchemy 2>&1 | tee -a ../results/logs/T5-02_sepolia_run.log
 sepolia-readback:
-	$(SEP) readback --network sepolia --rpc-name alchemy 2>&1 | tee -a ../results/logs/T5-02_sepolia_run.log
+	$(SEP) readback --network sepolia --rpc-name alchemy $(if $(PAGE),--page $(PAGE)) 2>&1 | tee -a ../results/logs/T5-02_sepolia_run.log
 
 # T3/T4 functional and security tests, ape venv; JUnit XML is the raw file
 runs-tests:
