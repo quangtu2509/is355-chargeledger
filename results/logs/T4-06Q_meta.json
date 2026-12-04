@@ -1,0 +1,23 @@
+{
+ "scenario": "T4-06Q",
+ "run_date": "2026-12-04",
+ "git_commit": "20abf72",
+ "command": "run_t4_06q.py --port 8577 --anvil /home/toked/.foundry/bin/anvil --support ../data_prep --out ../results --commit 20abf72",
+ "plan": "docs/T4-06Q_PLAN.md (commit 5a87a8d)",
+ "seed": 7008,
+ "python": "3.12.3",
+ "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "vyper": "0.4.3",
+ "web3": "8.0.0",
+ "source_sha256": {
+  "ChargeLedger.vy": "4710a14a897753df6608e7b83460d5a512fabbcd379569e8f7338cbd21989271",
+  "CLTToken.vy": "0a4c401b5bddf1dbcf220cea4656296f2412fcb3a4d00f2fccb1d2eaa22e61e7",
+  "run_t4_06q.py": "47aeb3796142f0e86354f28beb624b0384ee7ab02e3613e26effff8ac588bdad",
+  "run_h3_h4.py": "5796369da730bbb78caa5e48bbea59bf2cf6fe10218e528776c93cfcceb7684a"
+ },
+ "anvil": "anvil/v1.5.1",
+ "wall_seconds": 14.7,
+ "rows": {
+  "T4-06Q_sessions.csv": 401
+ }
+}

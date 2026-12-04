@@ -1,0 +1,18 @@
+\begin{table}
+\caption{T4-06Q: operator registers a falsified record with a matching hash (variant F, Anvil 1.5.1); impact = settled amount minus the reference bill of the true record (fen); audit A compares amounts with the reference bills, audit B recomputes the record hash from the true record. For the control group auditB\_detected counts false alarms.}
+\label{tab:Tab_T4-06Q}
+\begin{tabular}{lrrrrrrrrrrrrr}
+\toprule
+cls & n & accepted & impact\_matches\_prediction & impact\_sum\_fen & impact\_median\_fen & impact\_min\_fen & impact\_max\_fen & impact\_pct\_of\_reference & auditA\_detected & auditA\_predicted & auditB\_detected & auditB\_miss\_upper95\_pct & settled\_fen \\
+\midrule
+E50 & 40 & 40 & 40 & -28770 & -574.5 & -2589 & -8 & -49.31 & 40 & 40 & 40 & 7.216 & 29571 \\
+E10 & 40 & 40 & 40 & -4972 & -89 & -481 & -1 & -9.847 & 40 & 40 & 40 & 7.216 & 45523 \\
+E+10 & 40 & 40 & 40 & 4156 & 89.5 & 4 & 276 & 9.808 & 40 & 40 & 40 & 7.216 & 46531 \\
+E1 & 40 & 40 & 40 & -3 & 0 & -1 & 0 & -0.004814 & 3 & 3 & 40 & 7.216 & 62319 \\
+S & 40 & 40 & 40 & -38045 & -837 & -3015 & -14 & -60.41 & 40 & 40 & 40 & 7.216 & 24938 \\
+all falsified & 200 & 200 & 200 & -67634 & -63 & -3015 & 276 & -24.46 & 163 & 163 & 200 & 1.487 & 208882 \\
+control & 200 & 200 & 200 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & -- & 282298 \\
+bound & 1 & 1 & 1 & 119375 & 1.194e+05 & 119375 & 119375 & 9290 & 1 & 1 & 1 & -- & 120660 \\
+\bottomrule
+\end{tabular}
+\end{table}

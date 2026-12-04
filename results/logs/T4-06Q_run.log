@@ -1,0 +1,18 @@
+predicted audit A detections (bill differs from the reference), before any transaction:
+  E50      40/40
+  E10      40/40
+  E+10     40/40
+  E1       3/40
+  S        40/40
+  control  0/200
+  bound    1/1
+P1 falsified payments accepted: 200/200
+P2 measured impact = predicted: 200/200
+P3 audit B detects falsified: 200/200; false alarms on controls: 0/200; controls accepted: 200/200
+P4 E50   audit A 40/40 (predicted 40); impact sum -28770 fen, median -574.5 fen
+P4 E10   audit A 40/40 (predicted 40); impact sum -4972 fen, median -89.0 fen
+P4 E+10  audit A 40/40 (predicted 40); impact sum 4156 fen, median 89.5 fen
+P4 E1    audit A 3/40 (predicted 3); impact sum -3 fen, median 0.0 fen
+P4 S     audit A 40/40 (predicted 40); impact sum -38045 fen, median -837.0 fen
+P5 bound session settled 120660 fen (expected 120660); impact 119375 fen
+{"scenario": "T4-06Q", "rows": {"T4-06Q_sessions.csv": 401}, "wall_seconds": 14.7}
