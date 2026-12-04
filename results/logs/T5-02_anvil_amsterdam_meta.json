@@ -1,0 +1,26 @@
+{
+ "runs": [
+  {
+   "step": "all",
+   "window": null,
+   "only_missing": false,
+   "started_utc": "2026-12-04T00:59:02.785+00:00",
+   "command": "run_sepolia.py all --network anvil --hardfork amsterdam --port 8584 --anvil /home/toked/foundry-v1.10.1/bin/anvil --support ../data_prep --out ../results --commit 2abb9cd",
+   "python": "3.12.3",
+   "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+   "account": "0x1dc19B5af11b8F0275236Cc93dB8E02685bBdA31",
+   "chain_id": 31337,
+   "rpc": "local anvil",
+   "hardfork": "amsterdam",
+   "client": "anvil/v1.10.1",
+   "source_sha256": {
+    "ChargeLedger.vy": "4710a14a897753df6608e7b83460d5a512fabbcd379569e8f7338cbd21989271",
+    "CLTToken.vy": "0a4c401b5bddf1dbcf220cea4656296f2412fcb3a4d00f2fccb1d2eaa22e61e7",
+    "run_h3_h4.py": "5796369da730bbb78caa5e48bbea59bf2cf6fe10218e528776c93cfcceb7684a",
+    "run_sepolia.py": "e8829abff340e10131f7f87218d3f58df54fdaff14e98e3f16f5241f32c9759a"
+   },
+   "finished_utc": "2026-12-04T00:59:10.727+00:00",
+   "transactions_written": 205
+  }
+ ]
+}

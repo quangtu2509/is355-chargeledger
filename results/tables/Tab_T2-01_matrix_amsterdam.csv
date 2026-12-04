@@ -1,0 +1,7 @@
+variant,cases,blocked_registered,blocked_amsterdam,same_outcome,same_revert_reason
+B,16,9,9,16,16
+H,16,15,15,16,16
+G,16,10,10,16,16
+F,16,16,16,16,16
+B2,16,12,12,16,16
+F2,16,16,16,16,16

@@ -13,6 +13,7 @@ results:
 	$(PY) scripts/aggregate_packing.py
 	$(PY) scripts/aggregate_correctness.py
 	$(PY) scripts/aggregate_sepolia.py
+	$(PY) scripts/aggregate_amsterdam.py
 	$(PY) scripts/make_figures_h3_h4.py
 	$(PY) scripts/make_figures_correctness.py
 

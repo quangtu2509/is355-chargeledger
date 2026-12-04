@@ -1,0 +1,17 @@
+\begin{table}
+\caption{T5-02: gas on Sepolia vs the same calls on Anvil with the registered and with the Amsterdam schedule (register and pay paired by session; difference = Anvil / Sepolia - 1)}
+\label{tab:Tab_T5-02_gas_amsterdam}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+function & sepolia\_n & sepolia\_gas\_mean & anvil\_registered\_gas\_mean & diff\_pct\_mean\_registered & diff\_pct\_max\_abs\_registered & pairs\_registered & anvil\_amsterdam\_gas\_mean & diff\_pct\_mean\_amsterdam & diff\_pct\_max\_abs\_amsterdam & pairs\_amsterdam \\
+\midrule
+deploy\_token & 1 & 3.078e+06 & 4.608e+05 & -85.03 & 85.03 & 1 & 3.078e+06 & 0 & 0 & 1 \\
+deploy\_ledger & 1 & 8.814e+06 & 1.293e+06 & -85.33 & 85.33 & 1 & 8.814e+06 & 0 & 0 & 1 \\
+set\_operator & 1 & 1.294e+05 & 4.747e+04 & -63.31 & 63.31 & 1 & 1.294e+05 & 0.009275 & 0.009275 & 1 \\
+mint & 1 & 2.401e+05 & 7.008e+04 & -70.81 & 70.81 & 1 & 2.401e+05 & 0.004998 & 0.004998 & 1 \\
+approve & 1 & 1.277e+05 & 4.577e+04 & -64.15 & 64.15 & 1 & 1.277e+05 & 0.009399 & 0.009399 & 1 \\
+register\_session & 100 & 8.001e+05 & 1.907e+05 & -76.17 & 76.18 & 100 & 8.001e+05 & 0.0015 & 0.0015 & 100 \\
+pay\_session & 100 & 2.014e+05 & 8.931e+04 & -55.24 & 63.85 & 100 & 2.014e+05 & 0 & 0 & 100 \\
+\bottomrule
+\end{tabular}
+\end{table}

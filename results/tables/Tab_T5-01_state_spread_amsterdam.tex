@@ -1,0 +1,28 @@
+\begin{table}
+\caption{T5-01: change of mean gas across 0 / 100 / 1,000 stored sessions under both gas schedules (registered bound 0.5\%)}
+\label{tab:Tab_T5-01_state_spread_amsterdam}
+\begin{tabular}{lllrrrrr}
+\toprule
+contract & function & state & mean\_smallest\_amsterdam & mean\_smallest\_registered & spread\_pct\_amsterdam & spread\_pct\_registered & within\_0.5pct\_amsterdam \\
+\midrule
+B & pay\_session & new & 1.723e+05 & 7.546e+04 & 0.01045 & 0.02386 & 1 \\
+B & pay\_session & overwrite & 7.434e+04 & 5.834e+04 & 0.01775 & 0.02262 & 1 \\
+B & register\_session & new & 4.698e+05 & 1.241e+05 & 0.01556 & 0.05892 & 1 \\
+B2 & pay\_session & new & 2.87e+05 & 1.022e+05 & 0.006272 & 0.01762 & 1 \\
+B2 & pay\_session & overwrite & 1.891e+05 & 8.504e+04 & 0.006982 & 0.01552 & 1 \\
+B2 & register\_session & new & 6.9e+05 & 1.685e+05 & 0.01059 & 0.0434 & 1 \\
+F & pay\_session & new & 2.895e+05 & 1.047e+05 & 0.006217 & 0.01719 & 1 \\
+F & pay\_session & overwrite & 1.916e+05 & 8.759e+04 & 0.006889 & 0.01507 & 1 \\
+F & register\_session & new & 8.001e+05 & 1.907e+05 & 0.009212 & 0.03866 & 1 \\
+F2 & pay\_session & new & 2.851e+05 & 1.003e+05 & 0.006313 & 0.01795 & 1 \\
+F2 & pay\_session & overwrite & 1.872e+05 & 8.318e+04 & 0.007051 & 0.01587 & 1 \\
+F2 & register\_session & new & 5.799e+05 & 1.463e+05 & 0.01261 & 0.04998 & 1 \\
+G & pay\_session & new & 2.826e+05 & 9.774e+04 & 0.00637 & 0.01842 & 1 \\
+G & pay\_session & overwrite & 1.846e+05 & 8.063e+04 & 0.007149 & 0.01637 & 1 \\
+G & register\_session & new & 4.698e+05 & 1.241e+05 & 0.01569 & 0.0594 & 1 \\
+H & pay\_session & new & 1.792e+05 & 8.242e+04 & 0.01004 & 0.02184 & 1 \\
+H & pay\_session & overwrite & 8.131e+04 & 6.531e+04 & 0.01623 & 0.02021 & 1 \\
+H & register\_session & new & 8.001e+05 & 1.907e+05 & 0.009137 & 0.03835 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}

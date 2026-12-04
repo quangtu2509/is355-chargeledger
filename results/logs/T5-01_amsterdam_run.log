@@ -1,0 +1,19 @@
+T5-01 B  size     0 done
+T5-01 B  size   100 done
+T5-01 B  size  1000 done
+T5-01 H  size     0 done
+T5-01 H  size   100 done
+T5-01 H  size  1000 done
+T5-01 G  size     0 done
+T5-01 G  size   100 done
+T5-01 G  size  1000 done
+T5-01 F  size     0 done
+T5-01 F  size   100 done
+T5-01 F  size  1000 done
+T5-01 B2 size     0 done
+T5-01 B2 size   100 done
+T5-01 B2 size  1000 done
+T5-01 F2 size     0 done
+T5-01 F2 size   100 done
+T5-01 F2 size  1000 done
+{"scenario": "T5-01", "rows": {"T5-01_gas_amsterdam.csv": 720}, "wall_seconds": 50.4}

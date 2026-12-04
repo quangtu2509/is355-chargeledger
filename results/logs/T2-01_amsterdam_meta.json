@@ -1,0 +1,46 @@
+{
+ "scenario": "T2-01",
+ "run_date": "2026-12-04",
+ "git_commit": "2abb9cd",
+ "command": "run_h3_h4.py --scenario T2-01 --hardfork amsterdam --port 8581 --anvil /home/toked/foundry-v1.10.1/bin/anvil --support ../data_prep --out ../results --commit 2abb9cd",
+ "python": "3.12.3",
+ "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "vyper": "0.4.3",
+ "web3": "8.0.0",
+ "source_sha256": {
+  "ChargeLedger.vy": "4710a14a897753df6608e7b83460d5a512fabbcd379569e8f7338cbd21989271",
+  "CLTToken.vy": "0a4c401b5bddf1dbcf220cea4656296f2412fcb3a4d00f2fccb1d2eaa22e61e7",
+  "run_h3_h4.py": "5796369da730bbb78caa5e48bbea59bf2cf6fe10218e528776c93cfcceb7684a"
+ },
+ "hardfork": "amsterdam",
+ "anvil": "anvil/v1.10.1",
+ "deploy_gas": {
+  "B": 8813839,
+  "H": 8813863,
+  "G": 8813851,
+  "F": 8813875,
+  "B2": 8813863,
+  "F2": 8813863
+ },
+ "runtime_bytes": {
+  "B": 5207,
+  "H": 5207,
+  "G": 5207,
+  "F": 5207,
+  "B2": 5207,
+  "F2": 5207
+ },
+ "seconds": {
+  "B": 27.6,
+  "H": 25.8,
+  "G": 26.9,
+  "F": 25.3,
+  "B2": 24.6,
+  "F2": 25.2
+ },
+ "wall_seconds": 158.6,
+ "rows": {
+  "T2-01_gas_amsterdam.csv": 12000,
+  "T2-01_matrix_amsterdam.csv": 96
+ }
+}

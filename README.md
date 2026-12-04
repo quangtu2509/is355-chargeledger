@@ -39,6 +39,7 @@ make runs-t4-07 DATASET=<same folder>   # pilot venv: T4-07 hash gate on altered
 make runs-t7-01 DATASET=<same folder>   # pilot venv: T7-01, 3 tariff vectors (about 3 min)
 make runs-t6-01 DATASET=<same folder>   # pilot venv: T6-01, 3 fresh end-to-end runs (about 5 min)
 make runs-tests     # ape venv: all Ape tests -> results/raw/T3_T4_tests.xml (JUnit, about 4 min)
+make runs-amsterdam   # pilot venv, supplementary: gas runs under the Amsterdam schedule Sepolia uses (anvil 1.10.1 in ~/foundry-v1.10.1; DEVIATIONS row 20)
 make results    # results venv: results/raw -> results/tables + results/figures
 ```
 
