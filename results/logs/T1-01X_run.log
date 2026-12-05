@@ -1,0 +1,7 @@
+T1-01X independent reference bill
+run_utc: 2026-12-04T08:09:33+00:00
+python: 3.13.18 | pandas: 2.2.3 | platform: Linux-6.6.159+-x86_64-with-glibc2.39
+self-check passed: 1440 minutes, worked example, 3 x 300,001 energies
+wrote T1-01X_independent_bills.csv: 1100 sessions, total 15,360.95 CLT
+sessions compared: 1100; matching: 1100; differing: 0
+total independent: 15,360.95 CLT; total reference: 15,360.95 CLT
