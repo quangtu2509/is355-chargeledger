@@ -21,6 +21,10 @@ and a mock ERC-20 token (CLT, no monetary value).
 Zhang et al., *Scientific Data* 12:643 (2025), Figshare doi:10.6084/m9.figshare.28182251.v3, CC BY 4.0.
 Download `Charging_Data.csv` and check its SHA-256 equals
 `6f3643db401327ec4f4a074109987706e421896869acac26a8ee1a5c6e3b45ee` before use. UserID is never copied into any output here.
+The group's copy was obtained on 2026-11-19 (modification time of the three files in the group's `Dataset/` folder: 10:23 that day; the SHA-256 above is what identifies the file, and `run_data_checks.py` stops if it differs).
+
+## Paper
+The Week 5 report (Springer LNCS, written on Overleaf) is submitted on Moodle. The repository state it describes is the tag `v1.0-report`; every number in it has a result ID in `results/RESULTS_MANIFEST.csv` (raw file, command, commit).
 
 ## Licence and citation
 Code: MIT (`LICENSE`). How to cite: `CITATION.cff`. The dataset keeps its own licence (CC BY 4.0) and is not redistributed.
