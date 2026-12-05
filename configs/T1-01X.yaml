@@ -1,0 +1,14 @@
+# Written 2026-12-05, AFTER the runs: a descriptive record of the parameters the registered run used, copied from
+# the runner code and results/logs/<scenario>_meta.json. The runners take their parameters from the command line and
+# their code, not from this file, and the raw files carry no config_id (results/DEVIATIONS.md row 23).
+# Where this file and the meta file differ, the meta file is authoritative.
+config_id: T1-01X
+scenario: T1-01X second reference bill, written independently by the second author
+hypothesis: H1 (supporting evidence; DEVIATIONS row 21)
+data: {manifest: data_prep/sample_manifest.csv, sessions: 1100, compared_with: data_prep/expected_bills.csv}
+environment: {platform: Google Colab, python: 3.13.18, pandas: 2.2.3}
+script: check/independent_bill.py
+self_check: integer rule equals Decimal rule for every energy 0..300000 Wh at the 3 rates
+raw: results/raw/T1-01X_independent_bills.csv
+log: results/logs/T1-01X_run.log
+manifest_ids: [R51]

@@ -1,0 +1,17 @@
+# Written 2026-12-05, AFTER the runs: a descriptive record of the parameters the registered run used, copied from
+# the runner code and results/logs/<scenario>_meta.json. The runners take their parameters from the command line and
+# their code, not from this file, and the raw files carry no config_id (results/DEVIATIONS.md row 23).
+# Where this file and the meta file differ, the meta file is authoritative.
+config_id: T1-03
+scenario: T1-03 duplicate and tampered payments
+hypothesis: H3
+attack_classes: [duplicate, energy, start, post_id, hist_gross, hist_paid, schema_tag]
+attempts_per_class: 200
+seeds: "7001-7007 (one per attack class, random.Random; same sessions and mutations for every variant)"
+variants: [B, B2, F, F2]
+network: {client: anvil/v1.5.1, hardfork: default, port: 8571, deploy_gas: 5000000}
+software: {python: 3.12.3, vyper: 0.4.3, web3: 8.0.0}
+command: make runs        # runs T1-03, T2-01, T5-01 in parallel
+raw: results/raw/T1-03_attempts.csv
+meta: results/logs/T1-03_meta.json
+manifest_ids: [R1, R2, R3, R12]

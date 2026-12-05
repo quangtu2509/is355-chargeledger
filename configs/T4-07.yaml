@@ -1,0 +1,13 @@
+# Written 2026-12-05, AFTER the runs: a descriptive record of the parameters the registered run used, copied from
+# the runner code and results/logs/<scenario>_meta.json. The runners take their parameters from the command line and
+# their code, not from this file, and the raw files carry no config_id (results/DEVIATIONS.md row 23).
+# Where this file and the meta file differ, the meta file is authoritative.
+config_id: T4-07
+scenario: T4-07 source-file hash gate (detect only)
+cases:
+  T4-07a: unchanged Charging_Data.csv, gate passes
+  T4-07b: one byte of one data row changed, run_data_checks.py aborts
+  T4-07c: one data row deleted, run_data_checks.py aborts
+data: {source: Dataset/Charging_Data.csv, expected_sha256_from: data_prep/manifest.json}
+command: make runs-t4-07 DATASET=<folder>
+raw: results/raw/T4-07_cases.csv

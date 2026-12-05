@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite it as below."
+title: "ChargeLedger: Blockchain-Based EV Charging Billing and Tamper-Evident Payment Settlement"
+type: software
+authors:
+  - family-names: "Nguyễn"
+    given-names: "Quang Tú"
+    affiliation: "University of Information Technology, VNU-HCM"
+  - family-names: "Nguyễn"
+    given-names: "Nhân Thiệu"
+    affiliation: "University of Information Technology, VNU-HCM"
+repository-code: "https://github.com/quangtu2509/is355-chargeledger"
+license: MIT
+version: "v1.0-report"
+date-released: "2026-12-05"
+keywords: [blockchain, Vyper, Ethereum, EV charging, billing, settlement]
+references:
+  - type: dataset
+    title: "EV charging dataset, Jiaxing (Charging_Data.csv, Time-of-use_Price.csv)"
+    authors:
+      - name: "Zhang et al."
+    doi: "10.6084/m9.figshare.28182251.v3"
+    license: CC-BY-4.0
+    notes: "Scientific Data 12:643 (2025); not redistributed in this repository"

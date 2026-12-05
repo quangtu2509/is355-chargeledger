@@ -1,0 +1,13 @@
+# Written 2026-12-05, AFTER the runs: a descriptive record of the parameters the registered run used, copied from
+# the runner code and results/logs/<scenario>_meta.json. The runners take their parameters from the command line and
+# their code, not from this file, and the raw files carry no config_id (results/DEVIATIONS.md row 23).
+# Where this file and the meta file differ, the meta file is authoritative.
+config_id: T3_T4
+scenario: T3 functional and T4 security test cases (Ape, pytest)
+tests: ape_project/tests (86 ID-named T3/T4 cases in test_t3_t4_plan.py; 273 tests in all)
+network: ethereum:local:foundry (anvil/v1.5.1)
+software: {ape: 0.8.54, vyper: 0.4.3}
+command: make runs-tests
+raw: results/raw/T3_T4_tests.xml (JUnit)
+log: results/logs/ape_test_t3_t4.log
+manifest_ids: [R27, R28]

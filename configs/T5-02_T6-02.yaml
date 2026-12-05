@@ -1,0 +1,20 @@
+# Written 2026-12-05, AFTER the runs: a descriptive record of the parameters the registered run used, copied from
+# the runner code and results/logs/<scenario>_meta.json. The runners take their parameters from the command line and
+# their code, not from this file, and the raw files carry no config_id (results/DEVIATIONS.md row 23).
+# Where this file and the meta file differ, the meta file is authoritative.
+config_id: T5-02_T6-02
+scenario: T5-02 confirmation latency and cost on Sepolia; T6-02 event read-back vs reference bills
+hypothesis: [H5, H1]
+variant: F
+data: {sessions: 100 (sepolia_subset = 1, seed 356), windows: {A: 50, B: 50 (another day or time of day)}}
+transactions: {confirmations: 1, receipt_timeout_s: 120, polling_s: 1, resends: "at most 2, same nonce, fees +12.5%",
+               priority_fee: ">= 1 gwei", max_fee: "2 x base fee + priority fee"}
+readback: {confirmations: 2, method: eth_getLogs}
+networks:
+  sepolia: {chain_id: 11155111, rpc_name: alchemy}
+  anvil_reference: {client: anvil/v1.5.1, chain_id: 31337}   # reference gas only; Anvil latency is never reported
+secrets: SEPOLIA_RPC_URL and CL_PASSPHRASE from the environment; keystore ~/.ape/accounts/chargeledger.json; none in the repository
+commands: [make sepolia-anvil-ref, make sepolia-deploy, make sepolia-window W=A, make sepolia-window W=B, make sepolia-readback]
+raw: [results/raw/T5-02_latency.csv, results/raw/T5-02_anvil_gas.csv, results/raw/T6-02_readback.csv]
+meta: [results/logs/T5-02_sepolia_meta.json, results/logs/T5-02_anvil_meta.json]   # one entry per step under "runs"
+manifest_ids: [R33, R34, R35, R36, R37, R38, R39]

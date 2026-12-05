@@ -1,0 +1,14 @@
+# Written 2026-12-05, AFTER the runs: a descriptive record of the parameters the registered run used, copied from
+# the runner code and results/logs/<scenario>_meta.json. The runners take their parameters from the command line and
+# their code, not from this file, and the raw files carry no config_id (results/DEVIATIONS.md row 23).
+# Where this file and the meta file differ, the meta file is authoritative.
+config_id: T2-01P
+scenario: T2-01P exploratory, T2-01 procedure on the packed layout ChargeLedgerPacked.vy (feedback item 3)
+hypothesis: exploratory (estimate made before the run in docs/PACKING.md, commit 1b896f1)
+data: {manifest: data_prep/sample_manifest.csv, sessions: 1000 (set strat)}
+variants: [B, H, G, F, B2, F2]
+network: {client: anvil/v1.5.1, hardfork: default, port: 8574}
+command: make runs-packing
+raw: [results/raw/T2-01P_gas.csv, results/raw/T2-01P_matrix.csv]
+meta: results/logs/T2-01P_meta.json
+manifest_ids: [R16, R17, R18, R19, R20]

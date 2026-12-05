@@ -1,0 +1,14 @@
+# Written 2026-12-05, AFTER the runs: a descriptive record of the parameters the registered run used, copied from
+# the runner code and results/logs/<scenario>_meta.json. The runners take their parameters from the command line and
+# their code, not from this file, and the raw files carry no config_id (results/DEVIATIONS.md row 23).
+# Where this file and the meta file differ, the meta file is authoritative.
+config_id: amsterdam_supplementary
+scenario: T2-01, T5-01, T2-01P and the T5-02 Anvil reference again under the Amsterdam gas schedule (DEVIATIONS row 20)
+status: supplementary; the registered runs (anvil 1.5.1) are not replaced
+network: {client: anvil/v1.10.1, hardfork: amsterdam, deploy_gas: 16000000, ports: {T2-01: 8581, T5-01: 8582, T2-01P: 8583, T5-02: 8584}}
+code_commit: 2abb9cd
+command: make runs-amsterdam
+raw_suffix: _amsterdam
+meta: [results/logs/T2-01_amsterdam_meta.json, results/logs/T5-01_amsterdam_meta.json,
+       results/logs/T2-01P_amsterdam_meta.json, results/logs/T5-02_anvil_amsterdam_meta.json]
+manifest_ids: [R40, R41, R42, R43, R44, R45, R46, R47, R48, R49, R50]

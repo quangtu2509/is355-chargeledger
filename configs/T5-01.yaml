@@ -1,0 +1,15 @@
+# Written 2026-12-05, AFTER the runs: a descriptive record of the parameters the registered run used, copied from
+# the runner code and results/logs/<scenario>_meta.json. The runners take their parameters from the command line and
+# their code, not from this file, and the raw files carry no config_id (results/DEVIATIONS.md row 23).
+# Where this file and the meta file differ, the meta file is authoritative.
+config_id: T5-01
+scenario: T5-01 gas vs stored state size
+hypothesis: H4
+state_sizes: [0, 100, 1000]
+calls_per_size: 10
+variants: [B, H, G, F, B2, F2]
+network: {client: anvil/v1.5.1, hardfork: default, port: 8573}
+command: make runs
+raw: results/raw/T5-01_gas.csv
+meta: results/logs/T5-01_meta.json
+manifest_ids: [R9, R10, R15]

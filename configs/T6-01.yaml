@@ -1,0 +1,16 @@
+# Written 2026-12-05, AFTER the runs: a descriptive record of the parameters the registered run used, copied from
+# the runner code and results/logs/<scenario>_meta.json. The runners take their parameters from the command line and
+# their code, not from this file, and the raw files carry no config_id (results/DEVIATIONS.md row 23).
+# Where this file and the meta file differ, the meta file is authoritative.
+config_id: T6-01
+scenario: T6-01 end to end on Anvil (raw CSV -> chain -> event read-back)
+hypothesis: H1
+runs: 3                # fresh Anvil and deployment per run
+variant: F
+data: {source: Dataset/Charging_Data.csv, sessions: 1100}
+readback: {method: eth_getLogs, page_blocks: 100}
+network: {client: anvil/v1.5.1, port: 8580}
+command: make runs-t6-01 DATASET=<folder>
+raw: [results/raw/T6-01_runs.csv, results/raw/T6-01_sessions.csv]
+meta: results/logs/T6-01_meta.json
+manifest_ids: [R30, R31, R32]

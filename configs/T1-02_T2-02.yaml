@@ -1,0 +1,21 @@
+# Written 2026-12-05, AFTER the runs: a descriptive record of the parameters the registered run used, copied from
+# the runner code and results/logs/<scenario>_meta.json. The runners take their parameters from the command line and
+# their code, not from this file, and the raw files carry no config_id (results/DEVIATIONS.md row 23).
+# Where this file and the meta file differ, the meta file is authoritative.
+config_id: T1-02_T2-02
+scenarios:
+  T1-02: data-quality check C1 (stratified sample vs eligible population; formerly H2, DEVIATIONS row 9)
+  T2-02: H6 sensitivity, start-time tier vs pro-rata billing by duration
+hypothesis: [C1, H6]
+data:
+  source: Dataset/Charging_Data.csv (not in the repository)
+  source_sha256: 6f3643db401327ec4f4a074109987706e421896869acac26a8ee1a5c6e3b45ee
+  tou: Dataset/Time-of-use_Price.csv
+  sample: data_prep/sample_manifest.csv (set strat, 1000 sessions, seed 355)
+seeds: {c1_sample_seeds: "355-385 (355 = the sample used in every run)", bootstrap_seed: 2202}
+bootstrap: {replicates: 1000, resample_within: district x month}
+software: {python: 3.12.3, pandas: 3.0.5, numpy: 2.5.3}
+command: make runs-data-checks DATASET=<folder>
+raw: [results/raw/T1-02_draws.csv, results/raw/T2-02_sessions.csv, results/raw/T2-02_bootstrap.csv]
+meta: results/logs/T1-02_T2-02_meta.json
+manifest_ids: [R23, R24, R25, R26]

@@ -1,0 +1,16 @@
+# Written 2026-12-05, AFTER the runs: a descriptive record of the parameters the registered run used, copied from
+# the runner code and results/logs/<scenario>_meta.json. The runners take their parameters from the command line and
+# their code, not from this file, and the raw files carry no config_id (results/DEVIATIONS.md row 23).
+# Where this file and the meta file differ, the meta file is authoritative.
+config_id: T1-01
+scenario: T1-01 bill correctness (contract bill vs independent TOU reference bill)
+hypothesis: H1
+data: {manifest: data_prep/sample_manifest.csv, reference: data_prep/expected_bills.csv, sessions: 1100}
+variants: [B, F, B2, F2]          # B2, F2 added: DEVIATIONS row 10
+network: {client: anvil/v1.5.1, hardfork: default, port: 8575}
+software: {python: 3.12.3, vyper: 0.4.3, web3: 8.0.0}
+seeds: none (deterministic, every manifest session)
+command: make runs-t1-01
+raw: results/raw/T1-01_bills.csv
+meta: results/logs/T1-01_meta.json
+manifest_ids: [R21, R22]

@@ -1,0 +1,16 @@
+# Written 2026-12-05, AFTER the runs: a descriptive record of the parameters the registered run used, copied from
+# the runner code and results/logs/<scenario>_meta.json. The runners take their parameters from the command line and
+# their code, not from this file, and the raw files carry no config_id (results/DEVIATIONS.md row 23).
+# Where this file and the meta file differ, the meta file is authoritative.
+config_id: T7-01
+scenario: T7-01 robustness of the contract bill over time, district and tariff level
+hypothesis: H1
+variant: F
+tariff_vectors_fen_per_kwh: {A: [3784, 9014, 12064], B: [9014, 9014, 9014], C: [2000, 8000, 15000]}
+cases_per_vector: {strat: 1000, boundary: 56, random: 200}
+random_seed: "7100 + vector index (random.Random)"
+network: {client: anvil/v1.5.1, port: 8576}
+command: make runs-t7-01 DATASET=<folder>
+raw: results/raw/T7-01_quotes.csv
+meta: results/logs/T7-01_meta.json
+manifest_ids: [R29]

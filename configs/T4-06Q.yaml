@@ -1,0 +1,19 @@
+# Written 2026-12-05, AFTER the runs: a descriptive record of the parameters the registered run used, copied from
+# the runner code and results/logs/<scenario>_meta.json. The runners take their parameters from the command line and
+# their code, not from this file, and the raw files carry no config_id (results/DEVIATIONS.md row 23).
+# Where this file and the meta file differ, the meta file is authoritative.
+config_id: T4-06Q
+scenario: T4-06Q operator commits false data with a matching hash, quantified (added after M2; DEVIATIONS row 22)
+plan: docs/T4-06Q_PLAN.md (commit 5a87a8d, pushed before the runner existed)
+variant: F
+classes: {E50: 40, E10: 40, E+10: 40, E1: 40, S: 40}
+honest_controls: 200
+bound_case: {energy_wh: 1000000, start_minute: 1140}
+seed: 7008             # numpy.random.default_rng
+network: {client: anvil/v1.5.1, hardfork: default, port: 8577}
+software: {python: 3.12.3, vyper: 0.4.3, web3: 8.0.0}
+command: make runs-t4-06q
+code_commit: 20abf72
+raw: results/raw/T4-06Q_sessions.csv
+meta: results/logs/T4-06Q_meta.json
+manifest_ids: [R52, R53]
