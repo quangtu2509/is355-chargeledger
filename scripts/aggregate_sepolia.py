@@ -94,7 +94,7 @@ def gas_cost(d, anv):
 
 
 def fig(d):
-    fig, ax = setup(2.2, height_ratio=1.0)
+    fig, ax = setup(2.2, height_ratio=0.82)
     k = 0
     for w in sorted(d.window.unique()):
         for f, lab in (("register_session", "register"), ("pay_session", "pay")):

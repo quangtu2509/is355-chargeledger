@@ -188,7 +188,7 @@ def t5_02():
 
 
 def fig(out):
-    fig, ax = setup(2.2, height_ratio=1.0)
+    fig, ax = setup(2.2, height_ratio=0.82)
     vs = [v for v in ORDER if v != "B"]
     x = np.arange(len(vs))
     for i, k in enumerate(SCHED):

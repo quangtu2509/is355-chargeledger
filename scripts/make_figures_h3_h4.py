@@ -32,7 +32,7 @@ def fig_t1_03():
     df = pd.read_csv(TAB / "Tab_T1-03_acceptance.csv")
     classes = list(CLASS_LABEL)
     variants = ["B", "B2", "F2", "F"]
-    fig, ax = setup("lncs", height_ratio=0.50)
+    fig, ax = setup(5.4, height_ratio=0.31)
     w = 0.2
     for j, v in enumerate(variants):
         d = df[df.variant == v].set_index("attack_class").loc[classes]
@@ -90,7 +90,7 @@ def fig_t2_01_gas():
     g = pd.read_csv(TAB / "Tab_T2-01_gas.csv").set_index("variant").loc[VAR]
     r = pd.read_csv(TAB / "Tab_T2-01_paired_ratio.csv")
     ratio = {(a, b): x for a, b, x in zip(r.variant, r.baseline, r.ratio_mean)}
-    fig, ax = setup("lncs", height_ratio=0.46)
+    fig, ax = setup("lncs", height_ratio=0.34)
     y = np.arange(len(VAR))[::-1]
     reg, pay = g["register_mean"] / 1000, g["pay_known_mean"] / 1000
     for yi, v in zip(y, VAR):
