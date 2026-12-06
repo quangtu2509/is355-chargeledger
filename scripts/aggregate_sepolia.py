@@ -94,7 +94,7 @@ def gas_cost(d, anv):
 
 
 def fig(d):
-    fig, ax = setup("single", height_ratio=0.62)
+    fig, ax = setup(2.2, height_ratio=1.0)
     k = 0
     for w in sorted(d.window.unique()):
         for f, lab in (("register_session", "register"), ("pay_session", "pay")):
@@ -103,14 +103,14 @@ def fig(d):
             if len(x) == 0:
                 continue
             ax.step(x, np.arange(1, len(x) + 1) / len(x), where="post", color=COLORS[k], linestyle=LINES[k],
-                    label=f"{lab}, window {w} (n = {len(x)})")
+                    label=f"{lab}, {w} (n = {len(x)})")
             k += 1
     ax.axvline(12, color="#9CA3AF", lw=0.6, ls=":")
-    ax.text(12.3, 0.03, "1 block (12 s)", fontsize=6, color="#6B7280")
+    ax.text(12.5, 0.03, "1 block (12 s)", fontsize=7, color="#6B7280")
     ax.set_xlabel("Latency to 1 confirmation on Sepolia (s)")
     ax.set_ylabel("Share of transactions")
     ax.set_ylim(0, 1.02)
-    ax.legend(loc="lower right", fontsize=6)
+    ax.legend(loc="center right", fontsize=7, title="function, window", title_fontsize=7)
     save(fig, "Fig_T5-02_latency_ecdf", FIG)
 
 

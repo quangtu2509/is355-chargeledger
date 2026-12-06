@@ -30,7 +30,9 @@ MARKERS = ["o", "s", "^", "D", "v", "P"]
 LINES = ["-", "--", "-.", ":", (0, (5, 1)), (0, (3, 1, 1, 1))]
 GREY = "#6B7280"
 
-WIDTHS_IN = {"single": 3.5, "double": 7.16, "slide": 6.5}
+WIDTHS_IN = {"single": 3.5, "double": 7.16, "slide": 6.5,
+             "lncs": 4.80,   # 12.2 cm = LNCS text width, included at \linewidth (scale 1)
+             "half": 2.36}   # 6.0 cm = 0.49 of the LNCS text width (two figures side by side)
 
 FIG_DIR = Path(__file__).resolve().parents[1] / "results" / "figures"
 

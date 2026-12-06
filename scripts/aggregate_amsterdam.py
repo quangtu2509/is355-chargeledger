@@ -188,7 +188,7 @@ def t5_02():
 
 
 def fig(out):
-    fig, ax = setup("single", height_ratio=0.62)
+    fig, ax = setup(2.2, height_ratio=1.0)
     vs = [v for v in ORDER if v != "B"]
     x = np.arange(len(vs))
     for i, k in enumerate(SCHED):
@@ -198,16 +198,16 @@ def fig(out):
         ax.errorbar(x + (i - 0.5) * 0.22, m, yerr=[lo, hi], fmt=MARKERS[i], color=COLORS[i], ms=4, capsize=2,
                     lw=0.8, label=LABEL[k])
         for xi, mi in zip(x + (i - 0.5) * 0.22, m):
-            ax.annotate(f"{mi:.2f}", (xi, mi), textcoords="offset points", xytext=(0, 5), ha="center", fontsize=5.5,
+            ax.annotate(f"{mi:.2f}", (xi, mi), textcoords="offset points", xytext=(0, 5), ha="center", fontsize=7,
                         color=COLORS[i])
     ax.axhline(1, color="#9CA3AF", lw=0.6, ls=":")
     fx = vs.index("F")                                   # registered H4 band for F/B (Week 4, RQ4)
     ax.fill_between([fx - 0.4, fx + 0.4], 1.45, 1.60, color="#D1D5DB", alpha=0.6, lw=0, zorder=0)
-    ax.text(fx, 1.435, "H4 band\n1.45-1.60", ha="center", va="top", fontsize=5.5, color="#6B7280")
-    ax.set_ylim(0.95, 1.95)
+    ax.text(fx, 1.435, "H4 band\n1.45-1.60", ha="center", va="top", fontsize=7, color="#6B7280")
+    ax.set_ylim(0.95, 2.25)
     ax.set_xticks(x); ax.set_xticklabels(vs)
     ax.set_xlabel("Variant"); ax.set_ylabel("Gas per session relative to B")
-    ax.legend(loc="lower right", fontsize=6, frameon=False)
+    ax.legend(loc="upper left", fontsize=7, frameon=False)
     save(fig, "Fig_T2-01_ratio_amsterdam", FIG)
 
 
