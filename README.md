@@ -14,7 +14,7 @@ and a mock ERC-20 token (CLT, no monetary value).
 | `check/` | `independent_bill.py`: T1-01X, a second reference bill written independently by the second author (checked against `data_prep/expected_bills.csv`; raw `results/raw/T1-01X_independent_bills.csv`, log `results/logs/T1-01X_run.log`); runs on Google Colab or locally with pandas |
 | `scripts/` | `aggregate_h3_h4.py`, `aggregate_packing.py`, `aggregate_correctness.py` (T1-01, T1-02, T2-02, T3/T4 JUnit): raw -> paper tables; `make_figures_h3_h4.py`, `make_figures_correctness.py` + `paper_style.py` (Week 5 kit): figures (`make results`) |
 | `configs/` | one YAML per scenario (`config_id`, seeds, n, variants, client, command, raw files, manifest IDs); written after the runs as a descriptive record, the runners do not read them; `results/RESULTS_MANIFEST.csv` links every result to its config in the column `config_id` (`results/DEVIATIONS.md` row 23) |
-| `results/` | Week 5 results package: `raw/`, `tables/`, `figures/`, `logs/`, `RESULTS_MANIFEST.csv`, `DEVIATIONS.md`. Evidence summary with figures: `docs/EVIDENCE_H3_H4.md` |
+| `results/` | Week 5 results package: `raw/`, `tables/`, `figures/`, `logs/`, `RESULTS_MANIFEST.csv`, `DEVIATIONS.md`, `MILESTONES.md` (status of M1-M4 with commits). Evidence summary with figures: `docs/EVIDENCE_H3_H4.md` |
 | `docs/` | figures (workflow, state machine, Gantt); `CONTRACT_UPDATE.md` (variants B2/F2, feedback 1-2); `PACKING.md` (feedback 3: estimate, then measurement); `REPORT_H3_H4.md`, `REPORT_H2_I1.md` (report text, feedback 1-4); `EVIDENCE_H3_H4.md` (evidence with figures) |
 
 ## Dataset (not included)
