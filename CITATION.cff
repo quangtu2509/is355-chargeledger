@@ -12,7 +12,7 @@ authors:
 repository-code: "https://github.com/quangtu2509/is355-chargeledger"
 license: MIT
 version: "v1.0-report"
-date-released: "2026-12-05"
+date-released: "2026-12-08"
 keywords: [blockchain, Vyper, Ethereum, EV charging, billing, settlement]
 references:
   - type: dataset
