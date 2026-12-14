@@ -38,6 +38,13 @@ def cp_upper(k, n, alpha=0.05):
     return 1.0 if k == n else float(stats.beta.ppf(1 - alpha, k + 1, n - k))
 
 
+def cp_two_sided(k, n, alpha=0.05):
+    """Exact two-sided Clopper-Pearson interval for k successes in n trials."""
+    lo = 0.0 if k == 0 else float(stats.beta.ppf(alpha / 2, k, n - k + 1))
+    hi = 1.0 if k == n else float(stats.beta.ppf(1 - alpha / 2, k + 1, n - k))
+    return lo, hi
+
+
 # ------------------------------------------------------------------ T1-01
 def t1_01():
     d = pd.read_csv(RAW / "T1-01_bills.csv")
@@ -103,6 +110,11 @@ def t2_02():
              registered_criterion="--", n=len(d)),
         dict(quantity="share of sessions crossing a tariff change", value=d.crosses_rate_change.mean(),
              ci95_low=clo, ci95_high=chi, registered_criterion="0.20-0.30", n=len(d)),
+        # same share, exact two-sided Clopper-Pearson interval (added 14/12/2026, DEVIATIONS row 26)
+        dict(quantity="share of sessions crossing a tariff change, Clopper-Pearson 95% CI",
+             value=d.crosses_rate_change.mean(), ci95_low=cp_two_sided(int(d.crosses_rate_change.sum()), len(d))[0],
+             ci95_high=cp_two_sided(int(d.crosses_rate_change.sum()), len(d))[1], registered_criterion="--",
+             n=len(d)),
         dict(quantity="crossing sessions: median per-session gross difference (%)",
              value=cr.rel_diff_gross_pct.median(), ci95_low=np.nan, ci95_high=np.nan, registered_criterion="--",
              n=len(cr)),

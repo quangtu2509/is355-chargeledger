@@ -1,0 +1,11 @@
+# source_sha256 6f3643db401327ec4f4a074109987706e421896869acac26a8ee1a5c6e3b45ee (equals data_prep/manifest.json)
+# git_commit b03c66e (script committed after this run if HEAD lacks it)
+# run_date 2026-12-14
+rows 441077
+abnormal 81934
+energy<=0 54621 energy==0 54621
+paid<0 0
+seq: abnormal 81934 then energy<=0 9058 then paid<0 0 eligible 350085
+abn&energy0 45563
+all rows: paid<gross 45958 paid before end 87202
+eligible: paid<gross 42521 paid before end 65154

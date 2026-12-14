@@ -1,0 +1,3 @@
+case,gas_per_session,gas_price_gwei,fee_eth,mean_bill_cny,sessions_for_bill,eth_cny_fee_equals_bill,eth_cny_fee_equals_1pct_bill
+"F on Sepolia (measured, 100 sessions, mean register + mean pay)",1001520.83,1.0,0.00100152083,13.964500000000001,1100,13943.294619244216,139.43294619244216
+"F under Amsterdam on Anvil (1,000 sessions, pay to a known station)",991742.6282828283,1.0,0.0009917426282828284,13.964500000000001,1100,14080.770153219188,140.80770153219189

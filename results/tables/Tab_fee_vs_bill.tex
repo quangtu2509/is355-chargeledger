@@ -1,0 +1,12 @@
+\begin{table}
+\caption{Fee of one session of variant F at 1 gwei against the mean reference bill of the 1,100 replayed sessions: ETH price (CNY) at which the fee equals the bill and 1\% of the bill (derived; no price data)}
+\label{tab:Tab_fee_vs_bill}
+\begin{tabular}{lrrrrrrr}
+\toprule
+case & gas\_per\_session & gas\_price\_gwei & fee\_eth & mean\_bill\_cny & sessions\_for\_bill & eth\_cny\_fee\_equals\_bill & eth\_cny\_fee\_equals\_1pct\_bill \\
+\midrule
+F on Sepolia (measured, 100 sessions, mean register + mean pay) & 1.00152e+06 & 1 & 0.00100152 & 13.9645 & 1100 & 13943.3 & 139.433 \\
+F under Amsterdam on Anvil (1,000 sessions, pay to a known station) & 991743 & 1 & 0.000991743 & 13.9645 & 1100 & 14080.8 & 140.808 \\
+\bottomrule
+\end{tabular}
+\end{table}

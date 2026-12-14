@@ -15,6 +15,7 @@ results:
 	$(PY) scripts/aggregate_sepolia.py
 	$(PY) scripts/aggregate_amsterdam.py
 	$(PY) scripts/aggregate_t4_06q.py
+	$(PY) scripts/aggregate_fees.py
 	$(PY) scripts/make_figures_h3_h4.py
 	$(PY) scripts/make_figures_correctness.py
 

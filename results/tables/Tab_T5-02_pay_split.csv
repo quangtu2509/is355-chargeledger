@@ -1,0 +1,4 @@
+payments,n,gas_mean,gas_min,gas_max
+first payment to the station,10,104697.6,104670,104706
+station already holds tokens,90,87599.86666666667,87558,87606
+all,100,89309.64,87558,104706
