@@ -30,7 +30,8 @@ ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().pare
 RAW, TAB, FIG, LOGS = ROOT / "raw", ROOT / "tables", ROOT / "figures", ROOT / "logs"
 ORDER = ["B", "H", "G", "F", "B2", "F2"]
 SCHED = {"registered": "", "amsterdam": "_amsterdam"}     # file suffix per schedule
-LABEL = {"registered": "registered (anvil 1.5.1, default)", "amsterdam": "Amsterdam (anvil 1.10.1)"}
+LABEL = {"registered": "planned (anvil 1.5.1, default)", "amsterdam": "Amsterdam (anvil 1.10.1)"}
+FIG_ORDER = ["B", "G", "B2", "H", "F2", "F"]   # figure only: the order of the variants table in the report (row 30)
 
 
 def write(df, stem, caption):
@@ -189,7 +190,7 @@ def t5_02():
 
 def fig(out):
     fig, ax = setup(2.2, height_ratio=0.82)
-    vs = [v for v in ORDER if v != "B"]
+    vs = [v for v in FIG_ORDER if v != "B"]
     x = np.arange(len(vs))
     for i, k in enumerate(SCHED):
         rr = [next(r for r in out if r["variant"] == v and r["baseline"] == "B") for v in vs]

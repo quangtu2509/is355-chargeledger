@@ -76,6 +76,30 @@ def fee_vs_bill():
           "sessions: ETH price (CNY) at which the fee equals the bill and 1\\% of the bill (derived; no price data)")
 
 
+def fee_vs_operator_bill():
+    """Added 14/12/2026 (DEVIATIONS row 30): the same thresholds against the operator's recorded amounts of all
+    350,085 eligible sessions (T1-05 aggregates, results/raw/T1-05_groups.csv), gross and paid."""
+    p = RAW / "T1-05_groups.csv"
+    if not p.exists():
+        print("aggregate_fees: no T1-05_groups.csv; Tab_fee_vs_operator_bill skipped")
+        return
+    g = pd.read_csv(p)
+    n = int(g.n.sum())
+    fee = pd.read_csv(TAB / "Tab_fee_vs_bill.csv")
+    rows = []
+    for _, r in fee.iterrows():
+        for amount, col in [("operator gross amount", "op_gross"), ("operator paid amount", "op_paid")]:
+            mean_cny = g[col].sum() / n / 100
+            rows.append(dict(case=r.case, gas_per_session=r.gas_per_session, gas_price_gwei=r.gas_price_gwei,
+                             fee_eth=r.fee_eth, bill=amount, mean_bill_cny=mean_cny, sessions_for_bill=n,
+                             eth_cny_fee_equals_bill=mean_cny / r.fee_eth,
+                             eth_cny_fee_equals_1pct_bill=0.01 * mean_cny / r.fee_eth))
+    write(pd.DataFrame(rows), "Tab_fee_vs_operator_bill",
+          "Fee of one session of variant F at 1 gwei against the operator's mean recorded amount (gross and paid) "
+          "of the 350,085 eligible sessions: ETH price (CNY) at which the fee equals the amount and 1\\% of it")
+
+
 if __name__ == "__main__":
     pay_split()
     fee_vs_bill()
+    fee_vs_operator_bill()

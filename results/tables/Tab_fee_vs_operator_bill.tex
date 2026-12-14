@@ -1,0 +1,14 @@
+\begin{table}
+\caption{Fee of one session of variant F at 1 gwei against the operator's mean recorded amount (gross and paid) of the 350,085 eligible sessions: ETH price (CNY) at which the fee equals the amount and 1\% of it}
+\label{tab:Tab_fee_vs_operator_bill}
+\begin{tabular}{lrrrlrrrr}
+\toprule
+case & gas\_per\_session & gas\_price\_gwei & fee\_eth & bill & mean\_bill\_cny & sessions\_for\_bill & eth\_cny\_fee\_equals\_bill & eth\_cny\_fee\_equals\_1pct\_bill \\
+\midrule
+F on Sepolia (measured, 100 sessions, mean register + mean pay) & 1.00152e+06 & 1 & 0.00100152 & operator gross amount & 23.1613 & 350085 & 23126.2 & 231.262 \\
+F on Sepolia (measured, 100 sessions, mean register + mean pay) & 1.00152e+06 & 1 & 0.00100152 & operator paid amount & 21.8241 & 350085 & 21791 & 217.91 \\
+F under Amsterdam on Anvil (1,000 sessions, pay to a known station) & 991743 & 1 & 0.000991743 & operator gross amount & 23.1613 & 350085 & 23354.2 & 233.542 \\
+F under Amsterdam on Anvil (1,000 sessions, pay to a known station) & 991743 & 1 & 0.000991743 & operator paid amount & 21.8241 & 350085 & 22005.8 & 220.058 \\
+\bottomrule
+\end{tabular}
+\end{table}
