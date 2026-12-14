@@ -24,7 +24,7 @@ Download `Charging_Data.csv` and check its SHA-256 equals
 The group's copy was obtained on 2026-11-19 (modification time of the three files in the group's `Dataset/` folder: 10:23 that day; the SHA-256 above is what identifies the file, and `run_data_checks.py` stops if it differs).
 
 ## Paper
-The Week 5 report (Springer LNCS, written on Overleaf) is submitted on Moodle. The repository state it describes is the tag `v1.0-report`; the revised report after the lecturer's review (14/12/2026, DEVIATIONS row 26) describes the tag `v1.1-report`, and its update with variant F3, which closes the F2 gap (DEVIATIONS row 27), the tag `v1.2-report`; every number in it has a result ID in `results/RESULTS_MANIFEST.csv` (raw file, command, commit).
+The Week 5 report (Springer LNCS, written on Overleaf) is submitted on Moodle. The repository state it describes is the tag `v1.0-report`; the revised report after the lecturer's review (14/12/2026, DEVIATIONS row 26) describes the tag `v1.1-report`, and its update with variant F3, which closes the F2 gap (DEVIATIONS row 27), the tag `v1.2-report`, and its update with the comparison of the bills with the operator's recorded amounts on 350,085 sessions (T1-05, DEVIATIONS rows 28-29), the tag `v1.3-report`; every number in it has a result ID in `results/RESULTS_MANIFEST.csv` (raw file, command, commit).
 
 ## Licence and citation
 Code: MIT (`LICENSE`). How to cite: `CITATION.cff`. The dataset keeps its own licence (CC BY 4.0) and is not redistributed.
