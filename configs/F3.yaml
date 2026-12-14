@@ -1,0 +1,21 @@
+# Written 2026-12-14 with the runs: a descriptive record of the parameters of the F3 runs, copied from
+# experiments/run_f3.py, docs/F3_PLAN.md and results/logs/<scenario>_meta.json. The runner takes its parameters from
+# the command line and its code, not from this file (as for every config, DEVIATIONS row 23). Where this file and
+# a meta file differ, the meta file is authoritative.
+config_id: F3
+scenario: F3 (DEVIATIONS row 27), the F2 gap closed by hashing the record at registration (ChargeLedgerF3.vy)
+hypothesis: added after the report; plan with predictions and pass criteria in docs/F3_PLAN.md (commit c38a2b3)
+code: {runner: experiments/run_f3.py, commit: 13bd616}
+data: {manifest: data_prep/sample_manifest.csv, sessions: 1100 (T1-03F3, T1-04) / 1000 set strat (T2-01F3)}
+runs:
+  T1-03F3: {variants: [F3], classes: 7, attempts: 200, seeds: 7001-7007, client: anvil/v1.5.1, port: 8591}
+  T2-01F3: {variants: [F2, F3], sessions: 1000, abuse_cases: 16, client: anvil/v1.5.1, port: 8592}
+  T2-01F3_amsterdam: {variants: [F2, F3], client: anvil/v1.10.1, hardfork: amsterdam, port: 8593}
+  T1-04: {variants: [B2, F, F2, F3], classes: {reg_start: 7009, reg_energy: 7010}, attempts: 200,
+          client: anvil/v1.5.1, port: 8590}
+command: make runs-f3 COMMIT=13bd616
+raw: [results/raw/T1-03F3_attempts.csv, results/raw/T2-01F3_gas.csv, results/raw/T2-01F3_matrix.csv,
+      results/raw/T2-01F3_gas_amsterdam.csv, results/raw/T2-01F3_matrix_amsterdam.csv, results/raw/T1-04_attempts.csv]
+meta: [results/logs/T1-03F3_meta.json, results/logs/T2-01F3_meta.json, results/logs/T2-01F3_amsterdam_meta.json,
+       results/logs/T1-04_meta.json]
+manifest_ids: [R57, R58, R59, R60, R61, R62]

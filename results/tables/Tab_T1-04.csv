@@ -1,0 +1,9 @@
+attack_class,variant,n,accepted,cp95_low,cp95_high,as_predicted,bill_differs,lower,higher,impact_fen,impact_min_fen,impact_max_fen,debit_equals_f2_prediction,event_energy_differs,rate_differs,reasons
+reg_start,B2,200,0,0.0,0.01827534035513624,200,0,0,0,0,0,0,0,0,200,start mismatch x200
+reg_start,F,200,0,0.0,0.01827534035513624,200,0,0,0,0,0,0,0,0,200,start mismatch x200
+reg_start,F2,200,200,0.9817246596448638,1.0,200,200,110,90,-22016,-3015,3290,200,0,200,
+reg_start,F3,200,0,0.0,0.01827534035513624,200,0,0,0,0,0,0,0,0,200,hash mismatch x200
+reg_energy,B2,200,0,0.0,0.01827534035513624,200,0,0,0,0,0,0,0,200,0,energy mismatch x200
+reg_energy,F,200,0,0.0,0.01827534035513624,200,0,0,0,0,0,0,0,200,0,energy mismatch x200
+reg_energy,F2,200,200,0.9817246596448638,1.0,200,0,0,0,0,0,0,200,200,0,
+reg_energy,F3,200,0,0.0,0.01827534035513624,200,0,0,0,0,0,0,0,200,0,hash mismatch x200

@@ -15,7 +15,7 @@ and a mock ERC-20 token (CLT, no monetary value).
 | `scripts/` | `aggregate_h3_h4.py`, `aggregate_packing.py`, `aggregate_correctness.py` (T1-01, T1-02, T2-02, T3/T4 JUnit), `aggregate_sepolia.py`, `aggregate_amsterdam.py`, `aggregate_t4_06q.py`, `aggregate_fees.py` (pay gas by first payment to a station; fee vs mean bill): raw -> paper tables; `make_figures_h3_h4.py`, `make_figures_correctness.py` + `paper_style.py` (Week 5 kit): figures (`make results`) |
 | `configs/` | one YAML per scenario (`config_id`, seeds, n, variants, client, command, raw files, manifest IDs); written after the runs as a descriptive record, the runners do not read them; `results/RESULTS_MANIFEST.csv` links every result to its config in the column `config_id` (`results/DEVIATIONS.md` row 23) |
 | `results/` | Week 5 results package: `raw/`, `tables/`, `figures/`, `logs/`, `RESULTS_MANIFEST.csv`, `DEVIATIONS.md`, `MILESTONES.md` (status of M1-M4 with commits). Evidence summary with figures: `docs/EVIDENCE_H3_H4.md` |
-| `docs/` | figures (workflow, state machine, Gantt); `CONTRACT_UPDATE.md` (variants B2/F2, feedback 1-2); `PACKING.md` (feedback 3: estimate, then measurement); `REPORT_H3_H4.md`, `REPORT_H2_I1.md` (report text, feedback 1-4); `EVIDENCE_H3_H4.md` (evidence with figures) |
+| `docs/` | figures (workflow, state machine, Gantt); `CONTRACT_UPDATE.md` (variants B2/F2, feedback 1-2); `PACKING.md` (feedback 3: estimate, then measurement); `F3_PLAN.md` (variant F3 closing the F2 gap: plan and pass criteria fixed before the runs); `REPORT_H3_H4.md`, `REPORT_H2_I1.md` (report text, feedback 1-4); `EVIDENCE_H3_H4.md` (evidence with figures) |
 
 ## Dataset (not included)
 Zhang et al., *Scientific Data* 12:643 (2025), Figshare doi:10.6084/m9.figshare.28182251.v3, CC BY 4.0.
@@ -49,6 +49,7 @@ make runs-t7-01 DATASET=<same folder>   # pilot venv: T7-01, 3 tariff vectors (a
 make runs-t6-01 DATASET=<same folder>   # pilot venv: T6-01, 3 fresh end-to-end runs (about 5 min)
 make runs-tests     # ape venv: all Ape tests -> results/raw/T3_T4_tests.xml (JUnit, about 4 min)
 make runs-amsterdam   # pilot venv, supplementary: gas runs under the Amsterdam schedule Sepolia uses (anvil 1.10.1 in ~/foundry-v1.10.1; DEVIATIONS row 20)
+make runs-f3    # pilot venv: variant F3 (record hashed at registration; DEVIATIONS row 27, plan docs/F3_PLAN.md): T1-03F3, T2-01F3, T1-04 (about 4 min)
 make results    # results venv: results/raw -> results/tables + results/figures
 ```
 

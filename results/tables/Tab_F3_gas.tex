@@ -1,0 +1,24 @@
+\begin{table}
+\caption{F3: gas per call on 1,000 stratified sessions next to the registered variants (session = register + pay to a recipient that already holds tokens)}
+\label{tab:Tab_F3_gas}
+\begin{tabular}{llrrrrrrrrr}
+\toprule
+schedule & variant & sessions & bills\_ok & register\_mean & pay\_known\_n & pay\_known\_mean & pay\_new\_mean & session\_mean & deploy\_gas & runtime\_bytes \\
+\midrule
+anvil 1.5.1 (planned) & B & 1000 & 1000 & 1.241e+05 & 990 & 5.835e+04 & 7.545e+04 & 1.825e+05 & 1293351 & 5207 \\
+anvil 1.5.1 (planned) & G & 1000 & 1000 & 1.241e+05 & 990 & 8.063e+04 & 9.774e+04 & 2.047e+05 & 1293363 & 5207 \\
+anvil 1.5.1 (planned) & F2 & 1000 & 1000 & 1.463e+05 & 990 & 8.319e+04 & 1.003e+05 & 2.295e+05 & 1293375 & 5207 \\
+anvil 1.5.1 (planned) & F3 & 1000 & 1000 & 1.473e+05 & 990 & 8.321e+04 & 1.003e+05 & 2.305e+05 & 1130246 & 4451 \\
+anvil 1.5.1 (planned) & B2 & 1000 & 1000 & 1.685e+05 & 990 & 8.505e+04 & 1.021e+05 & 2.535e+05 & 1293375 & 5207 \\
+anvil 1.5.1 (planned) & H & 1000 & 1000 & 1.907e+05 & 990 & 6.532e+04 & 8.242e+04 & 2.56e+05 & 1293375 & 5207 \\
+anvil 1.5.1 (planned) & F & 1000 & 1000 & 1.907e+05 & 990 & 8.76e+04 & 1.047e+05 & 2.783e+05 & 1293387 & 5207 \\
+Amsterdam (anvil 1.10.1) & B & 1000 & 1000 & 4.698e+05 & 990 & 7.435e+04 & 1.723e+05 & 5.441e+05 & 8813839 & 5207 \\
+Amsterdam (anvil 1.10.1) & G & 1000 & 1000 & 4.698e+05 & 990 & 1.847e+05 & 2.826e+05 & 6.544e+05 & 8813851 & 5207 \\
+Amsterdam (anvil 1.10.1) & F2 & 1000 & 1000 & 5.799e+05 & 990 & 1.872e+05 & 2.851e+05 & 7.671e+05 & 8813863 & 5207 \\
+Amsterdam (anvil 1.10.1) & F3 & 1000 & 1000 & 5.809e+05 & 990 & 1.872e+05 & 2.851e+05 & 7.681e+05 & 7645116 & 4451 \\
+Amsterdam (anvil 1.10.1) & B2 & 1000 & 1000 & 6.9e+05 & 990 & 1.891e+05 & 2.87e+05 & 8.791e+05 & 8813863 & 5207 \\
+Amsterdam (anvil 1.10.1) & H & 1000 & 1000 & 8.001e+05 & 990 & 8.132e+04 & 1.792e+05 & 8.814e+05 & 8813863 & 5207 \\
+Amsterdam (anvil 1.10.1) & F & 1000 & 1000 & 8.001e+05 & 990 & 1.916e+05 & 2.895e+05 & 9.917e+05 & 8813875 & 5207 \\
+\bottomrule
+\end{tabular}
+\end{table}

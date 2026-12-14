@@ -1,0 +1,11 @@
+T1-04 prediction F2 reg_start: bill differs 200/200 (lower 110, higher 90), impact -22016 fen
+T1-04 B2 reg_start  accepted 0/200
+T1-04 F  reg_start  accepted 0/200
+T1-04 F2 reg_start  accepted 200/200
+T1-04 F3 reg_start  accepted 0/200
+T1-04 prediction F2 reg_energy: bill differs 0/200 (lower 0, higher 0), impact 0 fen
+T1-04 B2 reg_energy accepted 0/200
+T1-04 F  reg_energy accepted 0/200
+T1-04 F2 reg_energy accepted 200/200
+T1-04 F3 reg_energy accepted 0/200
+{"scenario": "T1-04", "rows": {"T1-04_attempts.csv": 1600}, "wall_seconds": 92.4}

@@ -1,0 +1,18 @@
+\begin{table}
+\caption{T1-04: the operator registers a start minute (other tier) or an energy that differs from the hashed record; the payer pays the true record (n attempts, exact 95\% interval; impact = debit - true bill, fen)}
+\label{tab:Tab_T1-04}
+\begin{tabular}{llrrrrrrrrrrrrrrl}
+\toprule
+attack\_class & variant & n & accepted & cp95\_low & cp95\_high & as\_predicted & bill\_differs & lower & higher & impact\_fen & impact\_min\_fen & impact\_max\_fen & debit\_equals\_f2\_prediction & event\_energy\_differs & rate\_differs & reasons \\
+\midrule
+reg\_start & B2 & 200 & 0 & 0 & 0.01828 & 200 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 200 & start mismatch x200 \\
+reg\_start & F & 200 & 0 & 0 & 0.01828 & 200 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 200 & start mismatch x200 \\
+reg\_start & F2 & 200 & 200 & 0.9817 & 1 & 200 & 200 & 110 & 90 & -22016 & -3015 & 3290 & 200 & 0 & 200 &  \\
+reg\_start & F3 & 200 & 0 & 0 & 0.01828 & 200 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 200 & hash mismatch x200 \\
+reg\_energy & B2 & 200 & 0 & 0 & 0.01828 & 200 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 200 & 0 & energy mismatch x200 \\
+reg\_energy & F & 200 & 0 & 0 & 0.01828 & 200 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 200 & 0 & energy mismatch x200 \\
+reg\_energy & F2 & 200 & 200 & 0.9817 & 1 & 200 & 0 & 0 & 0 & 0 & 0 & 0 & 200 & 200 & 0 &  \\
+reg\_energy & F3 & 200 & 0 & 0 & 0.01828 & 200 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 200 & 0 & hash mismatch x200 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,8 @@
+attack_class,variant,n,accepted,cp95_low,cp95_high,quote_payload_agrees,reasons
+duplicate,F3,200,0,0.0,0.01827534035513624,200,already settled x200
+energy,F3,200,0,0.0,0.01827534035513624,200,hash mismatch x200
+start,F3,200,0,0.0,0.01827534035513624,200,hash mismatch x200
+post_id,F3,200,0,0.0,0.01827534035513624,200,hash mismatch x200
+hist_gross,F3,200,0,0.0,0.01827534035513624,200,hash mismatch x200
+hist_paid,F3,200,0,0.0,0.01827534035513624,200,hash mismatch x200
+schema_tag,F3,200,0,0.0,0.01827534035513624,200,hash mismatch x200

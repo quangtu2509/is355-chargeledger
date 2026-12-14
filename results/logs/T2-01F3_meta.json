@@ -1,0 +1,36 @@
+{
+ "scenario": "T2-01F3",
+ "run_date": "2026-12-14",
+ "git_commit": "13bd616",
+ "command": "run_f3.py --scenario T2-01F3 --port 8592 --anvil /home/toked/.foundry/bin/anvil --support ../data_prep --out ../results --commit 13bd616",
+ "python": "3.12.3",
+ "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "vyper": "0.4.3",
+ "web3": "8.0.0",
+ "hardfork": "default",
+ "source_sha256": {
+  "ChargeLedger.vy": "4710a14a897753df6608e7b83460d5a512fabbcd379569e8f7338cbd21989271",
+  "ChargeLedgerF3.vy": "114c98149a8278a55c02ed3127f2881bf8e768eb841c044aab159e71ba44172c",
+  "CLTToken.vy": "0a4c401b5bddf1dbcf220cea4656296f2412fcb3a4d00f2fccb1d2eaa22e61e7",
+  "run_h3_h4.py": "5796369da730bbb78caa5e48bbea59bf2cf6fe10218e528776c93cfcceb7684a",
+  "run_f3.py": "076dfee180e91d2d62da8531c3e9f4b5ca7a45b917f5f2a64c22ebc898bf87a9"
+ },
+ "anvil": "anvil/v1.5.1",
+ "deploy_gas": {
+  "F2": 1293375,
+  "F3": 1130246
+ },
+ "runtime_bytes": {
+  "F2": 5207,
+  "F3": 4451
+ },
+ "seconds": {
+  "F2": 68.1,
+  "F3": 114.6
+ },
+ "wall_seconds": 186.7,
+ "rows": {
+  "T2-01F3_gas.csv": 4000,
+  "T2-01F3_matrix.csv": 32
+ }
+}

@@ -1,0 +1,8 @@
+T1-03 F3 duplicate  accepted 0/200
+T1-03 F3 energy     accepted 0/200
+T1-03 F3 start      accepted 0/200
+T1-03 F3 post_id    accepted 0/200
+T1-03 F3 hist_gross accepted 0/200
+T1-03 F3 hist_paid  accepted 0/200
+T1-03 F3 schema_tag accepted 0/200
+{"scenario": "T1-03F3", "rows": {"T1-03F3_attempts.csv": 1400}, "wall_seconds": 70.3}

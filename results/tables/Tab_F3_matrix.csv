@@ -1,0 +1,5 @@
+schedule,variant,cases,blocked,as_predicted,accepted_cases
+anvil 1.5.1 (planned),F2,16,16,16,none
+anvil 1.5.1 (planned),F3,16,16,16,none
+Amsterdam (anvil 1.10.1),F2,16,16,16,none
+Amsterdam (anvil 1.10.1),F3,16,16,16,none

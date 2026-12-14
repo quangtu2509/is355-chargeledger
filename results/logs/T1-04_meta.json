@@ -1,0 +1,47 @@
+{
+ "scenario": "T1-04",
+ "run_date": "2026-12-14",
+ "git_commit": "13bd616",
+ "command": "run_f3.py --scenario T1-04 --port 8590 --anvil /home/toked/.foundry/bin/anvil --support ../data_prep --out ../results --commit 13bd616",
+ "python": "3.12.3",
+ "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "vyper": "0.4.3",
+ "web3": "8.0.0",
+ "hardfork": "default",
+ "source_sha256": {
+  "ChargeLedger.vy": "4710a14a897753df6608e7b83460d5a512fabbcd379569e8f7338cbd21989271",
+  "ChargeLedgerF3.vy": "114c98149a8278a55c02ed3127f2881bf8e768eb841c044aab159e71ba44172c",
+  "CLTToken.vy": "0a4c401b5bddf1dbcf220cea4656296f2412fcb3a4d00f2fccb1d2eaa22e61e7",
+  "run_h3_h4.py": "5796369da730bbb78caa5e48bbea59bf2cf6fe10218e528776c93cfcceb7684a",
+  "run_f3.py": "076dfee180e91d2d62da8531c3e9f4b5ca7a45b917f5f2a64c22ebc898bf87a9"
+ },
+ "anvil": "anvil/v1.5.1",
+ "prediction_F2": {
+  "reg_start": {
+   "bill_differs": 200,
+   "lower": 110,
+   "higher": 90,
+   "impact_fen": -22016
+  },
+  "reg_energy": {
+   "bill_differs": 0,
+   "lower": 0,
+   "higher": 0,
+   "impact_fen": 0
+  }
+ },
+ "seconds": {
+  "B2/reg_start": 4.2,
+  "F/reg_start": 4.9,
+  "F2/reg_start": 11.8,
+  "F3/reg_start": 7.2,
+  "B2/reg_energy": 10.4,
+  "F/reg_energy": 9.3,
+  "F2/reg_energy": 24.3,
+  "F3/reg_energy": 12.3
+ },
+ "wall_seconds": 92.4,
+ "rows": {
+  "T1-04_attempts.csv": 1600
+ }
+}
