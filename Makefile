@@ -29,6 +29,11 @@ runs-t1-01:
 runs-data-checks:
 	cd experiments && $(PY) run_data_checks.py --source "$(abspath $(DATASET))/Charging_Data.csv" --tou "$(abspath $(DATASET))/Time-of-use_Price.csv" --support ../data_prep --out ../results --commit "$(COMMIT)" > ../results/logs/T1-02_T2-02_run.log
 
+# T1-05 (DEVIATIONS row 28, plan docs/T1-05_PLAN.md): our bills vs the operator's recorded amounts on all 350,085
+# eligible sessions, Python only, pilot venv; needs the dataset in $(DATASET); raw files hold aggregates only
+runs-t1-05:
+	cd experiments && $(PY) run_t1_05.py --source "$(abspath $(DATASET))/Charging_Data.csv" --tou "$(abspath $(DATASET))/Time-of-use_Price.csv" --support ../data_prep --out ../results --commit "$(COMMIT)" > ../results/logs/T1-05_run.log
+
 # T4-07 (detect only): altered copies of Charging_Data.csv must stop run_data_checks.py at the hash gate (pilot venv)
 runs-t4-07:
 	cd experiments && $(PY) run_t4_07.py --source "$(abspath $(DATASET))/Charging_Data.csv" --tou "$(abspath $(DATASET))/Time-of-use_Price.csv" --support ../data_prep --out ../results --commit "$(COMMIT)" > ../results/logs/T4-07_run.log
@@ -94,4 +99,4 @@ runs-f3:
 runs-packing:
 	cd experiments && $(PY) run_packing.py --port 8574 --anvil "$(ANVIL)" --support ../data_prep --out ../results --commit "$(COMMIT)" > ../results/logs/T2-01P_run.log
 
-.PHONY: results runs runs-f3 runs-amsterdam runs-t4-06q runs-packing runs-t1-01 runs-data-checks runs-t4-07 runs-t7-01 runs-t6-01 runs-tests sepolia-anvil-ref sepolia-deploy sepolia-window sepolia-resume sepolia-readback
+.PHONY: results runs runs-f3 runs-t1-05 runs-amsterdam runs-t4-06q runs-packing runs-t1-01 runs-data-checks runs-t4-07 runs-t7-01 runs-t6-01 runs-tests sepolia-anvil-ref sepolia-deploy sepolia-window sepolia-resume sepolia-readback
