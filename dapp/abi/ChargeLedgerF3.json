@@ -1,0 +1,461 @@
+[
+ {
+  "name": "SessionRegistered",
+  "inputs": [
+   {
+    "name": "ref",
+    "type": "bytes32",
+    "indexed": true
+   },
+   {
+    "name": "payer",
+    "type": "address",
+    "indexed": true
+   },
+   {
+    "name": "recipient",
+    "type": "address",
+    "indexed": true
+   },
+   {
+    "name": "energy_wh",
+    "type": "uint256",
+    "indexed": false
+   },
+   {
+    "name": "rate",
+    "type": "uint256",
+    "indexed": false
+   },
+   {
+    "name": "record_hash",
+    "type": "bytes32",
+    "indexed": false
+   }
+  ],
+  "anonymous": false,
+  "type": "event"
+ },
+ {
+  "name": "SessionSettled",
+  "inputs": [
+   {
+    "name": "ref",
+    "type": "bytes32",
+    "indexed": true
+   },
+   {
+    "name": "payer",
+    "type": "address",
+    "indexed": true
+   },
+   {
+    "name": "recipient",
+    "type": "address",
+    "indexed": true
+   },
+   {
+    "name": "energy_wh",
+    "type": "uint256",
+    "indexed": false
+   },
+   {
+    "name": "amount",
+    "type": "uint256",
+    "indexed": false
+   }
+  ],
+  "anonymous": false,
+  "type": "event"
+ },
+ {
+  "name": "OperatorSet",
+  "inputs": [
+   {
+    "name": "operator",
+    "type": "address",
+    "indexed": true
+   },
+   {
+    "name": "allowed",
+    "type": "bool",
+    "indexed": false
+   }
+  ],
+  "anonymous": false,
+  "type": "event"
+ },
+ {
+  "name": "TariffUpdated",
+  "inputs": [
+   {
+    "name": "rates",
+    "type": "uint256[3]",
+    "indexed": false
+   },
+   {
+    "name": "service_fee",
+    "type": "uint256",
+    "indexed": false
+   }
+  ],
+  "anonymous": false,
+  "type": "event"
+ },
+ {
+  "stateMutability": "nonpayable",
+  "type": "function",
+  "name": "set_operator",
+  "inputs": [
+   {
+    "name": "operator",
+    "type": "address"
+   },
+   {
+    "name": "allowed",
+    "type": "bool"
+   }
+  ],
+  "outputs": []
+ },
+ {
+  "stateMutability": "nonpayable",
+  "type": "function",
+  "name": "set_tariff",
+  "inputs": [
+   {
+    "name": "new_rates",
+    "type": "uint256[3]"
+   },
+   {
+    "name": "new_service_fee",
+    "type": "uint256"
+   }
+  ],
+  "outputs": []
+ },
+ {
+  "stateMutability": "nonpayable",
+  "type": "function",
+  "name": "register_session",
+  "inputs": [
+   {
+    "name": "p",
+    "type": "tuple",
+    "components": [
+     {
+      "name": "schema_tag",
+      "type": "bytes32"
+     },
+     {
+      "name": "source_file_hash",
+      "type": "bytes32"
+     },
+     {
+      "name": "source_row",
+      "type": "uint256"
+     },
+     {
+      "name": "post_id",
+      "type": "uint256"
+     },
+     {
+      "name": "energy_wh",
+      "type": "uint256"
+     },
+     {
+      "name": "start_minute",
+      "type": "uint256"
+     },
+     {
+      "name": "hist_gross_fen",
+      "type": "uint256"
+     },
+     {
+      "name": "hist_paid_fen",
+      "type": "uint256"
+     }
+    ]
+   },
+   {
+    "name": "payer",
+    "type": "address"
+   },
+   {
+    "name": "recipient",
+    "type": "address"
+   },
+   {
+    "name": "discount",
+    "type": "uint256"
+   }
+  ],
+  "outputs": []
+ },
+ {
+  "stateMutability": "view",
+  "type": "function",
+  "name": "quote_payload",
+  "inputs": [
+   {
+    "name": "p",
+    "type": "tuple",
+    "components": [
+     {
+      "name": "schema_tag",
+      "type": "bytes32"
+     },
+     {
+      "name": "source_file_hash",
+      "type": "bytes32"
+     },
+     {
+      "name": "source_row",
+      "type": "uint256"
+     },
+     {
+      "name": "post_id",
+      "type": "uint256"
+     },
+     {
+      "name": "energy_wh",
+      "type": "uint256"
+     },
+     {
+      "name": "start_minute",
+      "type": "uint256"
+     },
+     {
+      "name": "hist_gross_fen",
+      "type": "uint256"
+     },
+     {
+      "name": "hist_paid_fen",
+      "type": "uint256"
+     }
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "uint256"
+   }
+  ]
+ },
+ {
+  "stateMutability": "view",
+  "type": "function",
+  "name": "quote",
+  "inputs": [
+   {
+    "name": "ref",
+    "type": "bytes32"
+   },
+   {
+    "name": "energy_wh",
+    "type": "uint256"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "uint256"
+   }
+  ]
+ },
+ {
+  "stateMutability": "nonpayable",
+  "type": "function",
+  "name": "pay_session",
+  "inputs": [
+   {
+    "name": "p",
+    "type": "tuple",
+    "components": [
+     {
+      "name": "schema_tag",
+      "type": "bytes32"
+     },
+     {
+      "name": "source_file_hash",
+      "type": "bytes32"
+     },
+     {
+      "name": "source_row",
+      "type": "uint256"
+     },
+     {
+      "name": "post_id",
+      "type": "uint256"
+     },
+     {
+      "name": "energy_wh",
+      "type": "uint256"
+     },
+     {
+      "name": "start_minute",
+      "type": "uint256"
+     },
+     {
+      "name": "hist_gross_fen",
+      "type": "uint256"
+     },
+     {
+      "name": "hist_paid_fen",
+      "type": "uint256"
+     }
+    ]
+   },
+   {
+    "name": "expected_amount",
+    "type": "uint256"
+   }
+  ],
+  "outputs": []
+ },
+ {
+  "stateMutability": "view",
+  "type": "function",
+  "name": "TOKEN",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "address"
+   }
+  ]
+ },
+ {
+  "stateMutability": "view",
+  "type": "function",
+  "name": "owner",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "address"
+   }
+  ]
+ },
+ {
+  "stateMutability": "view",
+  "type": "function",
+  "name": "operators",
+  "inputs": [
+   {
+    "name": "arg0",
+    "type": "address"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "bool"
+   }
+  ]
+ },
+ {
+  "stateMutability": "view",
+  "type": "function",
+  "name": "rates",
+  "inputs": [
+   {
+    "name": "arg0",
+    "type": "uint256"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "uint256"
+   }
+  ]
+ },
+ {
+  "stateMutability": "view",
+  "type": "function",
+  "name": "service_fee",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "uint256"
+   }
+  ]
+ },
+ {
+  "stateMutability": "view",
+  "type": "function",
+  "name": "sessions",
+  "inputs": [
+   {
+    "name": "arg0",
+    "type": "bytes32"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "tuple",
+    "components": [
+     {
+      "name": "record_hash",
+      "type": "bytes32"
+     },
+     {
+      "name": "energy_wh",
+      "type": "uint256"
+     },
+     {
+      "name": "start_minute",
+      "type": "uint256"
+     },
+     {
+      "name": "payer",
+      "type": "address"
+     },
+     {
+      "name": "recipient",
+      "type": "address"
+     },
+     {
+      "name": "rate",
+      "type": "uint256"
+     },
+     {
+      "name": "service_fee",
+      "type": "uint256"
+     },
+     {
+      "name": "discount",
+      "type": "uint256"
+     },
+     {
+      "name": "settled",
+      "type": "bool"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "stateMutability": "nonpayable",
+  "type": "constructor",
+  "inputs": [
+   {
+    "name": "token",
+    "type": "address"
+   },
+   {
+    "name": "rates",
+    "type": "uint256[3]"
+   },
+   {
+    "name": "service_fee",
+    "type": "uint256"
+   }
+  ],
+  "outputs": []
+ }
+]

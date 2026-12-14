@@ -7,6 +7,7 @@ and a mock ERC-20 token (CLT, no monetary value).
 ## Layout
 | Folder | Content |
 |---|---|
+| `dapp/` | DApp (plain HTML + ethers v6, no build step) for variant F3: operator registers a replayed session, payer quotes and pays, four attack buttons show the revert reasons; `build_dapp_data.py` (ABIs, 1,100 sessions), `deploy_dapp.py` (Anvil or Sepolia). Demonstration only, writes nothing to `results/`; see `dapp/README.md` |
 | `data_prep/` | stratified sample builder, TOU reference-bill script, sensitivity script, and their outputs (manifest, allocation, expected bills); `count_exclusions.py`: rows removed by each eligibility criterion (needs the dataset; output `results/raw/C1_exclusion_counts.txt`) |
 | `pilot/` | Vyper contracts (`ChargeLedger.vy`, `CLTToken.vy`), Anvil pilot script `pilot_anvil.py`, `results*/` (one folder per run; `results/` = Week 4 sandbox, `results_laptop/` = Week 4 contract on laptop, `results_laptop_v2/` = six variants) |
 | `ape_project/` | Ape project (config, contracts incl. `ChargeLedgerPacked.vy`, 273 tests: 14 functional + 110 for the six variants and `quote_payload` + 63 for the packed layout + 86 ID-named T3/T4 cases in `test_t3_t4_plan.py`; `ReentrantToken.vy` is a test-only malicious token for T4-05) |
@@ -53,6 +54,14 @@ make runs-f3    # pilot venv: variant F3 (record hashed at registration; DEVIATI
 make runs-t1-05 # pilot venv + dataset: T1-05, our bills vs the operator's recorded amounts on all 350,085 eligible sessions (DEVIATIONS row 28, plan docs/T1-05_PLAN.md; about 40 s)
 make results    # results venv: results/raw -> results/tables + results/figures
 ```
+
+### DApp (demonstration of variant F3)
+```
+anvil                                   # terminal 1
+make dapp-anvil                         # pilot venv: deploy CLTToken + ChargeLedgerF3 on Anvil
+make dapp-serve                         # open http://localhost:8000/?net=anvil, click "Local Anvil"
+```
+Sepolia deployment, MetaMask use and the demo outline for the video: `dapp/README.md`.
 
 ### Deploy and run on Sepolia (T5-02, T6-02; no key is ever written to the repository)
 `experiments/run_sepolia.py` deploys variant F and sends the 100 sessions with `sepolia_subset = 1` in two windows

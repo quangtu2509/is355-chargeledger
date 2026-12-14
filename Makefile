@@ -100,4 +100,12 @@ runs-f3:
 runs-packing:
 	cd experiments && $(PY) run_packing.py --port 8574 --anvil "$(ANVIL)" --support ../data_prep --out ../results --commit "$(COMMIT)" > ../results/logs/T2-01P_run.log
 
-.PHONY: results runs runs-f3 runs-t1-05 runs-amsterdam runs-t4-06q runs-packing runs-t1-01 runs-data-checks runs-t4-07 runs-t7-01 runs-t6-01 runs-tests sepolia-anvil-ref sepolia-deploy sepolia-window sepolia-resume sepolia-readback
+# DApp (dapp/README.md): demonstration front end for ChargeLedgerF3; writes nothing to results/
+dapp-data:       # pilot venv: ABIs + dapp/sessions.json from data_prep (after a contract change)
+	$(PY) dapp/build_dapp_data.py
+dapp-anvil:      # pilot venv, anvil running on 127.0.0.1:8545: deploy token + F3, write dapp/deployment.anvil.json
+	$(PY) dapp/deploy_dapp.py --network anvil
+dapp-serve:      # open http://localhost:8000/?net=anvil (or ?net=sepolia)
+	python3 -m http.server 8000 --directory dapp
+
+.PHONY: dapp-data dapp-anvil dapp-serve results runs runs-f3 runs-t1-05 runs-amsterdam runs-t4-06q runs-packing runs-t1-01 runs-data-checks runs-t4-07 runs-t7-01 runs-t6-01 runs-tests sepolia-anvil-ref sepolia-deploy sepolia-window sepolia-resume sepolia-readback

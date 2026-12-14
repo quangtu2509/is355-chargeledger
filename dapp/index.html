@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChargeLedger DApp – EV charging settlement</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">⚡</div>
+    <div>
+      <h1>ChargeLedger</h1>
+      <p class="sub">Tamper-evident settlement of EV charging sessions · contract variant F3 · test token CLT (no value)</p>
+    </div>
+  </div>
+  <div class="conn">
+    <span id="netBadge" class="badge">no network</span>
+    <select id="netSelect" title="Deployment file"></select>
+    <button id="btnMetaMask" class="primary">Connect MetaMask</button>
+    <button id="btnLocal" title="Use the unlocked accounts of a local Anvil node, no wallet needed">Local Anvil</button>
+    <select id="localAccount" class="hidden" title="Anvil account"></select>
+  </div>
+</header>
+
+<section class="account" id="accountBar">
+  <div><span class="k">Account</span><span id="acct" class="mono">–</span></div>
+  <div><span class="k">Roles</span><span id="roles">–</span></div>
+  <div><span class="k">ETH</span><span id="ethBal">–</span></div>
+  <div><span class="k">CLT</span><span id="cltBal">–</span></div>
+  <div><span class="k">Allowance to ledger</span><span id="allow">–</span></div>
+  <div><span class="k">Ledger</span><span id="ledgerAddr" class="mono">–</span></div>
+</section>
+
+<main class="grid">
+  <section class="card" id="sessionCard">
+    <h2>Charging session <span class="hint">1,100 real sessions of the Jiaxing dataset (no user data)</span></h2>
+    <div class="stack">
+      <input id="filter" placeholder="Filter: sample id, district, date, location…">
+      <select id="sessionSelect" size="7"></select>
+    </div>
+    <div id="sessionInfo" class="info"></div>
+    <h3>Record P (eight fields, hashed with SHA-256)</h3>
+    <table class="kv" id="recordTable"></table>
+    <div class="hashes">
+      <div><span class="k">ref = keccak256(file hash, row)</span><span id="refHash" class="mono small"></span></div>
+      <div><span class="k">record hash computed here</span><span id="localHash" class="mono small"></span></div>
+      <div><span class="k">record hash stored on chain</span><span id="chainHash" class="mono small"></span></div>
+    </div>
+    <div id="chainState" class="state"></div>
+  </section>
+
+  <section class="steps">
+    <article class="card step">
+      <h2><span class="num">1</span> Operator registers the session</h2>
+      <p class="hint">The contract hashes the whole record on chain and snapshots the tariff of the start-time tier.</p>
+      <label>Payer address <input id="payerAddr" class="mono" placeholder="0x…"></label>
+      <div class="row"><span class="k">Station (recipient)</span><span id="stationAddr" class="mono small">–</span></div>
+      <button id="btnRegister" class="primary">register_session(P, payer, station, 0)</button>
+    </article>
+
+    <article class="card step">
+      <h2><span class="num">2</span> Payer checks the bill and pays</h2>
+      <p class="hint">quote_payload runs every check of pay_session without sending a transaction.</p>
+      <div class="row buttons">
+        <button id="btnApprove">Approve CLT</button>
+        <button id="btnQuote">Quote bill</button>
+        <button id="btnPay" class="primary">Pay</button>
+      </div>
+      <div id="quoteBox" class="quote"></div>
+    </article>
+
+    <article class="card step attack">
+      <h2><span class="num">3</span> Try to cheat</h2>
+      <p class="hint">Each attempt is first simulated and shows the contract's revert reason. Tick the box to also send
+        it, so the failed transaction appears on the block explorer.</p>
+      <label class="check"><input type="checkbox" id="forceSend"> send failing transactions to the chain</label>
+      <div class="row buttons">
+        <button id="btnDouble" class="warn">Pay the same session again</button>
+        <button id="btnTamper" class="warn">Pay with energy −10%</button>
+        <button id="btnWrongAmt" class="warn">Pay 0.01 CNY less</button>
+        <button id="btnNotPayer" class="warn">Pay from another account</button>
+      </div>
+    </article>
+
+    <article class="card step" id="ownerCard">
+      <h2><span class="num">⚙</span> Owner tools</h2>
+      <div class="row"><input id="ownerAddr" class="mono" placeholder="0x… address"><input id="mintAmt" type="number" value="100" min="1" title="CLT"></div>
+      <div class="row buttons">
+        <button id="btnMint">Mint CLT</button>
+        <button id="btnSetOp">Make operator</button>
+      </div>
+    </article>
+  </section>
+
+  <section class="card wide">
+    <h2>Activity</h2>
+    <ol id="log" class="log"></ol>
+  </section>
+
+  <section class="card wide">
+    <h2>Settled on chain <button id="btnHistory" class="small">Refresh</button> <span class="hint" id="histSummary"></span></h2>
+    <table class="hist">
+      <thead><tr><th>Block</th><th>Sample</th><th>Energy</th><th>Amount</th><th>Payer</th><th>Station</th><th>Tx</th></tr></thead>
+      <tbody id="histBody"></tbody>
+    </table>
+  </section>
+</main>
+
+<footer>
+  IS355 Group 11 · ChargeLedger · bills follow the published time-of-use tariff and a 0.20 CNY service fee
+  (our specification, not the operator's billing rule) · <a href="https://github.com/quangtu2509/is355-chargeledger">source</a>
+</footer>
+
+<script src="vendor/ethers.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

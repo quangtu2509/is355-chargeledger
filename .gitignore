@@ -22,3 +22,5 @@ accounts/
 # local working notes (AI assistant context, internal handoff) - not part of the submission
 CLAUDE.md
 docs/HANDOFF_*.md
+# DApp: local Anvil deployment (changes on every run); the Sepolia one is committed
+dapp/deployment.anvil.json
