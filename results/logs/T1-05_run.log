@@ -1,0 +1,2 @@
+code-path check: 1100/1100 sample bills equal expected_bills.csv
+{"eligible": 350085, "spanning_an_edge": 95366, "crossing": 82270, "code_path_check": "1100/1100", "k_global": 0.9863842662632375, "wall_seconds": 35.6}

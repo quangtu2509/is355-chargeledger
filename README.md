@@ -50,6 +50,7 @@ make runs-t6-01 DATASET=<same folder>   # pilot venv: T6-01, 3 fresh end-to-end 
 make runs-tests     # ape venv: all Ape tests -> results/raw/T3_T4_tests.xml (JUnit, about 4 min)
 make runs-amsterdam   # pilot venv, supplementary: gas runs under the Amsterdam schedule Sepolia uses (anvil 1.10.1 in ~/foundry-v1.10.1; DEVIATIONS row 20)
 make runs-f3    # pilot venv: variant F3 (record hashed at registration; DEVIATIONS row 27, plan docs/F3_PLAN.md): T1-03F3, T2-01F3, T1-04 (about 4 min)
+make runs-t1-05 # pilot venv + dataset: T1-05, our bills vs the operator's recorded amounts on all 350,085 eligible sessions (DEVIATIONS row 28, plan docs/T1-05_PLAN.md; about 40 s)
 make results    # results venv: results/raw -> results/tables + results/figures
 ```
 

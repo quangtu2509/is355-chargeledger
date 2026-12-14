@@ -17,6 +17,7 @@ results:
 	$(PY) scripts/aggregate_t4_06q.py
 	$(PY) scripts/aggregate_fees.py
 	$(PY) scripts/aggregate_f3.py
+	$(PY) scripts/aggregate_t1_05.py
 	$(PY) scripts/make_figures_h3_h4.py
 	$(PY) scripts/make_figures_correctness.py
 

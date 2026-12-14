@@ -1,0 +1,21 @@
+{
+ "scenario": "T1-05",
+ "run_date": "2026-12-14",
+ "git_commit": "519b99b",
+ "command": "run_t1_05.py --source /mnt/d/LAB IN SCHOOL/BLOCKCHAIN/Final Project/Dataset/Charging_Data.csv --tou /mnt/d/LAB IN SCHOOL/BLOCKCHAIN/Final Project/Dataset/Time-of-use_Price.csv --support ../data_prep --out ../results --commit 519b99b",
+ "python": "3.12.3",
+ "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "pandas": "3.0.5",
+ "source_sha256": "6f3643db401327ec4f4a074109987706e421896869acac26a8ee1a5c6e3b45ee",
+ "eligible": 350085,
+ "spanning_an_edge": 95366,
+ "crossing": 82270,
+ "code_path_check": "1100/1100",
+ "k_global": 0.9863842662632375,
+ "script_sha256": {
+  "run_t1_05.py": "7692ad0a7fc7c05fc1be5f7d01e045b4d1c7a45b4d715876e0dedae3948dc572",
+  "tou_reference.py": "42693e83ed96d5d2c04eefe3f26e6ac2725dcf4ed6767f69d59d664b8b43d1cf",
+  "tou_sensitivity.py": "04f09ccd4e465c3f081b27b2e872280f88e18eed6c5778e3364ec5a2cd687042"
+ },
+ "wall_seconds": 35.6
+}

@@ -1,0 +1,18 @@
+# Written 2026-12-14 with the run: a descriptive record of the parameters of the T1-05 run, copied from
+# experiments/run_t1_05.py, docs/T1-05_PLAN.md and results/logs/T1-05_meta.json. The runner takes its parameters from
+# the command line and its code, not from this file (as for every config, DEVIATIONS row 23). Where this file and
+# the meta file differ, the meta file is authoritative.
+config_id: T1-05
+scenario: T1-05 (DEVIATIONS row 28), our bills vs the operator's recorded amounts on every eligible session
+hypothesis: added after the report; plan with expectations E1-E4 in docs/T1-05_PLAN.md (commit b2d5cca)
+code: {runner: experiments/run_t1_05.py, commit: 519b99b, reuses: [data_prep/tou_reference.py, data_prep/tou_sensitivity.py]}
+data: {source: Charging_Data.csv (sha256 6f3643db...b45ee, checked against data_prep/manifest.json), eligible: 350085,
+       spanning_an_edge: 95366, crossing: 82270}
+rules: {energy_start: published TOU rate at the start minute, energy_prorata: split at period edges (spanning sessions only),
+        service: fixed 20 fen, implied_rates_min_energy_wh: 1000, rule_identification: scale k = median(op/start) on non-crossing}
+pass_criterion: code path equals data_prep expected_bills.csv on 1100/1100 sessions (met)
+command: make runs-t1-05 COMMIT=519b99b
+raw: [results/raw/T1-05_groups.csv, results/raw/T1-05_diffs.csv, results/raw/T1-05_summary.csv, results/raw/T1-05_rates.csv,
+      results/raw/T1-05_rule.csv]
+meta: [results/logs/T1-05_meta.json]
+manifest_ids: [R64, R65, R66, R67, R68]

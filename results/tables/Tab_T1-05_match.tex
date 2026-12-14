@@ -1,0 +1,22 @@
+\begin{table}
+\caption{T1-05: operator amount minus our bill (fen) on all 350,085 eligible sessions; energy charge and gross, start-time and pro-rata rule (our gross uses the experimental 20 fen service fee)}
+\label{tab:Tab_T1-05_match}
+\begin{tabular}{llrrrrrrrrrrrr}
+\toprule
+subset & comparison & n & exact & exact\_pct & within1 & within1\_pct & diff\_median & diff\_p10 & diff\_p90 & rel\_median\_pct & rel\_p10\_pct & rel\_p90\_pct & total\_ratio\_minus1\_pct \\
+\midrule
+all & elec\_start & 350085 & 7877 & 2.25 & 22913 & 6.545 & -17 & -335 & 348 & -1.343 & -23.22 & 32.53 & 0.1247 \\
+all & elec\_prorata & 350085 & 7964 & 2.275 & 23130 & 6.607 & -17 & -252 & 272 & -2.521 & -15.64 & 21.44 & 1.299 \\
+all & gross\_start & 350085 & 358 & 0.1023 & 1050 & 0.2999 & 607 & 28 & 2093 & 37.81 & 2.751 & 224.2 & 59.03 \\
+all & gross\_prorata & 350085 & 355 & 0.1014 & 1042 & 0.2976 & 641 & 36 & 2085 & 41.2 & 3.409 & 220.7 & 60.87 \\
+crossing & elec\_start & 82270 & 123 & 0.1495 & 413 & 0.502 & -37 & -947 & 844 & -1.854 & -35.1 & 110.4 & -3.281 \\
+crossing & elec\_prorata & 82270 & 210 & 0.2553 & 630 & 0.7658 & -46 & -439 & 566 & -3.56 & -20.57 & 38.83 & 0.3828 \\
+crossing & gross\_start & 82270 & 16 & 0.01945 & 55 & 0.06685 & 807 & 53 & 2495 & 37.76 & 2.786 & 225.3 & 53.22 \\
+crossing & gross\_prorata & 82270 & 13 & 0.0158 & 47 & 0.05713 & 934 & 144 & 2368 & 60.25 & 8.366 & 164.6 & 58.96 \\
+non-crossing & elec\_start & 267815 & 7754 & 2.895 & 22500 & 8.401 & -14 & -181 & 151 & -1.33 & -13.82 & 13.63 & 1.71 \\
+non-crossing & elec\_prorata & 267815 & 7754 & 2.895 & 22500 & 8.401 & -14 & -181 & 151 & -1.33 & -13.82 & 13.63 & 1.71 \\
+non-crossing & gross\_start & 267815 & 342 & 0.1277 & 995 & 0.3715 & 565 & 23 & 2012 & 37.83 & 2.726 & 223.6 & 61.72 \\
+non-crossing & gross\_prorata & 267815 & 342 & 0.1277 & 995 & 0.3715 & 565 & 23 & 2012 & 37.83 & 2.726 & 223.6 & 61.72 \\
+\bottomrule
+\end{tabular}
+\end{table}
