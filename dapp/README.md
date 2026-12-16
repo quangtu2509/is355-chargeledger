@@ -69,7 +69,8 @@ The page is static, so it can also be published with GitHub Pages (folder `dapp/
 ## Demo outline for the video (about 9 minutes)
 Problem (0:45) → architecture, Fig. 1 and the variants table (1:00) → `ChargeLedgerF3.vy` and `ape test` (1:15) →
 DApp: connect, pick a session, register (1:30) → the attacks and the payment (1:30, order below) → the transactions and the
-`SessionSettled` event on Sepolia Etherscan (1:00) → off-chain analysis instead of AI (track without AI/ML):
+`SessionSettled` event on Sepolia Etherscan, or, on a local Anvil chain, with `cast receipt <tx> status` and
+`cast receipt <tx> logs` after `export ETH_RPC_URL=http://127.0.0.1:8545` (1:00) → off-chain analysis instead of AI (track without AI/ML):
 `make runs-t1-05`, our tariff vs the operator's amounts (0:45) → results (1:15).
 Order for the DApp part, so that each attack shows its own revert reason:
 1. As operator (account #0), register a session that has not been used before, for example R012.
